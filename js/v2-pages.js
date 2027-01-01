@@ -35,10 +35,6 @@
     return "مقال";
   }
 
-  function getNotificationEmail() {
-    return (DATA.portal && DATA.portal.notificationEmail) || "contact@essam.murad.com";
-  }
-
   function getFormEndpoint() {
     return (DATA.portal && DATA.portal.formEndpoint) || "";
   }
@@ -62,7 +58,7 @@
       const res = await fetch(ep, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...payload, _to: getNotificationEmail() })
+        body: JSON.stringify(payload)
       });
       return { sent: res.ok, status: res.status };
     } catch (_) {
@@ -249,7 +245,6 @@
   function renderContributePage() {
     const main = document.getElementById("page-main");
     if (!main) return;
-    const notifEmail = getNotificationEmail();
 
     const TEMPLATES = {
       article: [
@@ -423,21 +418,23 @@
         `\n--- JSON لصندوق المراجعة ---\n${JSON.stringify(ticket)}`
       ].filter(Boolean).join("\n");
 
-      const mailHref = `mailto:${encodeURIComponent(notifEmail)}?subject=${encodeURIComponent(`[مشاركة جديدة - ${typeLabel(ticket.type)}] ${ticket.title}`)}&body=${encodeURIComponent(bodyText)}`;
-
       if (result.sent) {
-        box.innerHTML = `<div class="form-status ok">تم إرسال مشاركتك بنجاح إلى إدارة البوابة (${esc(notifEmail)})! ستظهر بعد المراجعة والاعتماد.</div>`;
+        box.innerHTML = `<div class="form-status ok">تم استلام مشاركتك وإرسالها إلى إدارة البوابة بنجاح. ستُراجع وتُنشر بعد الاعتماد.</div>`;
         e.target.reset();
       } else {
         box.innerHTML = `
           <div class="form-status ok">
-            <strong>تم تجهيز تذكرة مشاركتك بنجاح!</strong>
+            <strong>تم حفظ تذكرة مشاركتك محليًا بنجاح!</strong>
+            <div style="margin-top:6px;font-size:.86rem;">ملاحظة للإدارة: لإرسال المشاركات تلقائيًا إلى البريد السري، أضف رابط <code>Form Endpoint</code> (Formspree / Web3Forms) من لوحة التحكم.</div>
             <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn-primary" href="${mailHref}">إرسال بالبريد إلى ${esc(notifEmail)}</a>
-              <button type="button" class="btn-secondary" id="ticket-dl-now">تنزيل تذكرة JSON</button>
+              <button type="button" class="btn-primary" id="ticket-dl-now">تنزيل تذكرة JSON</button>
+              <button type="button" class="btn-secondary" id="ticket-copy-now">نسخ التذكرة</button>
             </div>
           </div>`;
         document.getElementById("ticket-dl-now").addEventListener("click", () => downloadTicket(`submission-${ticket.type}-${ticket.date}.json`, ticket));
+        document.getElementById("ticket-copy-now").addEventListener("click", () => {
+          navigator.clipboard?.writeText(bodyText);
+        });
       }
     });
   }
@@ -445,7 +442,6 @@
   function renderContactPage() {
     const main = document.getElementById("page-main");
     if (!main) return;
-    const notifEmail = getNotificationEmail();
 
     const TOPICS = [
       {
@@ -630,19 +626,21 @@
         `الهاتف: ${payload.phone}`,
         `الرسالة:\n${payload.message}`
       ].filter(Boolean).join("\n");
-      const mailHref = `mailto:${encodeURIComponent(notifEmail)}?subject=${encodeURIComponent(`[واحة الفكر - ${payload.topic}] من ${payload.name}`)}&body=${encodeURIComponent(bodyText)}`;
-
       if (res.sent) {
-        box.innerHTML = `<div class="form-status ok">تم إرسال رسالتك بنجاح! سنرد عليك على بريدك أو رقم هاتفك قريبًا.</div>`;
+        box.innerHTML = `<div class="form-status ok">تم إرسال رسالتك إلى إدارة البوابة بنجاح. سنتواصل معك عبر بريدك أو رقم هاتفك قريبًا.</div>`;
         e.target.reset();
       } else {
         box.innerHTML = `
           <div class="form-status ok">
-            <strong>رسالتك جاهزة للإرسال الفوري:</strong>
+            <strong>تم تجهيز رسالتك بنجاح!</strong>
+            <div style="margin-top:6px;font-size:.86rem;">ملاحظة للإدارة: لتفعيل الإرسال التلقائي المباشر إلى البريد السري دون إظهاره للزوار، أضف رابط <code>Form Endpoint</code> (Formspree / Web3Forms) من لوحة التحكم.</div>
             <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn-primary" href="${mailHref}">فتح البريد وإرسالها إلى ${esc(notifEmail)}</a>
+              <button type="button" class="btn-primary" id="ct-copy-now">نسخ الرسالة</button>
+              <button type="button" class="btn-secondary" id="ct-dl-now">تنزيل كملف</button>
             </div>
           </div>`;
+        document.getElementById("ct-copy-now").addEventListener("click", () => navigator.clipboard?.writeText(bodyText));
+        document.getElementById("ct-dl-now").addEventListener("click", () => downloadTicket(`contact-${payload.date.slice(0,10)}.json`, payload));
       }
     });
   }

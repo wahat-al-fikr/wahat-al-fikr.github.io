@@ -214,12 +214,9 @@
         <label>آية أو عبارة التذييل</label><input id="ps-verse" type="text" value="${esc(p.footerVerse)}" />
       </div>
       <div class="card">
-        <h2>إعدادات استقبال الرسائل والمشاركات</h2>
-        <div class="grid-2">
-          <div><label>البريد الإلكتروني للإشعارات</label><input id="ps-email" type="email" dir="ltr" value="${esc(p.notificationEmail || "")}" placeholder="contact@essam.murad.com" /></div>
-          <div><label>رابط Form Endpoint اختياري (Formspree / Web3Forms / Worker)</label><input id="ps-endpoint" type="url" dir="ltr" value="${esc(p.formEndpoint || "")}" placeholder="https://formspree.io/f/..." /></div>
-        </div>
-        <p class="muted">عند ترك رابط Endpoint فارغًا، تعمل نماذج «اتصل بنا» و«أرسل مشاركتك» فورًا عبر البريد وتنزيل تذكرة JSON جاهزة للاستيراد في صندوق المراجعة.</p>
+        <h2>إعدادات استقبال الرسائل والمشاركات (بريد مخفي وآمن)</h2>
+        <div><label>رابط Form Endpoint (Formspree / Web3Forms / Worker)</label><input id="ps-endpoint" type="url" dir="ltr" value="${esc(p.formEndpoint || "")}" placeholder="https://formspree.io/f/..." /></div>
+        <p class="muted">لحماية سرية بريدك الشخصي، لا يُكتب عنوان البريد داخل كود الموقع العام إطلاقًا. اربط بريدك مباشرة داخل حساب Formspree أو Web3Forms وضع رابط الإرسال هنا فقط.</p>
       </div>
       <div class="card">
         <h2>إدارة أقسام الصفحة الرئيسية (إظهار / إخفاء / ترتيب)</h2>
@@ -242,7 +239,7 @@
     };
     bind("ps-title", "title"); bind("ps-sub", "subtitle"); bind("ps-desc", "description");
     bind("ps-verse", "footerVerse"); bind("ps-vol", "defaultAmbientVolume", true);
-    bind("ps-email", "notificationEmail"); bind("ps-endpoint", "formEndpoint");
+    bind("ps-endpoint", "formEndpoint");
 
     mount.querySelectorAll("[data-sec-toggle]").forEach((cb) => cb.addEventListener("change", (e) => {
       p.sections[Number(e.target.dataset.secToggle)].enabled = e.target.checked; markDirty();
@@ -659,7 +656,7 @@
     mount.innerHTML = `
       <div class="card">
         <h2>استيراد تذكرة مشاركة واردة عبر البريد</h2>
-        <p class="muted">الصق نص JSON القادم في بريد <code>${esc(data.portal.notificationEmail || "contact@essam.murad.com")}</code> ليضاف فورًا إلى صندوق المراجعة.</p>
+        <p class="muted">الصق نص JSON القادم من إشعار البريد ليضاف فورًا إلى صندوق المراجعة.</p>
         <textarea id="mod-import-text" rows="3" dir="ltr" placeholder='{"type":"article","title":"...","author":"...","email":"...","phone":"...","summary":"..."}'></textarea>
         <div class="row" style="margin-top:8px;">
           <button type="button" class="btn btn-sm" id="btn-mod-import">إضافة لصندوق المراجعة</button>
