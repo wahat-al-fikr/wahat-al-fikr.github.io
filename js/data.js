@@ -31,7 +31,7 @@ window.PORTAL_DATA = {
       {
         "id": "scenes",
         "label": "أجواء السلاسل",
-        "enabled": true
+        "enabled": false
       }
     ]
   },

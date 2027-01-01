@@ -1416,32 +1416,6 @@
           </div>
         </div>
       </section>
-
-      <section class="section" id="scenes-section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">عن السلاسل وأجوائها</h2>
-              <p class="section-sub">لكلّ سلسلةٍ عالمٌ بصريٌّ يواكبُ روحها — انقر على أي مشهدٍ لعرضه بالحجم الكامل.</p>
-            </div>
-          </div>
-          <div class="scenes-grid">
-            ${DATA.series.map((s) => `
-              <article class="scene-card">
-                <div class="scene-media" data-zoom="${s.sceneGif}" data-fallback-zoom="${s.poster}" data-caption="${s.sceneCaption}">
-                  <img src="${s.sceneGif}" data-fallback="${s.poster}" alt="${s.sceneCaption}" loading="lazy" />
-                  <div class="scene-scrim"></div>
-                  <span class="scene-tag">${s.shortTitle}</span>
-                </div>
-                <div class="scene-body">
-                  <h3>${s.sceneCaption}</h3>
-                  <p>${s.hook}</p>
-                </div>
-              </article>
-            `).join("")}
-          </div>
-        </div>
-      </section>
     `;
 
     const contBtn = document.getElementById("continue-play-btn");
