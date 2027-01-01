@@ -9,6 +9,7 @@
   const STORAGE = {
     theme: "portal_theme_v1",
     notes: "portal_notes_v1",
+    notesPrivacyAck: "portal_notes_privacy_ack_v1",
     speed: "portal_speed_v1",
     volume: "portal_volume_v2",
     playMode: "portal_play_mode_v2",
@@ -289,7 +290,10 @@
               <div class="notes-letterhead-title">دفترُ الخواطرِ والتأمّلات</div>
               <div class="notes-letterhead-sub">واحة الفكر</div>
             </div>
-            <button type="button" class="notes-close" id="close-notes-btn" aria-label="إغلاق">${ICONS.close}</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="paper-btn" id="open-notes-privacy-btn" title="بيان خصوصية وسرية الملاحظات">الخصوصية</button>
+              <button type="button" class="notes-close" id="close-notes-btn" aria-label="إغلاق">${ICONS.close}</button>
+            </div>
           </div>
           <div class="notes-audio-bar" aria-label="التحكم في الصوت داخل الدفتر">
             <div class="notes-audio-meta">
@@ -347,6 +351,33 @@
         </div>
       </div>
 
+      <!-- Notes Privacy Notice Modal -->
+      <div class="modal-backdrop" id="notes-privacy-backdrop" aria-hidden="true">
+        <div class="modal-card privacy-modal-card" role="dialog" aria-labelledby="notes-privacy-title">
+          <div class="modal-header">
+            <h3 id="notes-privacy-title">سرية وخصوصية مذكراتك وملاحظاتك</h3>
+            <button type="button" class="ep-action-btn" id="close-notes-privacy-btn" aria-label="إغلاق">${ICONS.close}</button>
+          </div>
+          <div class="privacy-modal-body">
+            <p>نطمئنك أن كل ما تكتبه داخل <strong>دفتر الخواطر والملاحظات</strong> محمي وسري تمامًا:</p>
+            <ul>
+              <li>تُحفظ جميع ملاحظاتك <strong>محليًا على جهازك ومتصفحك فقط</strong> (عبر <code>localStorage</code>).</li>
+              <li><strong>لا تُرسل ولا تُخزّن</strong> أي كلمة تكتبها على خادم الموقع أو لدى أي طرف ثالث.</li>
+              <li>لا يطّلع أحد — لا الإدارة ولا غيرها — على مذكراتك أو تأملاتك الخاصة.</li>
+              <li>لك كامل التحكم: يمكنك تنزيلها كملف نصي، طباعتها، أو مسحها نهائيًا في أي لحظة.</li>
+              <li>يلتزم الموقع بمبادئ وأحكام الخصوصية وحماية البيانات محليًا ودوليًا (مثل معايير <strong>GDPR</strong> ومبدأ الخصوصية حسب التصميم).</li>
+            </ul>
+            <label class="privacy-ack-row">
+              <input type="checkbox" id="notes-privacy-dont-show" />
+              <span>عدم إظهار هذه الرسالة تلقائيًا مرة أخرى</span>
+            </label>
+          </div>
+          <div class="modal-actions" style="grid-template-columns:1fr;">
+            <button type="button" class="btn-primary" id="accept-notes-privacy-btn">فهمتُ وموافق — ابدأ التدوين</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Lightbox -->
       <div class="lightbox-backdrop" id="lightbox-backdrop" aria-hidden="true">
         <div class="lightbox-content">
@@ -380,10 +411,31 @@
     document.getElementById("notes-char-count").textContent = `${ta.value.length} حرف`;
   }
 
+  function openNotesPrivacy() {
+    const bd = document.getElementById("notes-privacy-backdrop");
+    if (!bd) return;
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+  }
+
+  function closeNotesPrivacy() {
+    const bd = document.getElementById("notes-privacy-backdrop");
+    if (!bd) return;
+    const cb = document.getElementById("notes-privacy-dont-show");
+    if (cb && cb.checked) {
+      try { localStorage.setItem(STORAGE.notesPrivacyAck, "1"); } catch (_) {}
+    }
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+  }
+
   function openNotes() {
     const bd = document.getElementById("notes-backdrop");
     bd.classList.add("open");
     bd.setAttribute("aria-hidden", "false");
+    let ack = false;
+    try { ack = localStorage.getItem(STORAGE.notesPrivacyAck) === "1"; } catch (_) {}
+    if (!ack) openNotesPrivacy();
   }
 
   function closeNotes() {
@@ -884,6 +936,12 @@
       document.getElementById("notes-save-status").textContent = "تم الحفظ تلقائيًا";
     });
     document.getElementById("close-notes-btn").addEventListener("click", closeNotes);
+    document.getElementById("open-notes-privacy-btn").addEventListener("click", openNotesPrivacy);
+    document.getElementById("close-notes-privacy-btn").addEventListener("click", closeNotesPrivacy);
+    document.getElementById("accept-notes-privacy-btn").addEventListener("click", closeNotesPrivacy);
+    document.getElementById("notes-privacy-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "notes-privacy-backdrop") closeNotesPrivacy();
+    });
     notesBd.addEventListener("click", (e) => { if (e.target === notesBd) closeNotes(); });
 
     const insertIntoNotes = (text) => {
