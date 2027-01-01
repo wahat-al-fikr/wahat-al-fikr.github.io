@@ -1506,22 +1506,6 @@
               <p class="series-hero-desc">${s.longDescription}</p>
             </div>
 
-            ${s.intro && s.intro.audio ? `
-            <div class="series-intro-card">
-              <div class="series-intro-info">
-                <div class="series-intro-head">
-                  <span class="series-intro-badge">مقدمة صوتية للسلسلة</span>
-                  <span class="series-intro-dur" dir="ltr">${s.intro.duration || "—"}</span>
-                </div>
-                <div class="series-intro-title">${s.intro.title || `مقدمة ${s.shortTitle}`}</div>
-                <div class="series-intro-sub">تبدأ السلسلة بها ثم تنتقل تلقائيًا إلى الحلقة الأولى • النص الموقّت متاح في دفتر الخواطر</div>
-              </div>
-              <div class="series-intro-actions">
-                <button type="button" class="btn-primary" id="series-intro-play" data-series="${s.id}">${ICONS.play} <span>استماع للمقدمة</span></button>
-                <button type="button" class="btn-secondary" id="series-intro-notes">${ICONS.note} <span>النص في الدفتر</span></button>
-              </div>
-            </div>` : ""}
-
             <article class="scene-card">
               <div class="scene-media" data-zoom="${s.sceneGif}" data-fallback-zoom="${s.poster}" data-caption="${s.sceneCaption}">
                 <img src="${s.sceneGif}" data-fallback="${s.poster}" alt="${s.sceneCaption}" />
@@ -1551,12 +1535,29 @@
         .map((ep, index) => ({ ep, index }))
         .filter(({ ep }) => !q || ep.title.toLowerCase().includes(q) || ep.label.toLowerCase().includes(q));
 
-      if (!filtered.length) {
+      const showIntro = Boolean(s.intro && s.intro.audio && (!q || "مقدمة".includes(q) || (s.intro.title || "").toLowerCase().includes(q)));
+      if (!filtered.length && !showIntro) {
         listEl.innerHTML = `<p style="color:var(--text-muted);padding:16px 0;">لا توجد حلقات مطابقة لبحثك.</p>`;
         return;
       }
       const completedMap = loadJsonStorage(STORAGE.completed, {});
-      listEl.innerHTML = filtered.map(({ ep, index }) => `
+      const introRowHtml = showIntro ? `
+        <div class="episode-row" data-series="${s.id}" data-index="-1">
+          <button type="button" class="ep-play-btn" aria-label="تشغيل المقدمة">${ICONS.play}</button>
+          <div class="ep-info">
+            <div class="ep-meta">
+              <span>مقدمة السلسلة</span>
+              ${s.intro.duration ? `<span>• ${s.intro.duration}</span>` : ""}
+            </div>
+            <div class="ep-title">${s.intro.title || `مقدمة ${s.shortTitle}`}</div>
+          </div>
+          <div class="ep-actions">
+            <button type="button" class="ep-action-btn ep-note" title="النص المتزامن في الدفتر" aria-label="النص المتزامن في الدفتر">${ICONS.note}</button>
+            <button type="button" class="ep-action-btn ep-gift" title="إهداء المقدمة" aria-label="إهداء المقدمة">${ICONS.gift}</button>
+          </div>
+        </div>
+      ` : "";
+      listEl.innerHTML = introRowHtml + filtered.map(({ ep, index }) => `
         <div class="episode-row" data-series="${s.id}" data-index="${index}">
           <button type="button" class="ep-play-btn" aria-label="تشغيل ${ep.label}">${ICONS.play}</button>
           <div class="ep-info">
@@ -1579,14 +1580,23 @@
         const toggleThis = () => {
           if (state.seriesId === s.id && state.epIndex === idx) {
             togglePlay();
+          } else if (idx === -1) {
+            loadAndPlayIntro(s.id, true);
           } else {
             loadAndPlay(s.id, idx, true);
           }
         };
         row.querySelector(".ep-play-btn").addEventListener("click", toggleThis);
         row.querySelector(".ep-info").addEventListener("click", toggleThis);
-        row.querySelector(".ep-note").addEventListener("click", openNotes);
-        row.querySelector(".ep-gift").addEventListener("click", () => openGift(s, s.episodes[idx]));
+        row.querySelector(".ep-note").addEventListener("click", () => {
+          if (idx === -1) loadAndPlayIntro(s.id, false);
+          else loadAndPlay(s.id, idx, false);
+          openNotes();
+          switchNotesTab("transcript");
+        });
+        row.querySelector(".ep-gift").addEventListener("click", () => {
+          openGift(s, idx === -1 ? { label: "مقدمة السلسلة", title: s.intro.title || `مقدمة ${s.shortTitle}` } : s.episodes[idx]);
+        });
       });
       syncPlayingUI();
     }
