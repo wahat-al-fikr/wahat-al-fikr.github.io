@@ -10,12 +10,20 @@
     theme: "portal_theme_v1",
     notes: "portal_notes_v1",
     speed: "portal_speed_v1",
+    volume: "portal_volume_v2",
+    playMode: "portal_play_mode_v2",
     ambient: "portal_ambient_v1",
     ambientVol: "portal_ambient_vol_v1",
     lastTrack: "portal_last_track_v1",
     progress: "portal_progress_v2",
     completed: "portal_completed_v2"
   };
+
+  const PLAY_MODES = [
+    { id: "continuous", label: "متواصل", title: "الاستمرار تلقائيًا للحلقة التالية" },
+    { id: "repeat-one", label: "تكرار", title: "تكرار الحلقة الحالية" },
+    { id: "stop-after", label: "توقف", title: "التوقف بعد نهاية الحلقة الحالية" }
+  ];
 
   function loadJsonStorage(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch (_) { return fallback; }
@@ -26,6 +34,11 @@
   function epKey(seriesId, epIndex) { return `${seriesId}:${epIndex}`; }
   let sleepTimerId = null;
   let sleepEndOfEpisode = false;
+  let playModeIdx = 0;
+  let lastVolume = 1;
+  let activeTranscript = null;
+  let activeTrackMeta = null;
+  let speechRec = null;
 
   const SPEEDS = [1, 1.25, 1.5, 2];
 
@@ -228,6 +241,11 @@
           </div>
 
           <div class="player-extras">
+            <div class="volume-control" title="درجة الصوت">
+              <button type="button" class="speed-btn" id="btn-mute" aria-label="كتم أو تفعيل الصوت">🔊</button>
+              <input type="range" class="vol-slider" id="player-volume" min="0" max="1" step="0.02" value="1" aria-label="مستوى الصوت" />
+            </div>
+            <button type="button" class="mode-btn" id="btn-play-mode" title="وضع التشغيل">متواصل</button>
             <button type="button" class="speed-btn" id="btn-speed" title="سرعة التشغيل">1x</button>
             <div class="sleep-wrap">
               <button type="button" class="sleep-btn" id="btn-sleep-toggle" title="مؤقت النوم">نوم</button>
@@ -273,11 +291,27 @@
             </div>
             <button type="button" class="notes-close" id="close-notes-btn" aria-label="إغلاق">${ICONS.close}</button>
           </div>
+          <div class="notes-audio-bar" aria-label="التحكم في الصوت داخل الدفتر">
+            <div class="notes-audio-meta">
+              <span class="notes-audio-title" id="notes-audio-title">لا يوجد صوت نشط</span>
+              <span dir="ltr" id="notes-audio-time">0:00</span>
+            </div>
+            <div class="notes-audio-controls">
+              <button type="button" class="notes-ctrl-btn" id="notes-back-btn" title="تأخير 10 ثوانٍ">-10ث</button>
+              <button type="button" class="notes-ctrl-btn" id="notes-play-btn" title="تشغيل أو إيقاف">تشغيل</button>
+              <button type="button" class="notes-ctrl-btn" id="notes-fwd-btn" title="تقديم 10 ثوانٍ">+10ث</button>
+              <button type="button" class="notes-ctrl-btn" id="notes-speed-btn" title="سرعة التشغيل">1x</button>
+            </div>
+          </div>
           <div class="notes-toolbar">
-            <button type="button" class="paper-btn" id="insert-ts-btn">إدراج التوقيت الحالي</button>
-            <button type="button" class="paper-btn" id="download-notes-btn">حفظ كملف نصي</button>
-            <button type="button" class="paper-btn" id="print-notes-btn">طباعة أنيقة</button>
-            <button type="button" class="paper-btn" id="clear-notes-btn">مسح الصفحة</button>
+            <button type="button" class="paper-btn" id="insert-ts-btn">إدراج التوقيت</button>
+            <button type="button" class="paper-btn" id="insert-ep-btn">نقل الحلقة</button>
+            <button type="button" class="paper-btn" id="insert-seg-btn">الفقرة الحالية</button>
+            <button type="button" class="paper-btn" id="insert-all-btn">كل النص بالتوقيت</button>
+            <button type="button" class="paper-btn" id="notes-dictate-btn">إملاء صوتي</button>
+            <button type="button" class="paper-btn" id="download-notes-btn">حفظ نصي</button>
+            <button type="button" class="paper-btn" id="print-notes-btn">طباعة</button>
+            <button type="button" class="paper-btn" id="clear-notes-btn">مسح</button>
           </div>
           <div class="notes-paper-wrap">
             <textarea class="notes-textarea" id="notes-textarea" placeholder="اكتب خواطرك وملاحظاتك هنا... يُحفظ كل ما تكتبه تلقائيًا."></textarea>
@@ -404,6 +438,15 @@
   function syncPlayingUI() {
     const playBtn = document.getElementById("btn-play");
     if (playBtn) playBtn.innerHTML = state.isPlaying ? ICONS.pause : ICONS.play;
+    const notesPlayBtn = document.getElementById("notes-play-btn");
+    if (notesPlayBtn) notesPlayBtn.textContent = state.isPlaying ? "إيقاف" : "تشغيل";
+    const notesTitle = document.getElementById("notes-audio-title");
+    if (notesTitle && activeTrackMeta) notesTitle.textContent = activeTrackMeta.title;
+    const introBtn = document.getElementById("series-intro-play");
+    if (introBtn) {
+      const isIntro = state.epIndex === -1 && state.seriesId === introBtn.dataset.series;
+      introBtn.innerHTML = isIntro && state.isPlaying ? `${ICONS.pause} <span>إيقاف المقدمة</span>` : `${ICONS.play} <span>استماع للمقدمة</span>`;
+    }
     document.querySelectorAll(".episode-row").forEach((row) => {
       const match = row.dataset.series === state.seriesId && Number(row.dataset.index) === state.epIndex;
       row.classList.toggle("playing", match);
@@ -421,6 +464,14 @@
 
     state.seriesId = seriesId;
     state.epIndex = epIndex;
+    activeTranscript = Array.isArray(ep.transcript) ? ep.transcript : null;
+    activeTrackMeta = {
+      seriesId,
+      seriesTitle: series.shortTitle,
+      label: ep.label,
+      title: `${ep.label} — ${ep.title}`,
+      url: `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}series.html?id=${encodeURIComponent(seriesId)}`
+    };
 
     document.getElementById("player-thumb").src = series.poster;
     document.getElementById("player-ep-title").textContent = `${ep.label} — ${ep.title}`;
@@ -471,6 +522,52 @@
     } else {
       audio.pause();
       state.isPlaying = false;
+      syncPlayingUI();
+    }
+  }
+
+  function loadAndPlayIntro(seriesId, autoPlay = true) {
+    const series = getSeries(seriesId);
+    if (!series || !series.intro || !series.intro.audio) return;
+    const intro = series.intro;
+    const targetSrc = encodeURI(intro.audio);
+    const sameTrack = state.seriesId === seriesId && state.epIndex === -1 && audio.getAttribute("src") === targetSrc && !audio.error;
+
+    state.seriesId = seriesId;
+    state.epIndex = -1;
+    activeTranscript = Array.isArray(intro.transcript) ? intro.transcript : null;
+    activeTrackMeta = {
+      seriesId,
+      seriesTitle: series.shortTitle,
+      label: "المقدمة الصوتية",
+      title: intro.title || `مقدمة ${series.shortTitle}`,
+      url: `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}series.html?id=${encodeURIComponent(seriesId)}`
+    };
+
+    document.getElementById("player-thumb").src = series.poster;
+    document.getElementById("player-ep-title").textContent = activeTrackMeta.title;
+    document.getElementById("player-series-title").textContent = series.shortTitle;
+
+    if (!sameTrack) {
+      audio.setAttribute("src", targetSrc);
+      audio.load();
+      audio.playbackRate = SPEEDS[state.speedIdx];
+      document.getElementById("player-scrubber").value = 0;
+      document.getElementById("time-current").textContent = "0:00";
+      document.getElementById("time-total").textContent = intro.duration || "0:00";
+    }
+
+    if (autoPlay) {
+      audio.play().then(() => {
+        state.isPlaying = true;
+        syncPlayingUI();
+        maybePlayAmbient();
+      }).catch(() => {
+        state.isPlaying = false;
+        syncPlayingUI();
+        toast("تعذّر تشغيل المقدمة الصوتية.");
+      });
+    } else {
       syncPlayingUI();
     }
   }
@@ -536,7 +633,9 @@
         scrubber.value = (audio.currentTime / audio.duration) * 100;
         document.getElementById("time-current").textContent = formatTime(audio.currentTime);
         document.getElementById("time-total").textContent = formatTime(audio.duration);
-        if (state.seriesId && audio.currentTime > 5 && Math.floor(audio.currentTime) % 5 === 0) {
+        const notesTime = document.getElementById("notes-audio-time");
+        if (notesTime) notesTime.textContent = formatTime(audio.currentTime);
+        if (state.seriesId && state.epIndex >= 0 && audio.currentTime > 5 && Math.floor(audio.currentTime) % 5 === 0) {
           const prog = loadJsonStorage(STORAGE.progress, {});
           prog[epKey(state.seriesId, state.epIndex)] = Math.floor(audio.currentTime);
           saveJsonStorage(STORAGE.progress, prog);
@@ -545,7 +644,7 @@
     });
 
     audio.addEventListener("ended", () => {
-      if (state.seriesId) {
+      if (state.seriesId && state.epIndex >= 0) {
         const done = loadJsonStorage(STORAGE.completed, {});
         done[epKey(state.seriesId, state.epIndex)] = true;
         saveJsonStorage(STORAGE.completed, done);
@@ -559,6 +658,21 @@
         toast("توقف التشغيل تلقائيًا بنهاية الحلقة — تصبح على سكينة.");
         return;
       }
+      const mode = PLAY_MODES[playModeIdx].id;
+      if (mode === "repeat-one") {
+        audio.currentTime = 0;
+        audio.play().then(() => { state.isPlaying = true; syncPlayingUI(); }).catch(() => {});
+        return;
+      }
+      if (mode === "stop-after") {
+        syncPlayingUI();
+        toast("انتهت الحلقة وتوقف التشغيل حسب اختيارك.");
+        return;
+      }
+      if (state.epIndex === -1 && state.seriesId) {
+        loadAndPlay(state.seriesId, 0, true);
+        return;
+      }
       stepEpisode(1);
     });
 
@@ -569,19 +683,85 @@
       }
     });
 
+    // Volume slider & mute
+    const volSlider = document.getElementById("player-volume");
+    const muteBtn = document.getElementById("btn-mute");
+    const syncMuteIcon = () => {
+      if (!muteBtn) return;
+      muteBtn.textContent = audio.volume === 0 ? "🔇" : audio.volume < 0.5 ? "🔉" : "🔊";
+    };
+    try {
+      const sv = localStorage.getItem(STORAGE.volume);
+      if (sv !== null) {
+        const v = Math.max(0, Math.min(1, Number(sv)));
+        audio.volume = v;
+        if (v > 0) lastVolume = v;
+        if (volSlider) volSlider.value = String(v);
+      }
+    } catch (_) {}
+    syncMuteIcon();
+    if (volSlider) {
+      volSlider.addEventListener("input", () => {
+        const v = Math.max(0, Math.min(1, Number(volSlider.value)));
+        audio.volume = v;
+        if (v > 0) lastVolume = v;
+        syncMuteIcon();
+        try { localStorage.setItem(STORAGE.volume, String(v)); } catch (_) {}
+      });
+    }
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        if (audio.volume > 0) { lastVolume = audio.volume; audio.volume = 0; }
+        else { audio.volume = lastVolume || 1; }
+        if (volSlider) volSlider.value = String(audio.volume);
+        syncMuteIcon();
+        try { localStorage.setItem(STORAGE.volume, String(audio.volume)); } catch (_) {}
+      });
+    }
+
+    // Playback mode toggle (continuous / repeat-one / stop-after)
+    const modeBtn = document.getElementById("btn-play-mode");
+    try {
+      const savedMode = localStorage.getItem(STORAGE.playMode);
+      const foundIdx = PLAY_MODES.findIndex((m) => m.id === savedMode);
+      if (foundIdx >= 0) playModeIdx = foundIdx;
+    } catch (_) {}
+    const syncModeBtn = () => {
+      if (!modeBtn) return;
+      const m = PLAY_MODES[playModeIdx];
+      modeBtn.textContent = m.label;
+      modeBtn.title = m.title;
+      modeBtn.classList.toggle("active", m.id !== "continuous");
+    };
+    syncModeBtn();
+    if (modeBtn) {
+      modeBtn.addEventListener("click", () => {
+        playModeIdx = (playModeIdx + 1) % PLAY_MODES.length;
+        const m = PLAY_MODES[playModeIdx];
+        syncModeBtn();
+        try { localStorage.setItem(STORAGE.playMode, m.id); } catch (_) {}
+        toast(`وضع التشغيل: ${m.title}`);
+      });
+    }
+
     // Speed toggle
     const speedBtn = document.getElementById("btn-speed");
+    const syncSpeedAll = (spd) => {
+      audio.playbackRate = spd;
+      speedBtn.textContent = `${spd}x`;
+      const nsb = document.getElementById("notes-speed-btn");
+      if (nsb) nsb.textContent = `${spd}x`;
+    };
     try {
       const savedSpeed = Number(localStorage.getItem(STORAGE.speed));
       const idx = SPEEDS.indexOf(savedSpeed);
       if (idx >= 0) state.speedIdx = idx;
     } catch (_) {}
-    speedBtn.textContent = `${SPEEDS[state.speedIdx]}x`;
+    syncSpeedAll(SPEEDS[state.speedIdx]);
     speedBtn.addEventListener("click", () => {
       state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
       const spd = SPEEDS[state.speedIdx];
-      audio.playbackRate = spd;
-      speedBtn.textContent = `${spd}x`;
+      syncSpeedAll(spd);
       try { localStorage.setItem(STORAGE.speed, String(spd)); } catch (_) {}
     });
 
@@ -706,14 +886,101 @@
     document.getElementById("close-notes-btn").addEventListener("click", closeNotes);
     notesBd.addEventListener("click", (e) => { if (e.target === notesBd) closeNotes(); });
 
-    document.getElementById("insert-ts-btn").addEventListener("click", () => {
-      const s = getSeries(state.seriesId);
-      const ep = s ? s.episodes[state.epIndex] : null;
-      const stamp = `[${formatTime(audio.currentTime)}]${ep ? ` (${s.shortTitle} - ${ep.label})` : ""} `;
+    const insertIntoNotes = (text) => {
       const pos = ta.selectionStart ?? ta.value.length;
-      ta.value = ta.value.slice(0, pos) + stamp + ta.value.slice(pos);
+      ta.value = ta.value.slice(0, pos) + text + ta.value.slice(pos);
       ta.dispatchEvent(new Event("input"));
       ta.focus();
+    };
+
+    // In-notes audio controls
+    document.getElementById("notes-play-btn").addEventListener("click", togglePlay);
+    document.getElementById("notes-back-btn").addEventListener("click", () => {
+      if (isFinite(audio.duration)) audio.currentTime = Math.max(0, audio.currentTime - 10);
+    });
+    document.getElementById("notes-fwd-btn").addEventListener("click", () => {
+      if (isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+    });
+    document.getElementById("notes-speed-btn").addEventListener("click", () => {
+      speedBtn.click();
+    });
+
+    document.getElementById("insert-ts-btn").addEventListener("click", () => {
+      const meta = activeTrackMeta;
+      const stamp = `[${formatTime(audio.currentTime)}]${meta ? ` (${meta.seriesTitle} - ${meta.label})` : ""} `;
+      insertIntoNotes(stamp);
+    });
+
+    document.getElementById("insert-ep-btn").addEventListener("click", () => {
+      if (!activeTrackMeta) { toast("شغّل حلقة أولًا لنقلها إلى الدفتر."); return; }
+      const block = `\n— ${activeTrackMeta.title} (${activeTrackMeta.seriesTitle})\n[التوقيت: ${formatTime(audio.currentTime)}]\n${activeTrackMeta.url}\n`;
+      insertIntoNotes(block);
+      toast("تم نقل بيانات الحلقة إلى دفتر الخواطر.");
+    });
+
+    document.getElementById("insert-seg-btn").addEventListener("click", () => {
+      const t = audio.currentTime || 0;
+      if (activeTranscript && activeTranscript.length) {
+        const seg = activeTranscript.find((x) => t >= x.start && t <= x.end) || activeTranscript[0];
+        insertIntoNotes(`\n[${formatTime(seg.start)}–${formatTime(seg.end)}] ${seg.text}\n`);
+        toast("تم إدراج نص الفقرة الصوتية الحالية.");
+      } else {
+        insertIntoNotes(`\n[مقطع صوتي عند ${formatTime(t)}] (${activeTrackMeta ? activeTrackMeta.title : "الحلقة الحالية"}): `);
+        toast("لا يوجد تفريغ نصي مُرفق لهذه الحلقة بعد — تم إدراج توقيت الفقرة (يمكنك استخدام الإملاء الصوتي).");
+      }
+    });
+
+    document.getElementById("insert-all-btn").addEventListener("click", () => {
+      if (activeTranscript && activeTranscript.length) {
+        const header = `\n=== ${activeTrackMeta ? activeTrackMeta.title : "النص الكامل"} ===\n`;
+        const body = activeTranscript.map((x) => `[${formatTime(x.start)}] ${x.text}`).join("\n");
+        insertIntoNotes(`${header}${body}\n`);
+        toast("تم إدراج النص الكامل مع التوقيت.");
+      } else {
+        toast("التفريغ النصي الكامل غير مُضاف لهذه الحلقة بعد — يتوفر حاليًا لمقدمة «ياما في الجراب يا حاوي».");
+      }
+    });
+
+    // Live Arabic Speech-to-Text dictation inside Notes Drawer
+    const dictateBtn = document.getElementById("notes-dictate-btn");
+    const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    dictateBtn.addEventListener("click", () => {
+      if (!SpeechAPI) {
+        toast("متصفحك لا يدعم الإملاء الصوتي المباشر (جرّب Chrome أو Edge).");
+        return;
+      }
+      if (speechRec) {
+        speechRec.stop();
+        speechRec = null;
+        dictateBtn.classList.remove("is-rec");
+        dictateBtn.textContent = "إملاء صوتي";
+        return;
+      }
+      speechRec = new SpeechAPI();
+      speechRec.lang = "ar-EG";
+      speechRec.continuous = true;
+      speechRec.interimResults = false;
+      speechRec.onresult = (ev) => {
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          if (ev.results[i].isFinal) {
+            insertIntoNotes(`[${formatTime(audio.currentTime)}] ${ev.results[i][0].transcript.trim()}\n`);
+          }
+        }
+      };
+      speechRec.onerror = () => {
+        dictateBtn.classList.remove("is-rec");
+        dictateBtn.textContent = "إملاء صوتي";
+        speechRec = null;
+      };
+      speechRec.onend = () => {
+        dictateBtn.classList.remove("is-rec");
+        dictateBtn.textContent = "إملاء صوتي";
+        speechRec = null;
+      };
+      speechRec.start();
+      dictateBtn.classList.add("is-rec");
+      dictateBtn.textContent = "إيقاف الإملاء";
+      toast("بدأ الإملاء الصوتي — تحدّث الآن ليُكتب مع التوقيت.");
     });
     document.getElementById("download-notes-btn").addEventListener("click", () => {
       const blob = new Blob([ta.value || "دفتر الخواطر"], { type: "text/plain;charset=utf-8" });
@@ -991,6 +1258,21 @@
               </div>
             </article>
 
+            ${s.intro && s.intro.audio ? `
+            <div class="series-intro-card">
+              <div class="series-intro-info">
+                <div>
+                  <span class="series-intro-badge">مقدمة صوتية للسلسلة</span>
+                  <div class="series-intro-title">${s.intro.title || `مقدمة ${s.shortTitle}`}</div>
+                  <div class="series-intro-sub">المدة: ${s.intro.duration || "—"} ${s.intro.transcript ? "• نص موقّت متاح داخل دفتر الخواطر" : ""}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="series-intro-play" data-series="${s.id}">${ICONS.play} <span>استماع للمقدمة</span></button>
+                <button type="button" class="btn-secondary" id="series-intro-notes">${ICONS.note} <span>النص في الدفتر</span></button>
+              </div>
+            </div>` : ""}
+
             <div class="episodes-toolbar">
               <h2 class="section-title">قائمة الحلقات</h2>
               <div class="search-box">
@@ -1056,6 +1338,23 @@
     document.getElementById("ep-search").addEventListener("input", (e) => renderList(e.target.value));
     document.getElementById("series-play-first").addEventListener("click", () => loadAndPlay(s.id, 0, true));
     document.getElementById("series-gift-btn").addEventListener("click", () => openGift(s, null));
+    const introPlayBtn = document.getElementById("series-intro-play");
+    if (introPlayBtn) {
+      introPlayBtn.addEventListener("click", () => {
+        if (state.seriesId === s.id && state.epIndex === -1) togglePlay();
+        else loadAndPlayIntro(s.id, true);
+      });
+    }
+    const introNotesBtn = document.getElementById("series-intro-notes");
+    if (introNotesBtn) {
+      introNotesBtn.addEventListener("click", () => {
+        loadAndPlayIntro(s.id, false);
+        openNotes();
+        if (s.intro && Array.isArray(s.intro.transcript) && s.intro.transcript.length) {
+          document.getElementById("insert-all-btn").click();
+        }
+      });
+    }
 
     main.querySelectorAll("[data-zoom]").forEach((el) => {
       el.addEventListener("click", () => {
