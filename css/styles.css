@@ -2696,3 +2696,65 @@ body {
     white-space: nowrap;
   }
 }
+
+/* =========================================================
+   V2.5 Poster Full-Height Fill, Form Selects & Tighter Space
+   ========================================================= */
+.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.page-article-card {
+  padding: 26px 28px;
+}
+.smart-form-shell {
+  padding: 24px 26px;
+}
+
+@media (max-width: 720px) {
+  /* Fill empty space around series poster by stretching full height beside card */
+  .companion-column {
+    grid-template-columns: 126px 1fr !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  .companion-poster {
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .companion-poster img {
+    width: 100%;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: cover;
+  }
+  .companion-card {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page-article-card,
+  .smart-form-shell {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 440px) {
+  .companion-column {
+    grid-template-columns: 112px 1fr !important;
+  }
+}

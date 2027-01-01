@@ -251,15 +251,34 @@
     if (!main) return;
     const notifEmail = getNotificationEmail();
 
+    const TEMPLATES = {
+      article: [
+        { label: "اختر قالبًا جاهزًا (اختياري)...", title: "", body: "" },
+        { label: "مقال تفكيك شبهة معاصرة", title: "تفكيك شبهة: ", body: "الفكرة الأساسية:\nأوجه الإشكال في الطرح:\nالرد البرهاني والهادئ:\nالخلاصة:" },
+        { label: "تأمل فكري أو روحي", title: "تأمل في: ", body: "مدخل التأمل:\nالفكرة المحورية:\nرسالة ختامية للقارئ:" },
+        { label: "قراءة أو مراجعة كتاب", title: "قراءة في كتاب: ", body: "اسم الكتاب والمؤلف:\nأهم الأفكار التي لفتت نظري:\nلماذا أنصح بقراءته:" }
+      ],
+      course: [
+        { label: "اختر قالبًا جاهزًا (اختياري)...", title: "", body: "" },
+        { label: "دورة تأسيسية متعددة الدروس", title: "دورة: ", body: "الفئة المستهدفة:\nعدد الدروس المقترحة:\nأهم المحاور:\n1. \n2. \n3. \nالنتيجة المتوقعة للمشارك:" },
+        { label: "ورشة تطبيقية قصيرة", title: "ورشة: ", body: "هدف الورشة:\nالمدة الزمنية:\nالمحاور الرئيسية:\nالمتطلبات:" }
+      ],
+      competition: [
+        { label: "اختر قالبًا جاهزًا (اختياري)...", title: "", body: "" },
+        { label: "مسابقة معرفية أو بحثية", title: "مسابقة: ", body: "فكرة المسابقة:\nشروط المشاركة:\nآلية التقييم:\nالجائزة أو التقدير المقترح:\nالموعد المقترح:" },
+        { label: "تحدي تلخيص حلقات", title: "تحدي تلخيص: ", body: "السلسلة المستهدفة:\nالمطلوب من المشارك:\nمعايير اختيار الفائزين:" }
+      ]
+    };
+
     main.innerHTML = `
-      <div class="container" style="padding-top:36px;">
+      <div class="container" style="padding-top:20px;">
         <div class="smart-form-shell">
-          <span class="hero-eyebrow">تُراجع من الإدارة قبل النشر</span>
-          <h1 style="margin-top:10px;">أرسل مشاركتك (مقال • دورة • مسابقة)</h1>
-          <p style="color:var(--text-soft);margin:8px 0 20px;">املأ النموذج التالي ليصل إلى إدارة البوابة عبر البريد <strong>${esc(notifEmail)}</strong> وتذكرة جاهزة للاستيراد في صندوق المراجعة داخل لوحة التحكم.</p>
+          <span class="hero-eyebrow">مساهمة مجتمعية • تُراجع قبل النشر</span>
+          <h1 style="margin-top:8px;">شاركنا بصوتك وفكرك</h1>
+          <p style="color:var(--text-soft);margin:8px 0 18px;line-height:1.8;">الكلمة الصادقة تبقى أثرًا يمتد، والفكرة الهادئة قد تفتح لغيرك باب يقين لم يطرقه من قبل. نرحّب بمشاركاتكم من المقالات والدورات والمسابقات — وكل مساهمة تُراجع بعناية ثم تُنشر باسم صاحبها.</p>
 
           <form id="contribute-form" novalidate>
-            <label style="display:block;font-size:.88rem;color:var(--text-soft);margin-bottom:6px;">نوع المشاركة</label>
+            <label style="display:block;font-size:.86rem;color:var(--text-soft);margin-bottom:6px;">نوع المشاركة</label>
             <div class="topic-grid" id="contrib-types">
               <button type="button" class="topic-card active" data-type="article"><strong>مقال فكري</strong><span>نص أو دراسة هادئة</span></button>
               <button type="button" class="topic-card" data-type="course"><strong>دورة تعليمية</strong><span>منهج أو سلسلة دروس</span></button>
@@ -268,8 +287,13 @@
             <input type="hidden" id="c-type" value="article" />
 
             <div class="field-group">
+              <label for="c-template">قالب جاهز للتعبئة (يمكنك تعديله بحرية)</label>
+              <select id="c-template" class="form-select"></select>
+            </div>
+
+            <div class="field-group">
               <label for="c-title">عنوان المشاركة *</label>
-              <input id="c-title" type="text" placeholder="مثال: مدخل مبسط إلى البرهان الكوني" required />
+              <input id="c-title" type="text" placeholder="عنوان واضح وموجز" required />
               <div class="field-error" id="err-c-title"></div>
             </div>
 
@@ -301,11 +325,11 @@
 
             <div class="field-group">
               <label for="c-summary">ملخص أو محتوى المشاركة *</label>
-              <textarea id="c-summary" rows="5" placeholder="اشرح فكرة المقال أو محاور الدورة أو شروط المسابقة..." required></textarea>
+              <textarea id="c-summary" rows="5" placeholder="اكتب تفاصيل المشاركة هنا..." required></textarea>
               <div class="field-error" id="err-c-summary"></div>
             </div>
 
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
               <button type="submit" class="btn-primary">إرسال المشاركة للمراجعة</button>
               <button type="button" class="btn-secondary" id="c-download-btn">تنزيل كتذكرة JSON للإدارة</button>
             </div>
@@ -315,10 +339,28 @@
       </div>`;
 
     const typeInput = document.getElementById("c-type");
+    const tplSelect = document.getElementById("c-template");
+    function populateTemplates() {
+      const list = TEMPLATES[typeInput.value] || TEMPLATES.article;
+      tplSelect.innerHTML = list.map((t, i) => `<option value="${i}">${esc(t.label)}</option>`).join("");
+    }
+    populateTemplates();
+    tplSelect.addEventListener("change", () => {
+      const list = TEMPLATES[typeInput.value] || TEMPLATES.article;
+      const tpl = list[Number(tplSelect.value)];
+      if (tpl && tpl.body) {
+        const titleEl = document.getElementById("c-title");
+        const sumEl = document.getElementById("c-summary");
+        if (!titleEl.value.trim()) titleEl.value = tpl.title;
+        sumEl.value = tpl.body;
+        sumEl.focus();
+      }
+    });
     main.querySelectorAll("#contrib-types .topic-card").forEach((btn) => {
       btn.addEventListener("click", () => {
         typeInput.value = btn.dataset.type;
         main.querySelectorAll("#contrib-types .topic-card").forEach((b) => b.classList.toggle("active", b === btn));
+        populateTemplates();
       });
     });
 
@@ -443,11 +485,10 @@
     let activeTopic = TOPICS[0];
 
     main.innerHTML = `
-      <div class="container" style="padding-top:36px;">
+      <div class="container" style="padding-top:20px;">
         <div class="smart-form-shell">
-          <span class="hero-eyebrow">نموذج ذكي وتفاعلي</span>
-          <h1 style="margin-top:10px;">تواصل معنا</h1>
-          <p style="color:var(--text-soft);margin:8px 0 18px;">اختر نوع رسالتك لتظهر لك الحقول المناسبة واقتراحات كتابة سريعة تسهّل عليك الوصول إلينا.</p>
+          <h1 style="margin:0 0 6px;">تواصل معنا</h1>
+          <p style="color:var(--text-soft);margin:0 0 16px;">اختر نوع رسالتك أو أحد القوالب الجاهزة وعدّل عليه كما تشاء.</p>
 
           <form id="contact-form" novalidate>
             <div class="topic-grid" id="topic-grid">
@@ -457,6 +498,11 @@
                   <span>${esc(t.hint)}</span>
                 </button>
               `).join("")}
+            </div>
+
+            <div class="field-group">
+              <label for="ct-template">نص جاهز للتعديل (اختياري)</label>
+              <select id="ct-template" class="form-select"></select>
             </div>
 
             <div class="form-grid-2">
@@ -488,7 +534,7 @@
             <div class="field-group">
               <label for="ct-msg">رسالتك *</label>
               <div class="prompt-chips" id="prompt-chips"></div>
-              <textarea id="ct-msg" rows="5" placeholder="اكتب رسالتك هنا أو انقر على إحدى العبارات أعلاه لتبدأ بها..." required></textarea>
+              <textarea id="ct-msg" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
               <div class="field-error" id="err-ct-msg"></div>
             </div>
 
@@ -499,9 +545,11 @@
       </div>`;
 
     const msgEl = document.getElementById("ct-msg");
+    const ctTpl = document.getElementById("ct-template");
     function renderPrompts() {
       document.getElementById("ct-extra-label").textContent = activeTopic.extraLabel;
       document.getElementById("ct-extra").placeholder = activeTopic.extraPlaceholder;
+      ctTpl.innerHTML = `<option value="">اختر نصًا جاهزًا (اختياري)...</option>` + activeTopic.prompts.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
       const chips = document.getElementById("prompt-chips");
       chips.innerHTML = activeTopic.prompts.map((p) => `<button type="button" class="prompt-chip">${esc(p)}</button>`).join("");
       chips.querySelectorAll(".prompt-chip").forEach((c) => {
@@ -511,6 +559,12 @@
         });
       });
     }
+    ctTpl.addEventListener("change", () => {
+      if (ctTpl.value) {
+        msgEl.value = ctTpl.value + " ";
+        msgEl.focus();
+      }
+    });
     renderPrompts();
 
     main.querySelectorAll("#topic-grid .topic-card").forEach((btn) => {
