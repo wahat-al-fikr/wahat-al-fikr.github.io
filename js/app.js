@@ -435,17 +435,6 @@
             </div>
             <button type="button" class="mode-btn" id="btn-play-mode" title="وضع التشغيل">متواصل</button>
             <button type="button" class="speed-btn" id="btn-speed" title="سرعة التشغيل">1x</button>
-            <div class="sleep-wrap">
-              <button type="button" class="sleep-btn" id="btn-sleep-toggle" title="مؤقت النوم">نوم</button>
-              <div class="sleep-popover" id="sleep-popover">
-                <button type="button" class="sleep-opt" data-sleep="0">إيقاف المؤقت</button>
-                <button type="button" class="sleep-opt" data-sleep="15">بعد 15 دقيقة</button>
-                <button type="button" class="sleep-opt" data-sleep="30">بعد 30 دقيقة</button>
-                <button type="button" class="sleep-opt" data-sleep="45">بعد 45 دقيقة</button>
-                <button type="button" class="sleep-opt" data-sleep="60">بعد 60 دقيقة</button>
-                <button type="button" class="sleep-opt" data-sleep="end">نهاية الحلقة الحالية</button>
-              </div>
-            </div>
             <div class="ambient-wrap">
               <button type="button" class="icon-pill-btn" id="btn-ambient-toggle" aria-expanded="false">
                 ${ICONS.waves}
