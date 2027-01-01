@@ -751,8 +751,13 @@
 
   function togglePlay() {
     if (!audio.src) {
-      const defaultSeries = document.body.dataset.seriesId || DATA.series[0]?.id;
-      loadAndPlay(defaultSeries, 0, true);
+      const defaultSeriesId = document.body.dataset.seriesId || DATA.series[0]?.id;
+      const defaultSeries = getSeries(defaultSeriesId);
+      if (defaultSeries && defaultSeries.intro && defaultSeries.intro.audio) {
+        loadAndPlayIntro(defaultSeriesId, true);
+      } else {
+        loadAndPlay(defaultSeriesId, 0, true);
+      }
       return;
     }
     if (audio.paused) {
@@ -1458,7 +1463,11 @@
       });
     }
     main.querySelectorAll(".quick-play-btn").forEach((btn) => {
-      btn.addEventListener("click", () => loadAndPlay(btn.dataset.series, 0, true));
+      btn.addEventListener("click", () => {
+        const s = getSeries(btn.dataset.series);
+        if (s && s.intro && s.intro.audio) loadAndPlayIntro(s.id, true);
+        else loadAndPlay(btn.dataset.series, 0, true);
+      });
     });
     main.querySelectorAll("[data-zoom]").forEach((el) => {
       el.addEventListener("click", () => {
@@ -1494,7 +1503,7 @@
               <div class="meta-row"><span>المدة الإجمالية</span><strong>${s.totalDuration}</strong></div>
               <div class="meta-row"><span>الأداء الصوتي</span><strong>${s.voices}</strong></div>
               <div class="companion-actions">
-                <button type="button" class="btn-primary" id="series-play-first">تشغيل الحلقة الأولى</button>
+                <button type="button" class="btn-primary" id="series-play-first">${s.intro && s.intro.audio ? "تشغيل المقدمة" : "تشغيل الحلقة الأولى"}</button>
                 <button type="button" class="btn-secondary" id="series-gift-btn">${ICONS.gift} <span>إهداء السلسلة</span></button>
               </div>
             </div>
@@ -1508,14 +1517,6 @@
               <p class="series-hero-desc">${s.longDescription}</p>
             </div>
 
-            <article class="scene-card">
-              <div class="scene-media" data-zoom="${s.sceneGif}" data-fallback-zoom="${s.poster}" data-caption="${s.sceneCaption}">
-                <img src="${s.sceneGif}" data-fallback="${s.poster}" alt="${s.sceneCaption}" />
-                <div class="scene-scrim"></div>
-                <span class="scene-tag">${s.sceneCaption}</span>
-              </div>
-            </article>
-
             ${s.intro && s.intro.audio ? `
             <div class="series-intro-card">
               <div class="series-intro-info">
@@ -1524,13 +1525,21 @@
                   <span class="series-intro-dur" dir="ltr">${s.intro.duration || "—"}</span>
                 </div>
                 <div class="series-intro-title">${s.intro.title || `مقدمة ${s.shortTitle}`}</div>
-                ${s.intro.transcript ? `<div class="series-intro-sub">نص موقّت متاح داخل دفتر الخواطر</div>` : ""}
+                <div class="series-intro-sub">تبدأ السلسلة بها ثم تنتقل تلقائيًا إلى الحلقة الأولى • النص الموقّت متاح في دفتر الخواطر</div>
               </div>
               <div class="series-intro-actions">
                 <button type="button" class="btn-primary" id="series-intro-play" data-series="${s.id}">${ICONS.play} <span>استماع للمقدمة</span></button>
                 <button type="button" class="btn-secondary" id="series-intro-notes">${ICONS.note} <span>النص في الدفتر</span></button>
               </div>
             </div>` : ""}
+
+            <article class="scene-card">
+              <div class="scene-media" data-zoom="${s.sceneGif}" data-fallback-zoom="${s.poster}" data-caption="${s.sceneCaption}">
+                <img src="${s.sceneGif}" data-fallback="${s.poster}" alt="${s.sceneCaption}" />
+                <div class="scene-scrim"></div>
+                <span class="scene-tag">${s.sceneCaption}</span>
+              </div>
+            </article>
 
             <div class="episodes-toolbar">
               <h2 class="section-title">قائمة الحلقات</h2>
@@ -1595,7 +1604,10 @@
 
     renderList();
     document.getElementById("ep-search").addEventListener("input", (e) => renderList(e.target.value));
-    document.getElementById("series-play-first").addEventListener("click", () => loadAndPlay(s.id, 0, true));
+    document.getElementById("series-play-first").addEventListener("click", () => {
+      if (s.intro && s.intro.audio) loadAndPlayIntro(s.id, true);
+      else loadAndPlay(s.id, 0, true);
+    });
     document.getElementById("series-gift-btn").addEventListener("click", () => openGift(s, null));
     const introPlayBtn = document.getElementById("series-intro-play");
     if (introPlayBtn) {
@@ -1609,9 +1621,7 @@
       introNotesBtn.addEventListener("click", () => {
         loadAndPlayIntro(s.id, false);
         openNotes();
-        if (s.intro && Array.isArray(s.intro.transcript) && s.intro.transcript.length) {
-          document.getElementById("insert-all-btn").click();
-        }
+        switchNotesTab("transcript");
       });
     }
 
