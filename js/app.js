@@ -1319,13 +1319,14 @@
             ${s.intro && s.intro.audio ? `
             <div class="series-intro-card">
               <div class="series-intro-info">
-                <div>
+                <div class="series-intro-head">
                   <span class="series-intro-badge">مقدمة صوتية للسلسلة</span>
-                  <div class="series-intro-title">${s.intro.title || `مقدمة ${s.shortTitle}`}</div>
-                  <div class="series-intro-sub">المدة: ${s.intro.duration || "—"} ${s.intro.transcript ? "• نص موقّت متاح داخل دفتر الخواطر" : ""}</div>
+                  <span class="series-intro-dur" dir="ltr">${s.intro.duration || "—"}</span>
                 </div>
+                <div class="series-intro-title">${s.intro.title || `مقدمة ${s.shortTitle}`}</div>
+                ${s.intro.transcript ? `<div class="series-intro-sub">نص موقّت متاح داخل دفتر الخواطر</div>` : ""}
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <div class="series-intro-actions">
                 <button type="button" class="btn-primary" id="series-intro-play" data-series="${s.id}">${ICONS.play} <span>استماع للمقدمة</span></button>
                 <button type="button" class="btn-secondary" id="series-intro-notes">${ICONS.note} <span>النص في الدفتر</span></button>
               </div>
