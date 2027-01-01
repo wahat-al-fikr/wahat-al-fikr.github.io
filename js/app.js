@@ -293,6 +293,8 @@
   function renderHeader(activePage) {
     const mount = document.getElementById("site-header");
     if (!mount) return;
+    const seriesItems = DATA.series.filter((s) => s.published !== false);
+    const customPages = (DATA.pages || []).filter((p) => p.published !== false && p.showInNav);
     mount.innerHTML = `
       <header class="site-header">
         <div class="container header-inner">
@@ -306,15 +308,15 @@
 
           <nav class="header-nav" aria-label="التنقل الرئيسي">
             <a class="nav-link ${activePage === "home" ? "active" : ""}" href="index.html">الرئيسية</a>
-            ${DATA.series.filter((s) => s.published !== false).map((s) => {
-              const navLabel = s.id === "nadwa-s1" ? "ندوة الجامعة 1"
-                : s.id === "nadwa-s2" ? "ندوة الجامعة 2"
+            ${seriesItems.map((s) => {
+              const navLabel = s.id === "nadwa-s1" ? "ندوة 1"
+                : s.id === "nadwa-s2" ? "ندوة 2"
                 : s.shortTitle.split("—")[0].trim();
               const href = s.slug || `series.html?id=${encodeURIComponent(s.id)}`;
               return `<a class="nav-link ${activePage === s.id ? "active" : ""}" href="${href}">${navLabel}</a>`;
             }).join("")}
             <a class="nav-link ${activePage === "community" ? "active" : ""}" href="community.html">المجتمع</a>
-            ${(DATA.pages || []).filter((p) => p.published !== false && p.showInNav).map((p) => `
+            ${customPages.map((p) => `
               <a class="nav-link ${activePage === "page:" + p.slug ? "active" : ""}" href="page.html?slug=${encodeURIComponent(p.slug)}">${p.navLabel || p.title}</a>
             `).join("")}
             <a class="nav-link ${activePage === "contact" ? "active" : ""}" href="contact.html">اتصل بنا</a>
@@ -326,10 +328,38 @@
               <button type="button" class="theme-btn" data-theme="daylight">نهاري مشرق</button>
               <button type="button" class="theme-btn" data-theme="studio">استوديو عصري</button>
             </div>
-            <button type="button" class="icon-pill-btn" id="open-notes-btn">
+            <button type="button" class="icon-pill-btn header-notes-btn" id="open-notes-btn" aria-label="دفتر الخواطر">
               ${ICONS.note}
-              <span>دفتر الخواطر</span>
+              <span class="notes-btn-label">دفتر الخواطر</span>
             </button>
+            <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="القائمة" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+          <div class="mobile-nav-section-title">التنقل السريع</div>
+          <div class="mobile-nav-grid">
+            <a class="mobile-nav-link ${activePage === "home" ? "active" : ""}" href="index.html">الرئيسية</a>
+            <a class="mobile-nav-link ${activePage === "community" ? "active" : ""}" href="community.html">المجتمع والدورات</a>
+            <a class="mobile-nav-link ${activePage === "contribute" ? "active" : ""}" href="contribute.html">أرسل مشاركتك</a>
+            <a class="mobile-nav-link ${activePage === "contact" ? "active" : ""}" href="contact.html">اتصل بنا</a>
+            ${customPages.map((p) => `<a class="mobile-nav-link ${activePage === "page:" + p.slug ? "active" : ""}" href="page.html?slug=${encodeURIComponent(p.slug)}">${p.navLabel || p.title}</a>`).join("")}
+          </div>
+          <div class="mobile-nav-section-title">السلاسل الصوتية</div>
+          <div class="mobile-nav-list">
+            ${seriesItems.map((s) => `
+              <a class="mobile-nav-series ${activePage === s.id ? "active" : ""}" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">
+                <span>${s.shortTitle}</span>
+                <span class="mobile-nav-meta">${s.episodes.length} حلقة</span>
+              </a>
+            `).join("")}
+          </div>
+          <div class="mobile-nav-section-title">المظهر</div>
+          <div class="mobile-theme-row">
+            <button type="button" class="theme-btn" data-theme="obsidian">ليلي دافئ</button>
+            <button type="button" class="theme-btn" data-theme="daylight">نهاري مشرق</button>
+            <button type="button" class="theme-btn" data-theme="studio">استوديو عصري</button>
           </div>
         </div>
       </header>
@@ -339,6 +369,23 @@
     });
     const notesBtn = document.getElementById("open-notes-btn");
     if (notesBtn) notesBtn.addEventListener("click", openNotes);
+    const menuBtn = document.getElementById("btn-mobile-menu");
+    const menuDrawer = document.getElementById("mobile-nav-drawer");
+    if (menuBtn && menuDrawer) {
+      menuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = menuDrawer.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuDrawer.setAttribute("aria-hidden", String(!open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!menuDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
+          menuDrawer.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuDrawer.setAttribute("aria-hidden", "true");
+        }
+      });
+    }
   }
 
   function renderFooter() {
@@ -1446,8 +1493,10 @@
               <div class="meta-row"><span>عدد الحلقات</span><strong>${s.episodes.length} حلقة</strong></div>
               <div class="meta-row"><span>المدة الإجمالية</span><strong>${s.totalDuration}</strong></div>
               <div class="meta-row"><span>الأداء الصوتي</span><strong>${s.voices}</strong></div>
-              <button type="button" class="btn-primary" id="series-play-first">تشغيل الحلقة الأولى</button>
-              <button type="button" class="btn-secondary" id="series-gift-btn">${ICONS.gift} <span>إهداء السلسلة</span></button>
+              <div class="companion-actions">
+                <button type="button" class="btn-primary" id="series-play-first">تشغيل الحلقة الأولى</button>
+                <button type="button" class="btn-secondary" id="series-gift-btn">${ICONS.gift} <span>إهداء السلسلة</span></button>
+              </div>
             </div>
           </aside>
 

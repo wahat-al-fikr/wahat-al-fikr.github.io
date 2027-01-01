@@ -2549,3 +2549,150 @@ body {
     height: 28px;
   }
 }
+
+/* =========================================================
+   V2.4 Slim Mobile Navigation System & Compact Companion Card
+   ========================================================= */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+.mobile-nav-drawer {
+  display: none;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 12px 16px 16px;
+  box-shadow: var(--shadow);
+  max-height: 75vh;
+  overflow-y: auto;
+}
+.mobile-nav-drawer.open {
+  display: block;
+}
+.mobile-nav-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 10px 0 6px;
+}
+.mobile-nav-section-title:first-child {
+  margin-top: 0;
+}
+.mobile-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.mobile-nav-link {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: center;
+}
+.mobile-nav-link.active,
+.mobile-nav-series.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.mobile-nav-list {
+  display: grid;
+  gap: 5px;
+}
+.mobile-nav-series {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.84rem;
+}
+.mobile-nav-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.mobile-theme-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.mobile-theme-row .theme-btn {
+  padding: 7px 6px;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.companion-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 780px) {
+  /* Single ultra-slim sticky header (~52px instead of ~160px!) */
+  .site-header {
+    padding: 6px 0;
+  }
+  .header-inner {
+    flex-wrap: nowrap !important;
+    gap: 8px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .brand-title {
+    font-size: 1.02rem;
+  }
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+  }
+  .header-nav,
+  .header-actions .theme-switcher,
+  .notes-btn-label {
+    display: none !important;
+  }
+  .header-notes-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  /* Compact breadcrumb & series companion card */
+  .breadcrumb {
+    margin: 6px 0 8px;
+    padding: 4px 0;
+    font-size: 0.76rem;
+  }
+  .companion-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .companion-actions .btn-primary,
+  .companion-actions .btn-secondary {
+    padding: 7px 8px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+}
