@@ -2298,3 +2298,254 @@ body {
   width: auto;
   accent-color: var(--accent);
 }
+
+/* ---------- V2.2: Synchronized Transcript Tab inside Notes Drawer ---------- */
+.notes-view-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px 18px;
+  background: #f0e6d2;
+  border-bottom: 1px solid #dfd0b4;
+}
+.notes-view-tab {
+  border: 1px solid rgba(124, 98, 60, 0.28);
+  background: #fbf6eb;
+  color: #4f3d26;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.notes-view-tab.active {
+  background: #8f6420;
+  color: #fffaf0;
+  border-color: #7b551a;
+}
+
+.notes-transcript-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px 24px;
+  background: #fbf6eb;
+  color: #2f2518;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.notes-transcript-wrap.open {
+  display: flex;
+}
+.transcript-head-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(160, 134, 92, 0.22);
+  font-size: 0.8rem;
+  color: #6b573b;
+}
+.transcript-seg {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(160, 134, 92, 0.16);
+  background: rgba(255, 253, 248, 0.8);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.transcript-seg:hover {
+  border-color: rgba(143, 100, 32, 0.45);
+  background: #fffaf0;
+}
+.transcript-seg.active {
+  background: rgba(209, 169, 94, 0.24);
+  border-color: #b48536;
+  box-shadow: 0 2px 10px rgba(143, 100, 32, 0.12);
+}
+.transcript-ts {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #8f6420;
+  background: rgba(209, 169, 94, 0.16);
+  border-radius: 6px;
+  padding: 2px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.transcript-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #2f2518;
+}
+.transcript-copy-btn {
+  border: 1px solid rgba(124, 98, 60, 0.28);
+  background: #fbf6eb;
+  color: #6a4d1e;
+  border-radius: 7px;
+  padding: 3px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.transcript-copy-btn:hover {
+  background: #8f6420;
+  color: #fff;
+  border-color: #8f6420;
+}
+.transcript-empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: #6b573b;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+@media print {
+  .notes-view-tabs, .notes-audio-bar, .notes-transcript-wrap {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   V2.3 Mobile Screenshot Polish:
+   - Hide overlaying badges on small series card thumbnails
+   - Shrink hero CTAs & compact Continue Listening row
+   - Ultra-slim 3-row -> compact inline mobile bottom player
+   ========================================================= */
+@media (max-width: 720px) {
+  body {
+    padding-bottom: 108px;
+  }
+
+  /* Hide dark badge overlay on small mobile posters so artwork stays clean */
+  .series-card-badge {
+    display: none !important;
+  }
+
+  /* Smaller, crisper hero buttons */
+  .hero-cta {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .hero-cta .btn-primary,
+  .hero-cta .btn-secondary {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+    border-radius: 10px;
+  }
+
+  /* Compact Continue Listening banner: inline button, zero wasted vertical space */
+  .continue-banner {
+    padding: 10px 12px;
+    gap: 10px;
+    flex-wrap: nowrap;
+    border-radius: 14px;
+  }
+  .continue-banner-info {
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .continue-banner-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .continue-eyebrow {
+    font-size: 0.7rem;
+  }
+  .continue-title {
+    font-size: 0.82rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .continue-sub {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #continue-play-btn {
+    padding: 7px 12px;
+    font-size: 0.76rem;
+    border-radius: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Ultra-slim bottom audio player on mobile */
+  .player-bar {
+    padding: 6px 0 7px;
+  }
+  .player-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "track controls"
+      "progress progress"
+      "extras extras";
+    gap: 4px 8px;
+    align-items: center;
+  }
+  .player-track {
+    grid-area: track;
+    min-width: 0;
+    gap: 8px;
+  }
+  .player-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  .player-ep-title {
+    font-size: 0.78rem;
+  }
+  .player-series-title {
+    font-size: 0.68rem;
+  }
+  .player-center {
+    display: contents;
+  }
+  .player-controls {
+    grid-area: controls;
+    gap: 4px;
+  }
+  .ctrl-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .ctrl-btn-main {
+    width: 34px;
+    height: 34px;
+  }
+  .player-progress {
+    grid-area: progress;
+    gap: 6px;
+  }
+  .time-label {
+    font-size: 0.68rem;
+    min-width: 28px;
+  }
+  .player-extras {
+    grid-area: extras;
+    gap: 5px;
+    padding-bottom: 0;
+  }
+  .speed-btn, .mode-btn, .sleep-btn, .icon-pill-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+  .ep-action-btn {
+    width: 28px;
+    height: 28px;
+  }
+}

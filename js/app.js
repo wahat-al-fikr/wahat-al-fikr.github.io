@@ -40,6 +40,146 @@
   let activeTranscript = null;
   let activeTrackMeta = null;
   let speechRec = null;
+  const transcriptCache = new Map();
+  let lastActiveSegIdx = -1;
+  let activeNotesTab = "notes";
+
+  function escHtml(v) {
+    return String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function loadTranscriptForTrack(seriesId, audioPath, fallbackSegments) {
+    if (!seriesId || !audioPath) {
+      activeTranscript = fallbackSegments || null;
+      renderTranscriptPanel();
+      return;
+    }
+    try {
+      let bank = transcriptCache.get(seriesId);
+      if (!bank) {
+        const res = await fetch(`transcripts/${encodeURIComponent(seriesId)}.json`);
+        if (res.ok) {
+          bank = await res.json();
+          transcriptCache.set(seriesId, bank);
+        } else {
+          bank = {};
+          transcriptCache.set(seriesId, bank);
+        }
+      }
+      const entry = bank[audioPath];
+      if (entry && Array.isArray(entry.segments) && entry.segments.length) {
+        activeTranscript = entry.segments.map((sg) => ({
+          start: typeof sg.startSec === "number" ? sg.startSec : 0,
+          end: typeof sg.endSec === "number" ? sg.endSec : 0,
+          startLabel: sg.start || formatTime(sg.startSec || 0),
+          endLabel: sg.end || formatTime(sg.endSec || 0),
+          text: sg.text || ""
+        }));
+      } else {
+        activeTranscript = fallbackSegments || null;
+      }
+    } catch (_) {
+      activeTranscript = fallbackSegments || null;
+    }
+    lastActiveSegIdx = -1;
+    renderTranscriptPanel();
+  }
+
+  function renderTranscriptPanel() {
+    const wrap = document.getElementById("notes-transcript-wrap");
+    if (!wrap) return;
+    if (!activeTranscript || !activeTranscript.length) {
+      wrap.innerHTML = `<div class="transcript-empty">النص الكامل الموقّت لهذا المقطع غير متوفر بعد.<br />يمكنك استخدام زر <strong>«إملاء صوتي»</strong> داخل تبويب دفتر الخواطر أو إضافة نصك يدويًا مع التوقيت.</div>`;
+      return;
+    }
+    wrap.innerHTML = `
+      <div class="transcript-head-actions">
+        <span>${activeTranscript.length} فقرة موقّتة — انقر على أي جملة للانتقال فورًا</span>
+        <button type="button" class="transcript-copy-btn" id="transcript-copy-all">نقل الكل للدفتر</button>
+      </div>
+      ${activeTranscript.map((sg, i) => `
+        <div class="transcript-seg" data-seg-idx="${i}">
+          <span class="transcript-ts" dir="ltr">${escHtml(sg.startLabel || formatTime(sg.start))}</span>
+          <span class="transcript-text">${escHtml(sg.text)}</span>
+          <button type="button" class="transcript-copy-btn" data-seg-copy="${i}" title="نقل هذه الجملة إلى دفتر الخواطر">+ نقل</button>
+        </div>
+      `).join("")}
+    `;
+    const copyAllBtn = document.getElementById("transcript-copy-all");
+    if (copyAllBtn) {
+      copyAllBtn.addEventListener("click", () => {
+        const btn = document.getElementById("insert-all-btn");
+        if (btn) btn.click();
+        switchNotesTab("notes");
+      });
+    }
+    wrap.querySelectorAll(".transcript-seg").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("[data-seg-copy]")) return;
+        const idx = Number(el.dataset.segIdx);
+        const sg = activeTranscript[idx];
+        if (!sg) return;
+        if (audio.src) {
+          audio.currentTime = Math.max(0, sg.start || 0);
+          if (audio.paused) {
+            audio.play().then(() => { state.isPlaying = true; syncPlayingUI(); maybePlayAmbient(); }).catch(() => {});
+          }
+          highlightTranscriptSegment(sg.start || 0);
+        }
+      });
+    });
+    wrap.querySelectorAll("[data-seg-copy]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const sg = activeTranscript[Number(btn.dataset.segCopy)];
+        if (!sg) return;
+        const ta = document.getElementById("notes-textarea");
+        if (ta) {
+          const line = `\n[${sg.startLabel || formatTime(sg.start)}] ${sg.text}\n`;
+          const pos = ta.selectionStart ?? ta.value.length;
+          ta.value = ta.value.slice(0, pos) + line + ta.value.slice(pos);
+          ta.dispatchEvent(new Event("input"));
+          toast("تم نقل الفقرة إلى دفتر الخواطر.");
+        }
+      });
+    });
+    highlightTranscriptSegment(audio.currentTime || 0);
+  }
+
+  function highlightTranscriptSegment(currentSec) {
+    if (!activeTranscript || !activeTranscript.length) return;
+    let idx = activeTranscript.findIndex((sg) => currentSec >= sg.start && currentSec < (sg.end || sg.start + 6));
+    if (idx < 0 && currentSec >= activeTranscript[activeTranscript.length - 1].start) {
+      idx = activeTranscript.length - 1;
+    }
+    if (idx === lastActiveSegIdx) return;
+    lastActiveSegIdx = idx;
+    const wrap = document.getElementById("notes-transcript-wrap");
+    if (!wrap) return;
+    wrap.querySelectorAll(".transcript-seg").forEach((el) => {
+      const isAct = Number(el.dataset.segIdx) === idx;
+      el.classList.toggle("active", isAct);
+      if (isAct && activeNotesTab === "transcript") {
+        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    });
+  }
+
+  function switchNotesTab(tab) {
+    activeNotesTab = tab === "transcript" ? "transcript" : "notes";
+    const paper = document.querySelector(".notes-paper-wrap");
+    const tr = document.getElementById("notes-transcript-wrap");
+    const tb = document.querySelector(".notes-toolbar");
+    document.querySelectorAll(".notes-view-tab").forEach((b) => b.classList.toggle("active", b.dataset.notesTab === activeNotesTab));
+    if (paper) paper.style.display = activeNotesTab === "notes" ? "flex" : "none";
+    if (tb) tb.style.display = activeNotesTab === "notes" ? "flex" : "none";
+    if (tr) tr.classList.toggle("open", activeNotesTab === "transcript");
+    if (activeNotesTab === "transcript") highlightTranscriptSegment(audio.currentTime || 0);
+  }
 
   const SPEEDS = [1, 1.25, 1.5, 2];
 
@@ -307,6 +447,10 @@
               <button type="button" class="notes-ctrl-btn" id="notes-speed-btn" title="سرعة التشغيل">1x</button>
             </div>
           </div>
+          <div class="notes-view-tabs" role="tablist">
+            <button type="button" class="notes-view-tab active" data-notes-tab="notes">دفتر الخواطر</button>
+            <button type="button" class="notes-view-tab" data-notes-tab="transcript">النص المتزامن</button>
+          </div>
           <div class="notes-toolbar">
             <button type="button" class="paper-btn" id="insert-ts-btn">إدراج التوقيت</button>
             <button type="button" class="paper-btn" id="insert-ep-btn">نقل الحلقة</button>
@@ -320,6 +464,7 @@
           <div class="notes-paper-wrap">
             <textarea class="notes-textarea" id="notes-textarea" placeholder="اكتب خواطرك وملاحظاتك هنا... يُحفظ كل ما تكتبه تلقائيًا."></textarea>
           </div>
+          <div class="notes-transcript-wrap" id="notes-transcript-wrap"></div>
           <div class="notes-status">
             <span id="notes-save-status">محفوظ تلقائيًا على جهازك</span>
             <span id="notes-char-count">0 حرف</span>
@@ -516,7 +661,7 @@
 
     state.seriesId = seriesId;
     state.epIndex = epIndex;
-    activeTranscript = Array.isArray(ep.transcript) ? ep.transcript : null;
+    loadTranscriptForTrack(seriesId, ep.audio, Array.isArray(ep.transcript) ? ep.transcript : null);
     activeTrackMeta = {
       seriesId,
       seriesTitle: series.shortTitle,
@@ -587,7 +732,7 @@
 
     state.seriesId = seriesId;
     state.epIndex = -1;
-    activeTranscript = Array.isArray(intro.transcript) ? intro.transcript : null;
+    loadTranscriptForTrack(seriesId, intro.audio, Array.isArray(intro.transcript) ? intro.transcript : null);
     activeTrackMeta = {
       seriesId,
       seriesTitle: series.shortTitle,
@@ -687,6 +832,7 @@
         document.getElementById("time-total").textContent = formatTime(audio.duration);
         const notesTime = document.getElementById("notes-audio-time");
         if (notesTime) notesTime.textContent = formatTime(audio.currentTime);
+        highlightTranscriptSegment(audio.currentTime);
         if (state.seriesId && state.epIndex >= 0 && audio.currentTime > 5 && Math.floor(audio.currentTime) % 5 === 0) {
           const prog = loadJsonStorage(STORAGE.progress, {});
           prog[epKey(state.seriesId, state.epIndex)] = Math.floor(audio.currentTime);
@@ -935,6 +1081,11 @@
       updateNotesMeta();
       document.getElementById("notes-save-status").textContent = "تم الحفظ تلقائيًا";
     });
+    document.querySelectorAll(".notes-view-tab").forEach((b) => {
+      b.addEventListener("click", () => switchNotesTab(b.dataset.notesTab));
+    });
+    renderTranscriptPanel();
+
     document.getElementById("close-notes-btn").addEventListener("click", closeNotes);
     document.getElementById("open-notes-privacy-btn").addEventListener("click", openNotesPrivacy);
     document.getElementById("close-notes-privacy-btn").addEventListener("click", closeNotesPrivacy);
