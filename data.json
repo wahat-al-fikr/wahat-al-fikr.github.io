@@ -154,7 +154,12 @@
           "audio": "audio/nadwa-s1/ep11.mp3"
         }
       ],
-      "published": true
+      "published": true,
+      "intro": {
+        "title": "مقدمة السلسلة — عقارب الساعة بدأت بالدوران",
+        "duration": "01:14",
+        "audio": "audio/nadwa-s1/intro.mp3"
+      }
     },
     {
       "id": "nadwa-s2",
@@ -251,7 +256,12 @@
           "audio": "audio/nadwa-s2/ep11.mp3"
         }
       ],
-      "published": true
+      "published": true,
+      "intro": {
+        "title": "مقدمة السلسلة — المواجهة تبدأ الآن",
+        "duration": "01:27",
+        "audio": "audio/nadwa-s2/intro.mp3"
+      }
     },
     {
       "id": "ajlis",
@@ -327,7 +337,12 @@
           "audio": "audio/ajlis/ep08.mp3"
         }
       ],
-      "published": true
+      "published": true,
+      "intro": {
+        "title": "مقدمة السلسلة — الجلسة تبدأ الآن",
+        "duration": "01:14",
+        "audio": "audio/ajlis/intro.mp3"
+      }
     },
     {
       "id": "jirab",
@@ -419,7 +434,7 @@
       ],
       "published": true,
       "intro": {
-        "title": "مقدمة سلسلة «ياما في الجراب يا حاوي»",
+        "title": "مقدمة السلسلة — الجلسة تبدأ الآن",
         "duration": "02:02",
         "audio": "audio/jirab/intro.mp3",
         "transcript": [
@@ -539,7 +554,12 @@
           "audio": "audio/wahm/ep10.mp3"
         }
       ],
-      "published": true
+      "published": true,
+      "intro": {
+        "title": "مقدمة السلسلة — الصفحة الأولى تُفتح الآن",
+        "duration": "01:10",
+        "audio": "audio/wahm/intro.mp3"
+      }
     }
   ],
   "schemaVersion": 2,
