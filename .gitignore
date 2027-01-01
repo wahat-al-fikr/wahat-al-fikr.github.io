@@ -1,0 +1,10 @@
+# OS / Google Drive metadata
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Sensitive PHP admin config (contains password hash)
+manage/config.php
+
+# Temp files
+*.tmp

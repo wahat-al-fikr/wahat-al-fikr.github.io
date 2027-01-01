@@ -1,0 +1,928 @@
+/* =========================================================
+   واحة الفكر — Unified Portal Application
+   Zero visible admin links | Hidden trigger: 5 logo clicks or Ctrl/Cmd+Shift+A
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const DATA = window.PORTAL_DATA || { portal: {}, ambientTracks: [], series: [] };
+  const STORAGE = {
+    theme: "portal_theme_v1",
+    notes: "portal_notes_v1",
+    speed: "portal_speed_v1",
+    ambient: "portal_ambient_v1",
+    ambientVol: "portal_ambient_vol_v1",
+    lastTrack: "portal_last_track_v1"
+  };
+
+  const SPEEDS = [1, 1.25, 1.5, 2];
+
+  const ICONS = {
+    play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h2v12H6V6zm3.5 6l8.5 6V6l-8.5 6z"/></svg>',
+    next: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z"/></svg>',
+    note: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+    waves: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>',
+    search: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    logo: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="3" y="12" width="4" height="6" rx="1.5"/><rect x="17" y="12" width="4" height="6" rx="1.5"/><path d="M12 8v8"/></svg>',
+    close: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+  };
+
+  const state = {
+    seriesId: null,
+    epIndex: 0,
+    isPlaying: false,
+    speedIdx: 0,
+    giftContext: null
+  };
+
+  const audio = new Audio();
+  audio.preload = "metadata";
+
+  const ambient = new Audio();
+  ambient.loop = true;
+  ambient.preload = "none";
+
+  let toastTimer = null;
+  function toast(msg) {
+    let el = document.getElementById("portal-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "portal-toast";
+      el.className = "toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function getSeries(id) {
+    return DATA.series.find((s) => s.id === id);
+  }
+
+  /* ---------- Theme ---------- */
+  function applyTheme(theme) {
+    const valid = ["obsidian", "daylight", "studio"].includes(theme) ? theme : "obsidian";
+    document.documentElement.setAttribute("data-theme", valid);
+    try { localStorage.setItem(STORAGE.theme, valid); } catch (_) {}
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.theme === valid);
+    });
+  }
+
+  function initTheme() {
+    let saved = "obsidian";
+    try { saved = localStorage.getItem(STORAGE.theme) || "obsidian"; } catch (_) {}
+    applyTheme(saved);
+  }
+
+  /* ---------- Hidden Admin Trigger ---------- */
+  function initHiddenTrigger() {
+    let clicks = 0;
+    let clickTimer = null;
+    let navTimer = null;
+    const brand = document.querySelector(".brand-mark");
+    if (brand) {
+      brand.addEventListener("click", (e) => {
+        e.preventDefault();
+        clicks += 1;
+        clearTimeout(clickTimer);
+        clearTimeout(navTimer);
+
+        if (clicks >= 5) {
+          clicks = 0;
+          window.location.href = "manage/index.html";
+          return;
+        }
+
+        const isHome = document.body.dataset.page === "home";
+        clickTimer = setTimeout(() => { clicks = 0; }, 1800);
+        if (!isHome && clicks === 1) {
+          navTimer = setTimeout(() => {
+            if (clicks === 1) window.location.href = "index.html";
+          }, 420);
+        }
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        window.location.href = "manage/index.html";
+      }
+    });
+  }
+
+  /* ---------- Shared Chrome (Header, Footer, Player, Drawers) ---------- */
+  function renderHeader(activePage) {
+    const mount = document.getElementById("site-header");
+    if (!mount) return;
+    mount.innerHTML = `
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="index.html" class="brand-mark" aria-label="${DATA.portal.title}">
+            <span class="brand-emblem">${ICONS.logo}</span>
+            <span class="brand-text">
+              <span class="brand-title">${DATA.portal.title}</span>
+              <span class="brand-sub">حِوارٌ وبرهانٌ وسكينة</span>
+            </span>
+          </a>
+
+          <nav class="header-nav" aria-label="التنقل الرئيسي">
+            <a class="nav-link ${activePage === "home" ? "active" : ""}" href="index.html">الرئيسية</a>
+            ${DATA.series.map((s) => {
+              const navLabel = s.id === "nadwa-s1" ? "ندوة الجامعة 1"
+                : s.id === "nadwa-s2" ? "ندوة الجامعة 2"
+                : s.shortTitle.split("—")[0].trim();
+              return `<a class="nav-link ${activePage === s.id ? "active" : ""}" href="${s.slug}">${navLabel}</a>`;
+            }).join("")}
+          </nav>
+
+          <div class="header-actions">
+            <div class="theme-switcher" role="group" aria-label="اختيار المظهر">
+              <button type="button" class="theme-btn" data-theme="obsidian">ليلي دافئ</button>
+              <button type="button" class="theme-btn" data-theme="daylight">نهاري مشرق</button>
+              <button type="button" class="theme-btn" data-theme="studio">استوديو عصري</button>
+            </div>
+            <button type="button" class="icon-pill-btn" id="open-notes-btn">
+              ${ICONS.note}
+              <span>دفتر الخواطر</span>
+            </button>
+          </div>
+        </div>
+      </header>
+    `;
+    mount.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+    const notesBtn = document.getElementById("open-notes-btn");
+    if (notesBtn) notesBtn.addEventListener("click", openNotes);
+  }
+
+  function renderFooter() {
+    const mount = document.getElementById("site-footer");
+    if (!mount) return;
+    mount.innerHTML = `
+      <footer class="site-footer">
+        <div class="container">
+          <p class="footer-verse">${DATA.portal.footerVerse || ""}</p>
+          <p>واحة الفكر — مكتبةٌ حِواريّةٌ متاحةٌ للاستماع الهادئ والمشاركة.</p>
+        </div>
+      </footer>
+    `;
+  }
+
+  function renderOverlays() {
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `
+      <!-- Persistent Bottom Audio Player -->
+      <div class="player-bar" role="region" aria-label="مشغّل الصوت">
+        <div class="container player-inner">
+          <div class="player-track">
+            <img class="player-thumb" id="player-thumb" src="${DATA.series[0]?.poster || ""}" alt="" />
+            <div class="player-titles">
+              <div class="player-ep-title" id="player-ep-title">اختر حلقةً لبدء الاستماع</div>
+              <div class="player-series-title" id="player-series-title">${DATA.portal.title}</div>
+            </div>
+          </div>
+
+          <div class="player-center">
+            <div class="player-controls">
+              <button type="button" class="ctrl-btn" id="btn-prev" title="الحلقة السابقة" aria-label="الحلقة السابقة">${ICONS.prev}</button>
+              <button type="button" class="ctrl-btn ctrl-btn-main" id="btn-play" title="تشغيل أو إيقاف" aria-label="تشغيل أو إيقاف">${ICONS.play}</button>
+              <button type="button" class="ctrl-btn" id="btn-next" title="الحلقة التالية" aria-label="الحلقة التالية">${ICONS.next}</button>
+            </div>
+            <div class="player-progress">
+              <span class="time-label" id="time-current">0:00</span>
+              <input type="range" class="scrubber" id="player-scrubber" min="0" max="100" step="0.1" value="0" aria-label="شريط التقدم" />
+              <span class="time-label" id="time-total">0:00</span>
+            </div>
+          </div>
+
+          <div class="player-extras">
+            <button type="button" class="speed-btn" id="btn-speed" title="سرعة التشغيل">1x</button>
+            <div class="ambient-wrap">
+              <button type="button" class="icon-pill-btn" id="btn-ambient-toggle" aria-expanded="false">
+                ${ICONS.waves}
+                <span>أجواء هادئة</span>
+              </button>
+              <div class="ambient-popover" id="ambient-popover">
+                <h4>أجواء هادئة في الخلفية</h4>
+                <select class="ambient-select" id="ambient-select" aria-label="اختيار الصوت الخلفي">
+                  ${DATA.ambientTracks.map((t) => `<option value="${t.id}">${t.label}</option>`).join("")}
+                </select>
+                <div class="ambient-vol-row">
+                  <span>100%</span>
+                  <input type="range" class="scrubber" id="ambient-vol" min="0" max="1" step="0.01" value="0.18" aria-label="مستوى الصوت الخلفي" />
+                  <span id="ambient-vol-label">18%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="ep-action-btn" id="player-note-btn" title="تدوين خاطر" aria-label="تدوين خاطر">${ICONS.note}</button>
+            <button type="button" class="ep-action-btn" id="player-gift-btn" title="إهداء الحلقة" aria-label="إهداء الحلقة">${ICONS.gift}</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fine Writing-Paper Notes Drawer -->
+      <div class="drawer-backdrop" id="notes-backdrop" aria-hidden="true">
+        <aside class="notes-drawer" role="dialog" aria-label="دفتر الخواطر">
+          <div class="notes-letterhead">
+            <div>
+              <div class="notes-letterhead-title">دفترُ الخواطرِ والتأمّلات</div>
+              <div class="notes-letterhead-sub">واحة الفكر</div>
+            </div>
+            <button type="button" class="notes-close" id="close-notes-btn" aria-label="إغلاق">${ICONS.close}</button>
+          </div>
+          <div class="notes-toolbar">
+            <button type="button" class="paper-btn" id="insert-ts-btn">إدراج التوقيت الحالي</button>
+            <button type="button" class="paper-btn" id="download-notes-btn">حفظ كملف نصي</button>
+            <button type="button" class="paper-btn" id="print-notes-btn">طباعة أنيقة</button>
+            <button type="button" class="paper-btn" id="clear-notes-btn">مسح الصفحة</button>
+          </div>
+          <div class="notes-paper-wrap">
+            <textarea class="notes-textarea" id="notes-textarea" placeholder="اكتب خواطرك وملاحظاتك هنا... يُحفظ كل ما تكتبه تلقائيًا."></textarea>
+          </div>
+          <div class="notes-status">
+            <span id="notes-save-status">محفوظ تلقائيًا على جهازك</span>
+            <span id="notes-char-count">0 حرف</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Episode Gifting Modal -->
+      <div class="modal-backdrop" id="gift-backdrop" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-label="إهداء حلقة">
+          <div class="modal-header">
+            <h3>إهداء حلقة لصديق</h3>
+            <button type="button" class="ep-action-btn" id="close-gift-btn" aria-label="إغلاق">${ICONS.close}</button>
+          </div>
+          <div class="field-group">
+            <label for="gift-recipient">اسم المُهدى إليه</label>
+            <input id="gift-recipient" type="text" placeholder="مثال: أحمد، أو صديقي العزيز" />
+          </div>
+          <div class="field-group">
+            <label for="gift-message">رسالة شخصية (اختيارية)</label>
+            <textarea id="gift-message" rows="3" placeholder="أردتُ أن أشاركك هذه الحلقة الهادئة..."></textarea>
+          </div>
+          <div class="gift-preview" id="gift-preview"></div>
+          <div class="modal-actions">
+            <a class="btn-primary" id="gift-whatsapp" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+            <a class="btn-secondary" id="gift-email">إرسال عبر البريد</a>
+            <button type="button" class="btn-secondary" id="gift-copy">نسخ الرسالة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox-backdrop" id="lightbox-backdrop" aria-hidden="true">
+        <div class="lightbox-content">
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="إغلاق">&times;</button>
+          <img id="lightbox-img" src="" alt="" />
+          <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  }
+
+  /* ---------- Lightbox ---------- */
+  function openLightbox(src, caption) {
+    const bd = document.getElementById("lightbox-backdrop");
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox-caption").textContent = caption || "";
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    const bd = document.getElementById("lightbox-backdrop");
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+  }
+
+  /* ---------- Notes Drawer ---------- */
+  function updateNotesMeta() {
+    const ta = document.getElementById("notes-textarea");
+    document.getElementById("notes-char-count").textContent = `${ta.value.length} حرف`;
+  }
+
+  function openNotes() {
+    const bd = document.getElementById("notes-backdrop");
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+  }
+
+  function closeNotes() {
+    const bd = document.getElementById("notes-backdrop");
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+  }
+
+  /* ---------- Gifting Modal ---------- */
+  function buildGiftText() {
+    const ctx = state.giftContext || {};
+    const rec = document.getElementById("gift-recipient").value.trim() || "صديقي العزيز";
+    const msg = document.getElementById("gift-message").value.trim();
+    const lines = [
+      `أهلًا ${rec}،`,
+      msg || "أُهديك هذه الحلقة الصوتية لأنني شعرتُ أنها ستلامس عقلك وقلبك.",
+      ctx.seriesTitle ? `السلسلة: ${ctx.seriesTitle}` : "",
+      ctx.epTitle ? `الحلقة: ${ctx.epTitle}` : "",
+      ctx.url ? `الرابط: ${ctx.url}` : ""
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+
+  function updateGiftPreview() {
+    const text = buildGiftText();
+    document.getElementById("gift-preview").textContent = text;
+    document.getElementById("gift-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    const subj = encodeURIComponent(`إهداء صوتي: ${(state.giftContext && state.giftContext.epTitle) || DATA.portal.title}`);
+    document.getElementById("gift-email").href = `mailto:?subject=${subj}&body=${encodeURIComponent(text)}`;
+  }
+
+  function openGift(series, ep) {
+    const pageUrl = window.location.href.split("#")[0];
+    state.giftContext = {
+      seriesTitle: series ? series.shortTitle : DATA.portal.title,
+      epTitle: ep ? `${ep.label}: ${ep.title}` : "مكتبة السلاسل الصوتية",
+      url: pageUrl
+    };
+    updateGiftPreview();
+    const bd = document.getElementById("gift-backdrop");
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+  }
+
+  function closeGift() {
+    const bd = document.getElementById("gift-backdrop");
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+  }
+
+  /* ---------- Audio Player ---------- */
+  function syncPlayingUI() {
+    const playBtn = document.getElementById("btn-play");
+    if (playBtn) playBtn.innerHTML = state.isPlaying ? ICONS.pause : ICONS.play;
+    document.querySelectorAll(".episode-row").forEach((row) => {
+      const match = row.dataset.series === state.seriesId && Number(row.dataset.index) === state.epIndex;
+      row.classList.toggle("playing", match);
+      const btn = row.querySelector(".ep-play-btn");
+      if (btn) btn.innerHTML = match && state.isPlaying ? ICONS.pause : ICONS.play;
+    });
+  }
+
+  function loadAndPlay(seriesId, epIndex, autoPlay = true) {
+    const series = getSeries(seriesId);
+    if (!series || !series.episodes[epIndex]) return;
+    const ep = series.episodes[epIndex];
+    const targetSrc = encodeURI(ep.audio);
+    const sameTrack = state.seriesId === seriesId && state.epIndex === epIndex && audio.getAttribute("src") === targetSrc && !audio.error;
+
+    state.seriesId = seriesId;
+    state.epIndex = epIndex;
+
+    document.getElementById("player-thumb").src = series.poster;
+    document.getElementById("player-ep-title").textContent = `${ep.label} — ${ep.title}`;
+    document.getElementById("player-series-title").textContent = series.shortTitle;
+
+    if (!sameTrack) {
+      audio.setAttribute("src", targetSrc);
+      audio.load();
+      audio.playbackRate = SPEEDS[state.speedIdx];
+      document.getElementById("player-scrubber").value = 0;
+      document.getElementById("time-current").textContent = "0:00";
+      document.getElementById("time-total").textContent = ep.duration || "0:00";
+    }
+
+    try {
+      localStorage.setItem(STORAGE.lastTrack, JSON.stringify({ seriesId, epIndex }));
+    } catch (_) {}
+
+    if (autoPlay) {
+      audio.play().then(() => {
+        state.isPlaying = true;
+        syncPlayingUI();
+        maybePlayAmbient();
+      }).catch(() => {
+        state.isPlaying = false;
+        syncPlayingUI();
+        toast("الملف الصوتي لهذه الحلقة غير مضاف بعد إلى المكتبة.");
+      });
+    } else {
+      syncPlayingUI();
+    }
+  }
+
+  function togglePlay() {
+    if (!audio.src) {
+      const defaultSeries = document.body.dataset.seriesId || DATA.series[0]?.id;
+      loadAndPlay(defaultSeries, 0, true);
+      return;
+    }
+    if (audio.paused) {
+      audio.play().then(() => {
+        state.isPlaying = true;
+        syncPlayingUI();
+        maybePlayAmbient();
+      }).catch(() => {
+        toast("الملف الصوتي لهذه الحلقة غير مضاف بعد إلى المكتبة.");
+      });
+    } else {
+      audio.pause();
+      state.isPlaying = false;
+      syncPlayingUI();
+    }
+  }
+
+  function stepEpisode(delta) {
+    const s = getSeries(state.seriesId || document.body.dataset.seriesId || DATA.series[0]?.id);
+    if (!s) return;
+    let next = state.epIndex + delta;
+    if (next < 0) next = s.episodes.length - 1;
+    if (next >= s.episodes.length) next = 0;
+    loadAndPlay(s.id, next, true);
+  }
+
+  function applyAmbient(trackId, tryPlay = false) {
+    const track = DATA.ambientTracks.find((t) => t.id === trackId) || DATA.ambientTracks[0];
+    try { localStorage.setItem(STORAGE.ambient, track.id); } catch (_) {}
+    if (!track || !track.src) {
+      ambient.pause();
+      ambient.removeAttribute("src");
+      return;
+    }
+    const targetAmb = encodeURI(track.src);
+    if (ambient.getAttribute("src") !== targetAmb || ambient.error) {
+      ambient.setAttribute("src", targetAmb);
+      ambient.preload = "auto";
+      ambient.load();
+    }
+    if (tryPlay || state.isPlaying) {
+      ambient.play().catch(() => {
+        toast("تعذّر تشغيل الصوت الخلفي — تأكّد من وجود الملف أو اضغط للتشغيل.");
+      });
+    }
+  }
+
+  function maybePlayAmbient() {
+    const sel = document.getElementById("ambient-select");
+    if (sel && sel.value !== "none") {
+      applyAmbient(sel.value, true);
+    }
+  }
+
+  function bindOverlays() {
+    // Player buttons
+    document.getElementById("btn-play").addEventListener("click", togglePlay);
+    document.getElementById("btn-prev").addEventListener("click", () => stepEpisode(-1));
+    document.getElementById("btn-next").addEventListener("click", () => stepEpisode(1));
+
+    const scrubber = document.getElementById("player-scrubber");
+    scrubber.addEventListener("input", () => {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (scrubber.value / 100) * audio.duration;
+      }
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        document.getElementById("time-total").textContent = formatTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        scrubber.value = (audio.currentTime / audio.duration) * 100;
+        document.getElementById("time-current").textContent = formatTime(audio.currentTime);
+        document.getElementById("time-total").textContent = formatTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      state.isPlaying = false;
+      stepEpisode(1);
+    });
+
+    audio.addEventListener("error", () => {
+      if (audio.getAttribute("src")) {
+        state.isPlaying = false;
+        syncPlayingUI();
+      }
+    });
+
+    // Speed toggle
+    const speedBtn = document.getElementById("btn-speed");
+    try {
+      const savedSpeed = Number(localStorage.getItem(STORAGE.speed));
+      const idx = SPEEDS.indexOf(savedSpeed);
+      if (idx >= 0) state.speedIdx = idx;
+    } catch (_) {}
+    speedBtn.textContent = `${SPEEDS[state.speedIdx]}x`;
+    speedBtn.addEventListener("click", () => {
+      state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+      const spd = SPEEDS[state.speedIdx];
+      audio.playbackRate = spd;
+      speedBtn.textContent = `${spd}x`;
+      try { localStorage.setItem(STORAGE.speed, String(spd)); } catch (_) {}
+    });
+
+    // Ambient selector
+    const ambToggle = document.getElementById("btn-ambient-toggle");
+    const ambPop = document.getElementById("ambient-popover");
+    const ambSel = document.getElementById("ambient-select");
+    const ambVol = document.getElementById("ambient-vol");
+    const ambVolLabel = document.getElementById("ambient-vol-label");
+
+    let initVol = DATA.portal.defaultAmbientVolume ?? 0.18;
+    try {
+      const sv = localStorage.getItem(STORAGE.ambientVol);
+      if (sv !== null) initVol = Number(sv);
+      const sa = localStorage.getItem(STORAGE.ambient);
+      if (sa) ambSel.value = sa;
+    } catch (_) {}
+    ambient.volume = initVol;
+    ambVol.value = initVol;
+    ambVolLabel.textContent = `${Math.round(initVol * 100)}%`;
+
+    ambToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = ambPop.classList.toggle("open");
+      ambToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!ambPop.contains(e.target) && !ambToggle.contains(e.target)) {
+        ambPop.classList.remove("open");
+        ambToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    ambSel.addEventListener("change", () => applyAmbient(ambSel.value, true));
+    ambVol.addEventListener("input", () => {
+      const v = Number(ambVol.value);
+      ambient.volume = v;
+      ambVolLabel.textContent = `${Math.round(v * 100)}%`;
+      try { localStorage.setItem(STORAGE.ambientVol, String(v)); } catch (_) {}
+    });
+
+    // Player shortcuts to notes & gift
+    document.getElementById("player-note-btn").addEventListener("click", openNotes);
+    document.getElementById("player-gift-btn").addEventListener("click", () => {
+      const s = getSeries(state.seriesId || document.body.dataset.seriesId);
+      const ep = s ? s.episodes[state.epIndex] : null;
+      openGift(s, ep);
+    });
+
+    // Notes drawer
+    const notesBd = document.getElementById("notes-backdrop");
+    const ta = document.getElementById("notes-textarea");
+    try { ta.value = localStorage.getItem(STORAGE.notes) || ""; } catch (_) {}
+    updateNotesMeta();
+
+    ta.addEventListener("input", () => {
+      try { localStorage.setItem(STORAGE.notes, ta.value); } catch (_) {}
+      updateNotesMeta();
+      document.getElementById("notes-save-status").textContent = "تم الحفظ تلقائيًا";
+    });
+    document.getElementById("close-notes-btn").addEventListener("click", closeNotes);
+    notesBd.addEventListener("click", (e) => { if (e.target === notesBd) closeNotes(); });
+
+    document.getElementById("insert-ts-btn").addEventListener("click", () => {
+      const s = getSeries(state.seriesId);
+      const ep = s ? s.episodes[state.epIndex] : null;
+      const stamp = `[${formatTime(audio.currentTime)}]${ep ? ` (${s.shortTitle} - ${ep.label})` : ""} `;
+      const pos = ta.selectionStart ?? ta.value.length;
+      ta.value = ta.value.slice(0, pos) + stamp + ta.value.slice(pos);
+      ta.dispatchEvent(new Event("input"));
+      ta.focus();
+    });
+    document.getElementById("download-notes-btn").addEventListener("click", () => {
+      const blob = new Blob([ta.value || "دفتر الخواطر"], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "khawatir-audio-series.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("تم حفظ الخواطر في ملف نصي.");
+    });
+    document.getElementById("print-notes-btn").addEventListener("click", () => window.print());
+    document.getElementById("clear-notes-btn").addEventListener("click", () => {
+      if (!ta.value) return;
+      if (confirm("هل تريد مسح جميع الخواطر في هذه الصفحة؟")) {
+        ta.value = "";
+        ta.dispatchEvent(new Event("input"));
+      }
+    });
+
+    // Gift modal
+    const giftBd = document.getElementById("gift-backdrop");
+    document.getElementById("close-gift-btn").addEventListener("click", closeGift);
+    giftBd.addEventListener("click", (e) => { if (e.target === giftBd) closeGift(); });
+    document.getElementById("gift-recipient").addEventListener("input", updateGiftPreview);
+    document.getElementById("gift-message").addEventListener("input", updateGiftPreview);
+    document.getElementById("gift-copy").addEventListener("click", () => {
+      const text = buildGiftText();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => toast("تم نسخ رسالة الإهداء."));
+      } else {
+        toast("تعذّر النسخ التلقائي، يمكنك تحديد النص يدويًا.");
+      }
+    });
+
+    // Lightbox
+    const lb = document.getElementById("lightbox-backdrop");
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeGift();
+        closeNotes();
+      }
+    });
+
+    // Restore last played track metadata without auto-playing
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE.lastTrack) || "null");
+      if (saved && getSeries(saved.seriesId)) {
+        loadAndPlay(saved.seriesId, saved.epIndex || 0, false);
+      }
+    } catch (_) {}
+  }
+
+  /* ---------- GIF fallback helper ---------- */
+  function attachSceneFallbacks() {
+    document.querySelectorAll("img[data-fallback]").forEach((img) => {
+      const applyFallback = () => {
+        const fb = img.getAttribute("data-fallback");
+        if (!fb || img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = "1";
+        img.src = fb;
+        img.parentElement.classList.add("is-fallback");
+      };
+      img.addEventListener("error", applyFallback);
+      if (img.complete && img.naturalWidth === 0) applyFallback();
+    });
+  }
+
+  /* ---------- Home Page Renderer ---------- */
+  function renderHome() {
+    const main = document.getElementById("page-main");
+    if (!main) return;
+    const featured = DATA.series[0];
+    const totalEpisodes = DATA.series.reduce((acc, s) => acc + s.episodes.length, 0);
+
+    main.innerHTML = `
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-eyebrow">5 سلاسل صوتية • ${totalEpisodes} حلقة كاملة</span>
+            <h1 class="hero-title">${DATA.portal.title}</h1>
+            <p class="hero-hook">${featured.hook}</p>
+            <p class="hero-desc">${DATA.portal.description}</p>
+            <div class="hero-cta">
+              <a href="${featured.slug}" class="btn-primary">ابدأ الاستماع الآن</a>
+              <a href="#series-section" class="btn-secondary">تصفّح السلاسل الخمس</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">سلاسل متكاملة</span></div>
+              <div class="stat-item"><span class="stat-num">${totalEpisodes}</span><span class="stat-label">حلقة وجلسة صوتية</span></div>
+              <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">أجواء لونية مريحة</span></div>
+              <div class="stat-item"><span class="stat-num">هادئ</span><span class="stat-label">استماع بلا موسيقى</span></div>
+            </div>
+          </div>
+
+          <div class="hero-showcase">
+            <div class="hero-poster-card" data-zoom="${featured.poster}" data-caption="${featured.title}">
+              <img src="${featured.poster}" alt="${featured.shortTitle}" />
+              <div class="hero-poster-caption">
+                <span>${featured.shortTitle}</span>
+                <span>انقر للتكبير</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="series-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">السلاسل الصوتية الكاملة</h2>
+              <p class="section-sub">اختر السلسلة الأقرب إلى مزاجك الآن، من المناظرة الحادّة إلى التأمّل الهادئ.</p>
+            </div>
+          </div>
+          <div class="series-grid">
+            ${DATA.series.map((s) => `
+              <article class="series-card">
+                <div class="series-card-media" data-zoom="${s.poster}" data-caption="${s.title}">
+                  <img src="${s.poster}" alt="${s.shortTitle}" loading="lazy" />
+                  <span class="series-card-badge">${s.badge}</span>
+                </div>
+                <div class="series-card-body">
+                  <h3 class="series-card-title">${s.title}</h3>
+                  <p class="series-card-hook">${s.hook}</p>
+                  <p class="series-card-desc">${s.description}</p>
+                  <div class="series-card-meta">
+                    <span>${s.episodes.length} حلقة</span>
+                    <span>المدة الإجمالية: ${s.totalDuration}</span>
+                  </div>
+                  <div class="series-card-actions">
+                    <a class="btn-primary" href="${s.slug}">فتح السلسلة</a>
+                    <button type="button" class="btn-secondary quick-play-btn" data-series="${s.id}">استمع الآن</button>
+                  </div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="scenes-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">عن السلاسل وأجوائها</h2>
+              <p class="section-sub">لكلّ سلسلةٍ عالمٌ بصريٌّ يواكبُ روحها — انقر على أي مشهدٍ لعرضه بالحجم الكامل.</p>
+            </div>
+          </div>
+          <div class="scenes-grid">
+            ${DATA.series.map((s) => `
+              <article class="scene-card">
+                <div class="scene-media" data-zoom="${s.sceneGif}" data-fallback-zoom="${s.poster}" data-caption="${s.sceneCaption}">
+                  <img src="${s.sceneGif}" data-fallback="${s.poster}" alt="${s.sceneCaption}" loading="lazy" />
+                  <div class="scene-scrim"></div>
+                  <span class="scene-tag">${s.shortTitle}</span>
+                </div>
+                <div class="scene-body">
+                  <h3>${s.sceneCaption}</h3>
+                  <p>${s.hook}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+
+    main.querySelectorAll(".quick-play-btn").forEach((btn) => {
+      btn.addEventListener("click", () => loadAndPlay(btn.dataset.series, 0, true));
+    });
+    main.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const img = el.querySelector("img");
+        const src = (img && img.dataset.fallbackApplied) ? el.dataset.fallbackZoom : el.dataset.zoom;
+        openLightbox(src, el.dataset.caption);
+      });
+    });
+    attachSceneFallbacks();
+  }
+
+  /* ---------- Standalone Series Page Renderer ---------- */
+  function renderSeriesPage(seriesId) {
+    const main = document.getElementById("page-main");
+    const s = getSeries(seriesId);
+    if (!main || !s) return;
+
+    main.innerHTML = `
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a>
+          <span>/</span>
+          <span>${s.shortTitle}</span>
+        </nav>
+
+        <div class="series-page-grid">
+          <aside class="companion-column">
+            <div class="companion-poster" data-zoom="${s.poster}" data-caption="${s.title}">
+              <img src="${s.poster}" alt="${s.shortTitle}" />
+            </div>
+            <div class="companion-card">
+              <div class="meta-row"><span>عدد الحلقات</span><strong>${s.episodes.length} حلقة</strong></div>
+              <div class="meta-row"><span>المدة الإجمالية</span><strong>${s.totalDuration}</strong></div>
+              <div class="meta-row"><span>الأداء الصوتي</span><strong>${s.voices}</strong></div>
+              <button type="button" class="btn-primary" id="series-play-first">تشغيل الحلقة الأولى</button>
+              <button type="button" class="btn-secondary" id="series-gift-btn">${ICONS.gift} <span>إهداء السلسلة</span></button>
+            </div>
+          </aside>
+
+          <section class="series-content-col">
+            <div class="series-hero-box">
+              <span class="hero-eyebrow">${s.badge}</span>
+              <h1>${s.title}</h1>
+              <p class="series-hero-hook">${s.hook}</p>
+              <p class="series-hero-desc">${s.longDescription}</p>
+            </div>
+
+            <article class="scene-card">
+              <div class="scene-media" data-zoom="${s.sceneGif}" data-fallback-zoom="${s.poster}" data-caption="${s.sceneCaption}">
+                <img src="${s.sceneGif}" data-fallback="${s.poster}" alt="${s.sceneCaption}" />
+                <div class="scene-scrim"></div>
+                <span class="scene-tag">${s.sceneCaption}</span>
+              </div>
+            </article>
+
+            <div class="episodes-toolbar">
+              <h2 class="section-title">قائمة الحلقات</h2>
+              <div class="search-box">
+                <input type="search" id="ep-search" placeholder="ابحث في عناوين الحلقات..." aria-label="البحث في الحلقات" />
+                ${ICONS.search}
+              </div>
+            </div>
+
+            <div class="episode-list" id="episode-list"></div>
+          </section>
+        </div>
+      </div>
+    `;
+
+    const listEl = document.getElementById("episode-list");
+    function renderList(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = s.episodes
+        .map((ep, index) => ({ ep, index }))
+        .filter(({ ep }) => !q || ep.title.toLowerCase().includes(q) || ep.label.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p style="color:var(--text-muted);padding:16px 0;">لا توجد حلقات مطابقة لبحثك.</p>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(({ ep, index }) => `
+        <div class="episode-row" data-series="${s.id}" data-index="${index}">
+          <button type="button" class="ep-play-btn" aria-label="تشغيل ${ep.label}">${ICONS.play}</button>
+          <div class="ep-info">
+            <div class="ep-meta">
+              <span>${ep.label}</span>
+              ${ep.duration ? `<span>• ${ep.duration}</span>` : ""}
+            </div>
+            <div class="ep-title">${ep.title}</div>
+          </div>
+          <div class="ep-actions">
+            <button type="button" class="ep-action-btn ep-note" title="تدوين خاطر" aria-label="تدوين خاطر">${ICONS.note}</button>
+            <button type="button" class="ep-action-btn ep-gift" title="إهداء الحلقة" aria-label="إهداء الحلقة">${ICONS.gift}</button>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".episode-row").forEach((row) => {
+        const idx = Number(row.dataset.index);
+        const toggleThis = () => {
+          if (state.seriesId === s.id && state.epIndex === idx) {
+            togglePlay();
+          } else {
+            loadAndPlay(s.id, idx, true);
+          }
+        };
+        row.querySelector(".ep-play-btn").addEventListener("click", toggleThis);
+        row.querySelector(".ep-info").addEventListener("click", toggleThis);
+        row.querySelector(".ep-note").addEventListener("click", openNotes);
+        row.querySelector(".ep-gift").addEventListener("click", () => openGift(s, s.episodes[idx]));
+      });
+      syncPlayingUI();
+    }
+
+    renderList();
+    document.getElementById("ep-search").addEventListener("input", (e) => renderList(e.target.value));
+    document.getElementById("series-play-first").addEventListener("click", () => loadAndPlay(s.id, 0, true));
+    document.getElementById("series-gift-btn").addEventListener("click", () => openGift(s, null));
+
+    main.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const img = el.querySelector("img");
+        const src = (img && img.dataset.fallbackApplied) ? el.dataset.fallbackZoom : el.dataset.zoom;
+        openLightbox(src, el.dataset.caption);
+      });
+    });
+    attachSceneFallbacks();
+  }
+
+  /* ---------- Boot ---------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    const pageType = document.body.dataset.page || "home";
+    const seriesId = document.body.dataset.seriesId || null;
+
+    initTheme();
+    renderHeader(pageType === "series" ? seriesId : "home");
+    renderFooter();
+    renderOverlays();
+    if (pageType === "series" && seriesId) {
+      renderSeriesPage(seriesId);
+    } else {
+      renderHome();
+    }
+    bindOverlays();
+    initHiddenTrigger();
+  });
+})();
