@@ -12,8 +12,20 @@
     speed: "portal_speed_v1",
     ambient: "portal_ambient_v1",
     ambientVol: "portal_ambient_vol_v1",
-    lastTrack: "portal_last_track_v1"
+    lastTrack: "portal_last_track_v1",
+    progress: "portal_progress_v2",
+    completed: "portal_completed_v2"
   };
+
+  function loadJsonStorage(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch (_) { return fallback; }
+  }
+  function saveJsonStorage(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+  function epKey(seriesId, epIndex) { return `${seriesId}:${epIndex}`; }
+  let sleepTimerId = null;
+  let sleepEndOfEpisode = false;
 
   const SPEEDS = [1, 1.25, 1.5, 2];
 
@@ -140,12 +152,18 @@
 
           <nav class="header-nav" aria-label="التنقل الرئيسي">
             <a class="nav-link ${activePage === "home" ? "active" : ""}" href="index.html">الرئيسية</a>
-            ${DATA.series.map((s) => {
+            ${DATA.series.filter((s) => s.published !== false).map((s) => {
               const navLabel = s.id === "nadwa-s1" ? "ندوة الجامعة 1"
                 : s.id === "nadwa-s2" ? "ندوة الجامعة 2"
                 : s.shortTitle.split("—")[0].trim();
-              return `<a class="nav-link ${activePage === s.id ? "active" : ""}" href="${s.slug}">${navLabel}</a>`;
+              const href = s.slug || `series.html?id=${encodeURIComponent(s.id)}`;
+              return `<a class="nav-link ${activePage === s.id ? "active" : ""}" href="${href}">${navLabel}</a>`;
             }).join("")}
+            <a class="nav-link ${activePage === "community" ? "active" : ""}" href="community.html">المجتمع</a>
+            ${(DATA.pages || []).filter((p) => p.published !== false && p.showInNav).map((p) => `
+              <a class="nav-link ${activePage === "page:" + p.slug ? "active" : ""}" href="page.html?slug=${encodeURIComponent(p.slug)}">${p.navLabel || p.title}</a>
+            `).join("")}
+            <a class="nav-link ${activePage === "contact" ? "active" : ""}" href="contact.html">اتصل بنا</a>
           </nav>
 
           <div class="header-actions">
@@ -211,6 +229,17 @@
 
           <div class="player-extras">
             <button type="button" class="speed-btn" id="btn-speed" title="سرعة التشغيل">1x</button>
+            <div class="sleep-wrap">
+              <button type="button" class="sleep-btn" id="btn-sleep-toggle" title="مؤقت النوم">نوم</button>
+              <div class="sleep-popover" id="sleep-popover">
+                <button type="button" class="sleep-opt" data-sleep="0">إيقاف المؤقت</button>
+                <button type="button" class="sleep-opt" data-sleep="15">بعد 15 دقيقة</button>
+                <button type="button" class="sleep-opt" data-sleep="30">بعد 30 دقيقة</button>
+                <button type="button" class="sleep-opt" data-sleep="45">بعد 45 دقيقة</button>
+                <button type="button" class="sleep-opt" data-sleep="60">بعد 60 دقيقة</button>
+                <button type="button" class="sleep-opt" data-sleep="end">نهاية الحلقة الحالية</button>
+              </div>
+            </div>
             <div class="ambient-wrap">
               <button type="button" class="icon-pill-btn" id="btn-ambient-toggle" aria-expanded="false">
                 ${ICONS.waves}
@@ -507,11 +536,29 @@
         scrubber.value = (audio.currentTime / audio.duration) * 100;
         document.getElementById("time-current").textContent = formatTime(audio.currentTime);
         document.getElementById("time-total").textContent = formatTime(audio.duration);
+        if (state.seriesId && audio.currentTime > 5 && Math.floor(audio.currentTime) % 5 === 0) {
+          const prog = loadJsonStorage(STORAGE.progress, {});
+          prog[epKey(state.seriesId, state.epIndex)] = Math.floor(audio.currentTime);
+          saveJsonStorage(STORAGE.progress, prog);
+        }
       }
     });
 
     audio.addEventListener("ended", () => {
+      if (state.seriesId) {
+        const done = loadJsonStorage(STORAGE.completed, {});
+        done[epKey(state.seriesId, state.epIndex)] = true;
+        saveJsonStorage(STORAGE.completed, done);
+      }
       state.isPlaying = false;
+      if (sleepEndOfEpisode) {
+        sleepEndOfEpisode = false;
+        const sleepBtn = document.getElementById("btn-sleep-toggle");
+        if (sleepBtn) { sleepBtn.classList.remove("active"); sleepBtn.textContent = "نوم"; }
+        syncPlayingUI();
+        toast("توقف التشغيل تلقائيًا بنهاية الحلقة — تصبح على سكينة.");
+        return;
+      }
       stepEpisode(1);
     });
 
@@ -536,6 +583,68 @@
       audio.playbackRate = spd;
       speedBtn.textContent = `${spd}x`;
       try { localStorage.setItem(STORAGE.speed, String(spd)); } catch (_) {}
+    });
+
+    // Sleep timer popover
+    const sleepToggle = document.getElementById("btn-sleep-toggle");
+    const sleepPop = document.getElementById("sleep-popover");
+    if (sleepToggle && sleepPop) {
+      sleepToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        sleepPop.classList.toggle("open");
+      });
+      document.addEventListener("click", (e) => {
+        if (!sleepPop.contains(e.target) && !sleepToggle.contains(e.target)) {
+          sleepPop.classList.remove("open");
+        }
+      });
+      sleepPop.querySelectorAll(".sleep-opt").forEach((opt) => {
+        opt.addEventListener("click", () => {
+          clearTimeout(sleepTimerId);
+          sleepEndOfEpisode = false;
+          const val = opt.dataset.sleep;
+          sleepPop.querySelectorAll(".sleep-opt").forEach((o) => o.classList.toggle("active", o === opt));
+          if (val === "0") {
+            sleepToggle.classList.remove("active");
+            sleepToggle.textContent = "نوم";
+            toast("تم إيقاف مؤقت النوم.");
+          } else if (val === "end") {
+            sleepEndOfEpisode = true;
+            sleepToggle.classList.add("active");
+            sleepToggle.textContent = "نهاية";
+            toast("سيتوقف التشغيل بنهاية الحلقة الحالية.");
+          } else {
+            const mins = Number(val);
+            sleepToggle.classList.add("active");
+            sleepToggle.textContent = `${mins}د`;
+            sleepTimerId = setTimeout(() => {
+              audio.pause();
+              ambient.pause();
+              state.isPlaying = false;
+              sleepToggle.classList.remove("active");
+              sleepToggle.textContent = "نوم";
+              syncPlayingUI();
+              toast("توقف التشغيل تلقائيًا بمؤقت النوم.");
+            }, mins * 60 * 1000);
+            toast(`سيُوقف الصوت تلقائيًا بعد ${mins} دقيقة.`);
+          }
+          sleepPop.classList.remove("open");
+        });
+      });
+    }
+
+    // Keyboard playback shortcuts
+    document.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+      if (["input", "textarea", "select"].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === "Space" && tag !== "button" && tag !== "a") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === "ArrowLeft" && isFinite(audio.duration)) {
+        audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+      } else if (e.code === "ArrowRight" && isFinite(audio.duration)) {
+        audio.currentTime = Math.max(0, audio.currentTime - 10);
+      }
     });
 
     // Ambient selector
@@ -681,23 +790,30 @@
   function renderHome() {
     const main = document.getElementById("page-main");
     if (!main) return;
-    const featured = DATA.series[0];
-    const totalEpisodes = DATA.series.reduce((acc, s) => acc + s.episodes.length, 0);
+    const publishedSeries = DATA.series.filter((s) => s.published !== false);
+    const featured = publishedSeries[0] || DATA.series[0];
+    const totalEpisodes = publishedSeries.reduce((acc, s) => acc + s.episodes.length, 0);
+    const lastSaved = loadJsonStorage(STORAGE.lastTrack, null);
+    const progressMap = loadJsonStorage(STORAGE.progress, {});
+    const resumeSeries = lastSaved ? getSeries(lastSaved.seriesId) : null;
+    const resumeEp = resumeSeries ? resumeSeries.episodes[lastSaved.epIndex || 0] : null;
+    const resumeSec = resumeSeries ? (progressMap[epKey(resumeSeries.id, lastSaved.epIndex || 0)] || 0) : 0;
+    const pubCommunityCount = (DATA.community || []).filter((c) => c.status === "published").length;
 
     main.innerHTML = `
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <span class="hero-eyebrow">5 سلاسل صوتية • ${totalEpisodes} حلقة كاملة</span>
+            <span class="hero-eyebrow">${publishedSeries.length} سلاسل صوتية • ${totalEpisodes} حلقة كاملة</span>
             <h1 class="hero-title">${DATA.portal.title}</h1>
             <p class="hero-hook">${featured.hook}</p>
             <p class="hero-desc">${DATA.portal.description}</p>
             <div class="hero-cta">
-              <a href="${featured.slug}" class="btn-primary">ابدأ الاستماع الآن</a>
-              <a href="#series-section" class="btn-secondary">تصفّح السلاسل الخمس</a>
+              <a href="${featured.slug || `series.html?id=${encodeURIComponent(featured.id)}`}" class="btn-primary">ابدأ الاستماع الآن</a>
+              <a href="#series-section" class="btn-secondary">تصفّح السلاسل</a>
             </div>
             <div class="hero-stats">
-              <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">سلاسل متكاملة</span></div>
+              <div class="stat-item"><span class="stat-num">${publishedSeries.length}</span><span class="stat-label">سلاسل متكاملة</span></div>
               <div class="stat-item"><span class="stat-num">${totalEpisodes}</span><span class="stat-label">حلقة وجلسة صوتية</span></div>
               <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">أجواء لونية مريحة</span></div>
               <div class="stat-item"><span class="stat-num">هادئ</span><span class="stat-label">استماع بلا موسيقى</span></div>
@@ -716,6 +832,23 @@
         </div>
       </section>
 
+      ${resumeSeries && resumeEp && resumeSec > 5 ? `
+      <section class="section" style="padding-top:12px;padding-bottom:12px;">
+        <div class="container">
+          <div class="continue-banner">
+            <div class="continue-banner-info">
+              <img class="continue-banner-thumb" src="${resumeSeries.poster}" alt="" />
+              <div>
+                <div class="continue-eyebrow">استكمل الاستماع من حيث توقفت (${formatTime(resumeSec)})</div>
+                <div class="continue-title">${resumeEp.label} — ${resumeEp.title}</div>
+                <div class="continue-sub">${resumeSeries.shortTitle}</div>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" id="continue-play-btn">استكمال التشغيل</button>
+          </div>
+        </div>
+      </section>` : ""}
+
       <section class="section" id="series-section">
         <div class="container">
           <div class="section-head">
@@ -725,7 +858,7 @@
             </div>
           </div>
           <div class="series-grid">
-            ${DATA.series.map((s) => `
+            ${publishedSeries.map((s) => `
               <article class="series-card">
                 <div class="series-card-media" data-zoom="${s.poster}" data-caption="${s.title}">
                   <img src="${s.poster}" alt="${s.shortTitle}" loading="lazy" />
@@ -740,12 +873,29 @@
                     <span>المدة الإجمالية: ${s.totalDuration}</span>
                   </div>
                   <div class="series-card-actions">
-                    <a class="btn-primary" href="${s.slug}">فتح السلسلة</a>
+                    <a class="btn-primary" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">فتح السلسلة</a>
                     <button type="button" class="btn-secondary quick-play-btn" data-series="${s.id}">استمع الآن</button>
                   </div>
                 </div>
               </article>
             `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="community-section">
+        <div class="container">
+          <div class="continue-banner" style="padding:26px 28px;">
+            <div>
+              <div class="continue-eyebrow">جديد واحة الفكر V2</div>
+              <h2 class="section-title" style="margin:4px 0 6px;">الدورات والمسابقات والمقالات</h2>
+              <p class="section-sub" style="margin:0;">${pubCommunityCount ? `${pubCommunityCount} مساهمة منشورة متاحة الآن.` : "شاركنا بمقال أو دورة أو مسابقة — تُراجع من الإدارة وتُنشر باسمك."}</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="community.html" class="btn-primary">تصفّح المجتمع</a>
+              <a href="contribute.html" class="btn-secondary">أرسل مشاركتك</a>
+              <a href="contact.html" class="btn-secondary">اتصل بنا</a>
+            </div>
           </div>
         </div>
       </section>
@@ -777,6 +927,13 @@
       </section>
     `;
 
+    const contBtn = document.getElementById("continue-play-btn");
+    if (contBtn && resumeSeries) {
+      contBtn.addEventListener("click", () => {
+        loadAndPlay(resumeSeries.id, lastSaved.epIndex || 0, true);
+        setTimeout(() => { if (isFinite(audio.duration) && resumeSec < audio.duration - 2) audio.currentTime = resumeSec; }, 350);
+      });
+    }
     main.querySelectorAll(".quick-play-btn").forEach((btn) => {
       btn.addEventListener("click", () => loadAndPlay(btn.dataset.series, 0, true));
     });
@@ -859,6 +1016,7 @@
         listEl.innerHTML = `<p style="color:var(--text-muted);padding:16px 0;">لا توجد حلقات مطابقة لبحثك.</p>`;
         return;
       }
+      const completedMap = loadJsonStorage(STORAGE.completed, {});
       listEl.innerHTML = filtered.map(({ ep, index }) => `
         <div class="episode-row" data-series="${s.id}" data-index="${index}">
           <button type="button" class="ep-play-btn" aria-label="تشغيل ${ep.label}">${ICONS.play}</button>
@@ -866,6 +1024,7 @@
             <div class="ep-meta">
               <span>${ep.label}</span>
               ${ep.duration ? `<span>• ${ep.duration}</span>` : ""}
+              ${completedMap[epKey(s.id, index)] ? `<span class="ep-completed-badge">✓ مكتملة</span>` : ""}
             </div>
             <div class="ep-title">${ep.title}</div>
           </div>
@@ -911,14 +1070,32 @@
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     const pageType = document.body.dataset.page || "home";
-    const seriesId = document.body.dataset.seriesId || null;
+    const params = new URLSearchParams(window.location.search);
+    let seriesId = document.body.dataset.seriesId || null;
+    if (pageType === "dynamic-series") {
+      seriesId = params.get("id") || DATA.series[0]?.id || null;
+    }
 
     initTheme();
-    renderHeader(pageType === "series" ? seriesId : "home");
+    const activeNav = pageType === "series" || pageType === "dynamic-series" ? seriesId
+      : pageType === "custom-page" ? `page:${params.get("slug") || ""}`
+      : pageType;
+    renderHeader(activeNav);
     renderFooter();
     renderOverlays();
-    if (pageType === "series" && seriesId) {
+
+    if ((pageType === "series" || pageType === "dynamic-series") && seriesId) {
       renderSeriesPage(seriesId);
+    } else if (pageType === "custom-page" && window.PORTAL_V2_PAGES) {
+      window.PORTAL_V2_PAGES.renderCustomPage();
+    } else if (pageType === "portal" && window.PORTAL_V2_PAGES) {
+      window.PORTAL_V2_PAGES.renderPortalPage();
+    } else if (pageType === "community" && window.PORTAL_V2_PAGES) {
+      window.PORTAL_V2_PAGES.renderCommunityPage();
+    } else if (pageType === "contribute" && window.PORTAL_V2_PAGES) {
+      window.PORTAL_V2_PAGES.renderContributePage();
+    } else if (pageType === "contact" && window.PORTAL_V2_PAGES) {
+      window.PORTAL_V2_PAGES.renderContactPage();
     } else {
       renderHome();
     }
