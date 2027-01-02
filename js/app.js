@@ -299,9 +299,9 @@
     const customPages = (DATA.pages || []).filter((p) => p.published !== false && p.showInNav);
     const getNadwaMenuLabel = (s) => {
       if (s.menuLabel) return s.menuLabel;
-      if (s.id === "nadwa-s1") return "1. مناظرات في الشبهات المعاصرة";
-      if (s.id === "nadwa-s2") return "2. معركة العقول";
-      if (s.id === "nadwa-s3") return "3. النسوية والمرأة في ميزان الوحي";
+      if (s.id === "nadwa-s1") return "1. شبهات إلحادية معاصرة";
+      if (s.id === "nadwa-s2") return "2. شبهات إلحادية معقدة";
+      if (s.id === "nadwa-s3") return "3. النسوية الإسلامية";
       if (s.id === "nadwa-s4") return "4. الرجولة والأنوثة في زمن الأزمة الاقتصادية";
       if (s.id === "nadwa-s5") return "5. الإلحاد الصامت وأزمة المعنى";
       return s.subtitle || s.shortTitle;
