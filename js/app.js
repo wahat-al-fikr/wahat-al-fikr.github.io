@@ -297,6 +297,15 @@
     const nadwaSeries = seriesItems.filter((s) => s.id.startsWith("nadwa"));
     const otherSeries = seriesItems.filter((s) => !s.id.startsWith("nadwa"));
     const customPages = (DATA.pages || []).filter((p) => p.published !== false && p.showInNav);
+    const getNadwaMenuLabel = (s) => {
+      if (s.menuLabel) return s.menuLabel;
+      if (s.id === "nadwa-s1") return "1. مناظرات في الشبهات المعاصرة";
+      if (s.id === "nadwa-s2") return "2. معركة العقول";
+      if (s.id === "nadwa-s3") return "3. النسوية والمرأة في ميزان الوحي";
+      if (s.id === "nadwa-s4") return "4. الرجولة والأنوثة في زمن الأزمة الاقتصادية";
+      if (s.id === "nadwa-s5") return "5. الإلحاد الصامت وأزمة المعنى";
+      return s.subtitle || s.shortTitle;
+    };
     const isSeriesActive = seriesItems.some((s) => s.id === activePage);
     const isCommunityActive = activePage === "community" || activePage === "contribute";
     const isAboutActive = activePage === "contact" || activePage.startsWith("page:");
@@ -324,7 +333,7 @@
                 <div class="nav-drop-group-title">ندوة الجامعة</div>
                 ${nadwaSeries.map((s) => `
                   <a class="nav-drop-item ${activePage === s.id ? "active" : ""}" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">
-                    <span>${s.shortTitle}</span>
+                    <span>${getNadwaMenuLabel(s)}</span>
                     <span class="nav-drop-meta">${s.episodes.length}</span>
                   </a>
                 `).join("")}
@@ -396,7 +405,7 @@
           <div class="mobile-nav-list">
             ${nadwaSeries.map((s) => `
               <a class="mobile-nav-series ${activePage === s.id ? "active" : ""}" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">
-                <span>${s.shortTitle}</span>
+                <span>${getNadwaMenuLabel(s)}</span>
                 <span class="mobile-nav-meta">${s.episodes.length} حلقة</span>
               </a>
             `).join("")}
