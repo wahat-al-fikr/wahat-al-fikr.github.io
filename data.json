@@ -481,8 +481,149 @@
       ]
     },
     {
-      "id": "ajlis",
+      "id": "nadwa-s5",
       "order": 5,
+      "slug": "nadwa-s5.html",
+      "title": "«نَدْوَةُ الْجَامِعَةِ» — الموسم الخامس",
+      "subtitle": "الإلحاد الصامت وأزمة المعنى",
+      "shortTitle": "ندوة الجامعة — الموسم الخامس",
+      "badge": "طب النفوس وبصيرة الوحي • مقدمة + مدخل + 11 حلقة",
+      "hook": "عندما تنطفئ الروح وتبقى الحركات... رحلة استعادة النبض بعد طول خدر!",
+      "description": "رحلة دافئة تمزج بين طب النفوس وبصيرة القرآن والسنة، تقترب من الفتور الصامت وأزمة المعنى حين ينطفئ النور الداخلي ويبقى الإنسان يبحث عن الطمأنينة وسط الألم والخذلان.",
+      "longDescription": "رحلة دافئة تمزج بين طب النفوس وبصيرة القرآن والسنة، تقترب من الفتور الصامت وأزمة المعنى حين ينطفئ النور الداخلي ويبقى الإنسان يبحث عن الطمأنينة وسط الألم والخذلان.\n\nتبدأ السلسلة بمقدمة سردية ثم مدخلٍ للتعريف بالضيوف والمحاور، يليها إحدى عشرة حلقةً متدرّجة تنتقل من تشخيص الانطفاء والخذلان إلى بلسم البلخي وابن القيم وبصيرة القرآن والسنة، حتى استعادة النبض والنور الهادئ.",
+      "voices": "طارق (مصر) • يوسف (الأردن) • د. مريم (سوريا) • الشيخ سالم (الخليج) • الراوي (Alnilam)",
+      "episodeCount": 12,
+      "trackCount": 13,
+      "totalDuration": "01:27:12",
+      "timingSource": "script-aligned",
+      "poster": "posters/nadwa-s5.jpg",
+      "widePoster": "posters/nadwa-s5-wide.jpg",
+      "sceneGif": "posters/nadwa-s5-wide.jpg",
+      "sceneCaption": "ندوة الجامعة — الموسم الخامس: الإلحاد الصامت وأزمة المعنى",
+      "transcriptFile": "transcripts/nadwa-s5.json",
+      "sourcesPage": "nadwa-s5-sources.html",
+      "published": true,
+      "intro": {
+        "title": "شبح يصلي ولا يشعر بشيء: حكاية الإلحاد الذي لا يُعلن عن نفسه",
+        "duration": "02:38",
+        "audio": "audio/nadwa-s5/nadwa-s5-intro.mp3",
+        "vtt": "transcripts/nadwa-s5/nadwa-s5-intro.vtt",
+        "timingSource": "script-aligned"
+      },
+      "episodes": [
+        {
+          "num": 0,
+          "label": "المدخل",
+          "title": "مدخل السلسلة: لماذا اخترنا «الإلحاد الصامت» الآن؟ — والتعريف بضيوفنا",
+          "duration": "06:20",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep00.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep00.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 1,
+          "label": "الحلقة 1",
+          "title": "عندما تنطفئ الروح وتبقى الحركات: المسلم الذي يعيش بجسده فقط",
+          "duration": "09:51",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep01.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep01.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 2,
+          "label": "الحلقة 2",
+          "title": "إلحاد الصمت: حين تتوقف عن الجدل وتبدأ بالانطفاء",
+          "duration": "08:38",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep02.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep02.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 3,
+          "label": "الحلقة 3",
+          "title": "أين الله حين سُحق المظلوم؟ الجرح الذي يصنع مسافة مع السماء",
+          "duration": "08:15",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep03.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep03.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 4,
+          "label": "الحلقة 4",
+          "title": "معزول بآلامه: كيف تحوّلنا الصدمات إلى جزر وحيدة بلا سند؟",
+          "duration": "08:01",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep04.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep04.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 5,
+          "label": "الحلقة 5",
+          "title": "صورة مشوّهة في المرآة: بين المسلم البائس والصورة التي أرادها الله له",
+          "duration": "08:15",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep05.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep05.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 6,
+          "label": "الحلقة 6",
+          "title": "حين يقف اليأس على باب القلب: لماذا يبدو الدعاء كأنه يرتد من الجدار؟",
+          "duration": "07:40",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep06.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep06.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 7,
+          "label": "الحلقة 7",
+          "title": "الخذلان الكبير: عندما تتكسر السندات فتتشوش صورتك عن الرحمة",
+          "duration": "06:47",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep07.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep07.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 8,
+          "label": "الحلقة 8",
+          "title": "البلسم الذي سبق عصرنا: كيف شخّص البلخي وابن القيم فراغ الروح وموت المعنى؟",
+          "duration": "05:50",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep08.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep08.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 9,
+          "label": "الحلقة 9",
+          "title": "بين أن تنكر الألم وأن تغرق فيه: بصيرة القرآن والسنة في فوضى الفقد",
+          "duration": "05:24",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep09.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep09.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 10,
+          "label": "الحلقة 10",
+          "title": "استعادة النبض بعد طول خدر: كيف يرجع المعنى لقلبٍ مرهق؟",
+          "duration": "04:20",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep10.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep10.vtt",
+          "timingSource": "script-aligned"
+        },
+        {
+          "num": 11,
+          "label": "الحلقة 11",
+          "title": "الختام: من شبح يعيش بالعادة إلى إنسان يمشي بنورٍ هادئ",
+          "duration": "05:13",
+          "audio": "audio/nadwa-s5/nadwa-s5-ep11.mp3",
+          "vtt": "transcripts/nadwa-s5/nadwa-s5-ep11.vtt",
+          "timingSource": "script-aligned"
+        }
+      ]
+    },
+    {
+      "id": "ajlis",
+      "order": 6,
       "slug": "ajlis.html",
       "title": "«اجْلِسْ بِنَا نُؤْمِنْ سَاعَةً»",
       "shortTitle": "اجلس بنا نؤمن ساعة",
@@ -563,7 +704,7 @@
     },
     {
       "id": "jirab",
-      "order": 6,
+      "order": 7,
       "slug": "jirab.html",
       "title": "«يَامَا فِي الْجِرَابِ يَا حَاوِي»",
       "shortTitle": "ياما في الجراب يا حاوي",
@@ -685,7 +826,7 @@
     },
     {
       "id": "wahm",
-      "order": 7,
+      "order": 8,
       "slug": "wahm.html",
       "title": "«كَيْفَ نَجَوْتُ مِنْ دَوَّامَةِ الْوَهْمِ»",
       "shortTitle": "كيف نجوت من دوامة الوهم",
@@ -793,6 +934,7 @@
         "nadwa-s2",
         "nadwa-s3",
         "nadwa-s4",
+        "nadwa-s5",
         "ajlis",
         "jirab",
         "wahm"

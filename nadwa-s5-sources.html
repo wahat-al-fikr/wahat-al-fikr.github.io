@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دليل المصادر الموثّقة — ندوة الجامعة (الموسم الخامس): الإلحاد الصامت وأزمة المعنى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ff-sans: "IBM Plex Sans Arabic", "Readex Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ff-display: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+      --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+      --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 36px; --r-pill: 9999px;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      /* Warm calm palette matching Season 4 */
+      --surface: #faf8f4;
+      --surface-bright: #ffffff;
+      --surface-dim: #f1eee7;
+      --surface-high: #e4dfd4;
+      --on-surface: #1e221e;
+      --on-surface-variant: #565b55;
+      --on-surface-low: rgba(30, 34, 30, 0.09);
+      --stroke: rgba(30, 34, 30, 0.14);
+      --accent: #3b5d4f;     --accent-bg: #edf3ef;
+      --positive: #265947;   --positive-bg: #ebf4ef;
+      --warning: #7a5200;    --warning-bg: #f7f1e3;
+      --error: #8c2f2b;      --error-bg: #f8eceb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --surface: #141614;
+        --surface-bright: #1e211e;
+        --surface-dim: #191b19;
+        --surface-high: #282c28;
+        --on-surface: #ebeae4;
+        --on-surface-variant: #a8aba4;
+        --on-surface-low: rgba(235, 234, 228, 0.11);
+        --stroke: rgba(235, 234, 228, 0.16);
+        --accent: #8fb8a6;     --accent-bg: #1c2823;
+        --positive: #74b898;   --positive-bg: #192620;
+        --warning: #e0b96c;    --warning-bg: #262116;
+        --error: #e58e8a;      --error-bg: #291c1b;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    figure { margin: 0; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--on-surface);
+      font: 400 16px/1.75 var(--ff-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    main.lumi-root {
+      --page-px: 16px;
+      width: 100%;
+      max-width: 720px;
+      margin-inline: auto;
+      padding: 64px var(--page-px) 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-2xl);
+      container-type: inline-size;
+      container-name: lumi;
+    }
+    @media (min-width: 560px) {
+      main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 64px; }
+    }
+    main.lumi-root > section { width: 100%; }
+    main.lumi-root > :not(.pan-container), .lumi-card > * { min-width: 0; max-width: 100%; }
+    h1 {
+      font-family: var(--ff-display);
+      font-size: 28px;
+      line-height: 1.4;
+      font-weight: 500;
+      margin: 0 0 10px;
+      color: var(--on-surface);
+    }
+    .intro {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    h2 {
+      font-family: var(--ff-display);
+      font-size: 21px;
+      line-height: 1.45;
+      font-weight: 500;
+      margin: 0 0 12px;
+      color: var(--on-surface);
+    }
+    p, ul, ol { margin: 0 0 12px; }
+    p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+    li { margin: 0 0 6px; }
+    strong, b { font-weight: 600; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    a {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 0.08em;
+      text-decoration-skip-ink: none;
+      text-underline-offset: 0.25em;
+    }
+    summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+      font-size: 14px;
+      color: var(--on-surface-variant);
+    }
+    /* Balanced 4-tile Key Facts Strip */
+    .facts {
+      width: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @container lumi (max-width: 520px) {
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .fact {
+      background: var(--surface-bright);
+      border-radius: var(--r-l);
+      padding: 14px 16px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .fact b {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+    .fact span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+    /* Cards & Entry Rows */
+    .lumi-card {
+      width: 100%;
+      margin: 0;
+      background: var(--surface-bright);
+      border-radius: var(--r-card);
+      padding: var(--sp-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    @container lumi (max-width: 420px) {
+      .lumi-card { border-radius: 26px; padding: 18px 16px; }
+    }
+    .entry {
+      padding: 14px 0;
+      border-top: 1px solid var(--on-surface-low);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .entry:first-child { border-top: 0; padding-top: 0; }
+    .entry:last-child { padding-bottom: 0; }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .entry-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .entry-meta {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .entry-body {
+      font-size: 15px;
+      color: var(--on-surface);
+      line-height: 1.68;
+    }
+    .entry-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+    }
+    .tag--pos { background: var(--positive-bg); color: var(--positive); }
+    .tag--warn { background: var(--warning-bg); color: var(--warning); }
+    .tag--info { background: var(--accent-bg); color: var(--accent); }
+    /* Callout */
+    .callout {
+      width: 100%;
+      margin: 0;
+      background: var(--accent-bg);
+      border-radius: var(--r-well);
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .callout--warn { background: var(--warning-bg); }
+    .callout-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .callout--warn .callout-title { color: var(--warning); }
+    /* Zero-JS Native Disclosure */
+    details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+    details.lumi-fold:first-child { border-top: 0; }
+    details.lumi-fold > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    details.lumi-fold > summary::-webkit-details-marker { display: none; }
+    details.lumi-fold .chev {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+    .fold-body {
+      padding-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+    .sources {
+      padding-inline-start: 20px;
+      font-size: 13px;
+      line-height: 1.68;
+      color: var(--on-surface-variant);
+    }
+    .sources li { margin-bottom: 5px; }
+    footer.colophon {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      padding-top: 10px;
+      border-top: 1px solid var(--on-surface-low);
+    }
+  </style>
+</head>
+<body>
+  <main class="lumi-root">
+    <header>
+      <h1>الإلحاد الصامت وأزمة المعنى</h1>
+      <p class="intro">دليل المصادر الموثّقة للموسم الخامس من «ندوة الجامعة» داخل واحة الفكر: رحلة دافئة بين طب النفوس وبصيرة القرآن تقف عند فتور الإيمان والسؤال الصامت: «إزاي أطمن وسط كل الظلم والألم والخذلان؟»</p>
+    </header>
+
+    <section class="facts" aria-label="ملخص الدليل">
+      <div class="fact"><b>7</b><span>فئات مرجعية متكاملة</span></div>
+      <div class="fact"><b>40</b><span>مرجعًا ومصدرًا موثّقًا</span></div>
+      <div class="fact"><b>8</b><span>أحاديث صحيحة وحسنة فقط</span></div>
+      <div class="fact"><b>2027</b><span>تحقق مباشر من الروابط</span></div>
+    </section>
+
+    <section class="callout">
+      <div class="callout-title">منهجية الموسم الخامس</div>
+      <p>لا يسلك هذا الموسم طريق الجدل الكلامي الجاف، بل يبدأ من وجدان الإنسان حين يتعبه الألم والخذلان وتراكم الأخبار. جرى التحقق من كل آية وتفسير وحديث وكتاب ودراسة ورابط مباشر بتاريخ 2 يناير 2027.</p>
+    </section>
+
+    <section>
+      <h2>الآيات القرآنية والتفسير الموثوق</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سورة الضحى (1–11) — «ما ودعك ربك وما قلى»</span>
+            <span class="tag tag--info">الطمأنينة عند الصمت</span>
+          </div>
+          <p class="entry-body">تفتح باب الحديث عن لحظات الانقطاع والشعور بالهجر حين يتأخر الفرج، وتذكّر المستمع أن فترة السكون لا تعني التخلي أبدًا.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/library/content/209/1726/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D9%88%D8%A7%D9%84%D8%B6%D8%AD%D9%89-%D9%88%D8%A7%D9%84%D9%84%D9%8A%D9%84-%D8%A5%D8%B0%D8%A7-%D8%B3%D8%AC%D9%89-%D9%85%D8%A7-%D9%88%D8%AF%D8%B9%D9%83-%D8%B1%D8%A8%D9%83-%D9%88%D9%85%D8%A7-%D9%82%D9%84%D9%89" target="_blank" rel="noopener noreferrer">تفسير السعدي</a>
+            <a href="https://www.islamweb.net/ar/library/content/49/1962/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B6%D8%AD%D9%89" target="_blank" rel="noopener noreferrer">تفسير ابن كثير</a>
+            <a href="https://quranpedia.net/surah/1/93/book/4" target="_blank" rel="noopener noreferrer">تفسير الطبري</a>
+            <a href="https://www.islamweb.net/ar/library/content/61/4577/%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D9%88%D8%A7%D9%84%D8%B6%D8%AD%D9%89-%D9%88%D8%A7%D9%84%D9%84%D9%8A%D9%84-%D8%A5%D8%B0%D8%A7-%D8%B3%D8%AC%D9%89-%D9%85%D8%A7-%D9%88%D8%AF%D8%B9%D9%83-%D8%B1%D8%A8%D9%83-%D9%88%D9%85%D8%A7-%D9%82%D9%84%D9%89" target="_blank" rel="noopener noreferrer">التحرير والتنوير</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سورة الشرح (1–8) — «فإن مع العسر يسرا»</span>
+            <span class="tag tag--info">اليسر داخل الضيق</span>
+          </div>
+          <p class="entry-body">تبين أن اليسر يرافق العسر في قلب الأزمة ولا ينتظر زوالها التام، وتقدّم للقلب المرهق خطوات هادئة لتجديد الأمل.</p>
+          <div class="entry-links">
+            <a href="https://quranpedia.net/surah/1/94/book/184" target="_blank" rel="noopener noreferrer">التحرير والتنوير لابن عاشور — Quranpedia</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سورة النساء (40) — «إن الله لا يظلم مثقال ذرة»</span>
+            <span class="tag tag--info">العدل الإلهي</span>
+          </div>
+          <p class="entry-body">ركيزة هادئة لمعالجة جرح الظلم الإنساني، وتأكيد أن ميزان الله لا يضيع أصغر تعب أو دمعة وإن غاب العدل في المشهد القريب.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/library/content/209/262/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D8%A5%D9%86-%D8%A7%D9%84%D9%84%D9%87-%D9%84%D8%A7-%D9%8A%D8%B8%D9%84%D9%85-%D9%85%D8%AB%D9%82%D8%A7%D9%84-%D8%B0%D8%B1%D8%A9-%D9%88%D8%A5%D9%86-%D8%AA%D9%83-%D8%AD%D8%B3%D9%86%D8%A9-%D9%8A%D8%B6%D8%A7%D8%B9%D9%81%D9%87%D8%A7-%D9%88%D9%8A%D8%A4%D8%AA-%D9%85%D9%86-%D9%84%D8%AF%D9%86%D9%87-%D8%A3%D8%AC%D8%B1%D8%A7-%D8%B9%D8%B8%D9%8A%D9%85%D8%A7" target="_blank" rel="noopener noreferrer">تفسير السعدي</a>
+            <a href="https://www.islamweb.net/ar/library/content/50/1267/%D8%A7%D9%84%D9%82%D9%88%D9%84-%D9%81%D9%8A-%D8%AA%D8%A3%D9%88%D9%8A%D9%84-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D8%A5%D9%86-%D8%A7%D9%84%D9%84%D9%87-%D9%84%D8%A7-%D9%8A%D8%B8%D9%84%D9%85-%D9%85%D8%AB%D9%82%D8%A7%D9%84-%D8%B0%D8%B1%D8%A9-" target="_blank" rel="noopener noreferrer">تفسير الطبري</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سورة يوسف (86) — «إنما أشكو بثي وحزني إلى الله»</span>
+            <span class="tag tag--info">شرعية الحزن</span>
+          </div>
+          <p class="entry-body">تمنح المستمع إذنًا صادقًا بالحزن والبوح، وترفع وصمة «ضعف الإيمان» عن من يبكي أو يتعب في قلب المحنة.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/library/content/50/2702/%D8%A7%D9%84%D9%82%D9%88%D9%84-%D9%81%D9%8A-%D8%AA%D8%A3%D9%88%D9%8A%D9%84-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D9%82%D8%A7%D9%84-%D8%A5%D9%86%D9%85%D8%A7-%D8%A3%D8%B4%D9%83%D9%88-%D8%A8%D8%AB%D9%8A-%D9%88%D8%AD%D8%B2%D9%86%D9%8A-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%84%D9%87-" target="_blank" rel="noopener noreferrer">تفسير الطبري</a>
+            <a href="https://www.islamweb.net/ar/library/content/208/1680/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D9%82%D8%A7%D9%84-%D8%A5%D9%86%D9%85%D8%A7-%D8%A3%D8%B4%D9%83%D9%88-%D8%A8%D8%AB%D9%8A-%D9%88%D8%AD%D8%B2%D9%86%D9%8A-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%84%D9%87-%D9%88%D8%A3%D8%B9%D9%84%D9%85-%D9%85%D9%86-%D8%A7%D9%84%D9%84%D9%87" target="_blank" rel="noopener noreferrer">تفسير القرطبي</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سورة الكهف (60–82) — قصة موسى والخضر</span>
+            <span class="tag tag--info">الحكمة الخفية</span>
+          </div>
+          <p class="entry-body">تقدّم إطارًا إنسانيًا لفكرة محدودية المشهد؛ فكثير مما يبدو خسارة محضة اليوم قد يحمل لطفًا لا تتضح صورته إلا لاحقًا.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/library/content/50/3132/%D8%A7%D9%84%D9%82%D9%88%D9%84-%D9%81%D9%8A-%D8%AA%D8%A3%D9%88%D9%8A%D9%84-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D8%A3%D9%85%D8%A7-%D8%A7%D9%84%D8%B3%D9%81%D9%8A%D9%86%D8%A9-%D9%81%D9%83%D8%A7%D9%86%D8%AA-" target="_blank" rel="noopener noreferrer">تفسير الطبري</a>
+            <a href="https://quranpedia.net/tafsir/al-kahf/82" target="_blank" rel="noopener noreferrer">تفسير الآية 82 — Quranpedia</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سورة الطلاق (2–3) — «ومن يتوكل على الله فهو حسبه»</span>
+            <span class="tag tag--info">التوكل العملي</span>
+          </div>
+          <p class="entry-body">تحوّل التوكل من شعار نظري إلى طمأنينة عملية في أوقات الضيق وانسداد الأفق المعيشي والنفسي.</p>
+          <div class="entry-links">
+            <a href="https://quranpedia.net/surah/1/65/book/3" target="_blank" rel="noopener noreferrer">تفسير السعدي</a>
+            <a href="https://www.islamweb.net/ar/library/content/22/1632/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D9%88%D9%85%D9%86-%D9%8A%D8%AA%D9%82-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D8%AC%D8%B9%D9%84-%D9%84%D9%87-%D9%85%D8%AE%D8%B1%D8%AC%D8%A7" target="_blank" rel="noopener noreferrer">مجموع فتاوى ابن تيمية</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سورة الأنبياء (87–88) — دعاء ذي النون</span>
+            <span class="tag tag--info">الفرج في الضيق</span>
+          </div>
+          <p class="entry-body">«لا إله إلا أنت سبحانك إني كنت من الظالمين» — نموذج لصلاة القلب في أضيق لحظات الوحدة، حيث يبدأ الفرج بالاعتراف الصادق.</p>
+          <div class="entry-links">
+            <a href="https://surahquran.com/Dhikr-Dua-meaning-125.html" target="_blank" rel="noopener noreferrer">توثيق الدعاء وشرحه — SurahQuran</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>الأحاديث النبوية الصحيحة والحسنة فقط</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«أنا عند ظن عبدي بي، وأنا معه إذا ذكرني»</span>
+            <span class="tag tag--pos">صحيح متفق عليه</span>
+          </div>
+          <div class="entry-meta">صحيح البخاري (7405) وصحيح مسلم (2675).</div>
+          <p class="entry-body">يرمّم الصورة الذهنية عن الله لدى من أرهقتهم الخطابات القاسية، ويعيد العلاقة إلى القرب والرحمة وحسن الظن.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/article/38161/%D8%A3%D9%86%D8%A7-%D8%B9%D9%86%D8%AF-%D8%B8%D9%86-%D8%B9%D8%A8%D8%AF%D9%8A-%D8%A8%D9%8A" target="_blank" rel="noopener noreferrer">إسلام ويب</a>
+            <a href="https://dorar.net/hadith/sharh/106" target="_blank" rel="noopener noreferrer">شرح الدرر السنية</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«ما يصيب المسلم من نصب ولا وصب، ولا هم ولا حزن...»</span>
+            <span class="tag tag--pos">صحيح متفق عليه</span>
+          </div>
+          <div class="entry-meta">البخاري (5641–5642) ومسلم (2573) عن أبي سعيد وأبي هريرة.</div>
+          <p class="entry-body">يعترف بثقل الهم والحزن والأذى النفسي قبل الجسدي، ويمنح الألم اليومي قيمة ومعنى بدل الشعور بالعبث.</p>
+          <div class="entry-links">
+            <a href="https://alsunna.net/hadith/1285" target="_blank" rel="noopener noreferrer">السنة</a>
+            <a href="https://sahihcards.com/h/9WLN0py9/" target="_blank" rel="noopener noreferrer">بطاقات صحيح الحديث</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«عجبًا لأمر المؤمن، إن أمره كله خير...»</span>
+            <span class="tag tag--pos">صحيح</span>
+          </div>
+          <div class="entry-meta">صحيح مسلم (2999) عن صهيب الرومي.</div>
+          <p class="entry-body">يرسم توازنًا نفسيًا ناضجًا: لا يتوقع سعادة دائمة، ولا ينكسر عند الضيق.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/library/content/1/5390/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%A4%D9%85%D9%86-%D8%A3%D9%85%D8%B1%D9%87-%D9%83%D9%84%D9%87-%D8%AE%D9%8A%D8%B1" target="_blank" rel="noopener noreferrer">إسلام ويب</a>
+            <a href="https://shamela.ws/book/1727/7432" target="_blank" rel="noopener noreferrer">المكتبة الشاملة</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«دعوة ذي النون: لا إله إلا أنت سبحانك إني كنت من الظالمين»</span>
+            <span class="tag tag--pos">صحيح</span>
+          </div>
+          <div class="entry-meta">الترمذي (3505)، أحمد (1462)، الحاكم (1/505)؛ صححه الألباني في صحيح الترمذي وصحيح الجامع (3383).</div>
+          <p class="entry-body">يقدّم للمستمع دعاءً قصيرًا ومأثورًا وقت الضيق والاختناق.</p>
+          <div class="entry-links">
+            <a href="https://surahquran.com/Dhikr-Dua-meaning-125.html" target="_blank" rel="noopener noreferrer">SurahQuran</a>
+            <a href="https://kalemtayeb.com/maqalat/item/3065" target="_blank" rel="noopener noreferrer">الكلم الطيب</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«اللهم إني عبدك وابن عبدك وابن أمتك...» (دعاء الهم والحزن)</span>
+            <span class="tag tag--pos">صحيح</span>
+          </div>
+          <div class="entry-meta">رواه أحمد (1/391 بسند صحيح) وصححه الألباني في السلسلة الصحيحة.</div>
+          <p class="entry-body">من أعمق نصوص طب القلوب في التسليم عند تراكم الهموم، يصلح ختامًا تأمليًا لحلقات القلق والحزن.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/fatwa/101542/%D8%A7%D9%84%D8%B0%D9%83%D8%B1-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D9%83%D8%B1%D8%A8-%D9%88%D8%A7%D9%84%D9%87%D9%85" target="_blank" rel="noopener noreferrer">فتوى إسلام ويب</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«اللهم رحمتك أرجو، فلا تكلني إلى نفسي طرفة عين...»</span>
+            <span class="tag tag--pos">حسن</span>
+          </div>
+          <div class="entry-meta">أبو داود (5090) وأحمد (27898) عن أبي بكرة؛ حسّنه الألباني في صحيح أبي داود وصحيح الجامع (3388).</div>
+          <p class="entry-body">دواء مباشر لإحساس التحمّل الفردي المنهك حين يشعر الإنسان أنه مطالب بحل كل شيء وحده.</p>
+          <div class="entry-links">
+            <a href="https://mumenah.com/duaa-alkarb" target="_blank" rel="noopener noreferrer">دعاء الكرب — مؤمنة</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«إن عظم الجزاء مع عظم البلاء، وإن الله إذا أحب قومًا ابتلاهم...»</span>
+            <span class="tag tag--pos">حسن صحيح</span>
+          </div>
+          <div class="entry-meta">الترمذي (2396) وابن ماجه (4031)؛ قال الألباني: حسن صحيح في صحيح سنن الترمذي.</div>
+          <p class="entry-body">يفكك الوهم بأن البلاء دليل غضب حتمي، ويعرضه برفق دون إلغاء ألم الإنسان.</p>
+          <div class="entry-links">
+            <a href="https://albayan.co.uk/MGZarticle2.aspx?ID=4778" target="_blank" rel="noopener noreferrer">مجلة البيان</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">«يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله...»</span>
+            <span class="tag tag--pos">حسن / صحيح الإسناد</span>
+          </div>
+          <div class="entry-meta">حديث أنس / وصية فاطمة (النسائي، البزار، الحاكم)؛ صحح المنذري إسناده وحسّنه ابن حجر والألباني.</div>
+          <p class="entry-body">استغاثة هادئة وسهلة الحفظ للحظات الإرهاق. تنبيه حديثي: نعتمد على هذا الطريق الموثّق لا على سند يزيد الرقاشي الضعيف في الترمذي (3524).</p>
+          <div class="entry-links">
+            <a href="https://diwan-ahadiths.com/hadith/1855" target="_blank" rel="noopener noreferrer">ديوان الأحاديث</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>تراث طب النفوس والتزكية</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">أبو زيد البلخي (ت 322هـ) — مصالح الأبدان والأنفس</span>
+            <span class="tag">القرن الرابع الهجري</span>
+          </div>
+          <p class="entry-body">يفرّق بين الحزن التفاعلي (معروف السبب) والحزن الداخلي (الفسيولوجي)، ويعالج الخوف والغضب والحزن ووساوس الصدر بعين طبيب رحيم.</p>
+          <div class="entry-links">
+            <a href="https://www.moswarat.com/books_view_2272.html" target="_blank" rel="noopener noreferrer">طبعة مركز الملك فيصل</a>
+            <a href="https://www.nli.org.il/ar/books/NNL_ALEPH997007772920705171/NLI" target="_blank" rel="noopener noreferrer">طبعة معهد المخطوطات / WHO</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">ابن قيم الجوزية (ت 751هـ) — مدارج السالكين وعدة الصابرين</span>
+            <span class="tag">فقه القلوب</span>
+          </div>
+          <p class="entry-body">تشريح رقيق لمنازل القلب بين الخوف والرجاء والرضا، يوازن بين حقيقة الألم البشري والطمأنينة الإيمانية.</p>
+          <div class="entry-links">
+            <a href="https://shamela.ws/book/252/174" target="_blank" rel="noopener noreferrer">عدة الصابرين — الشاملة</a>
+            <a href="https://waqfeya.net/authors/%D8%A7%D8%A8%D9%86-%D9%82%D9%8A%D9%85-%D8%A7%D9%84%D8%AC%D9%88%D8%B2%D9%8A%D8%A9-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%A3%D8%A8%D9%8A-%D8%A8%D9%83%D8%B1-%D8%A8%D9%86-%D8%A3%D9%8A%D9%88%D8%A8-%D8%A8%D9%86-%D8%B3%D8%B9%D8%AF-%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D9%8A-%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A-%D8%A3%D8%A8%D9%88-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D8%B4%D9%85%D8%B3-%D8%A7%D9%84%D8%AF%D9%8A%D9%86-fa1bf7bdbfbe42d2a45efe90d6c831b0" target="_blank" rel="noopener noreferrer">مؤلفات ابن القيم — الوقفية</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">ابن رجب الحنبلي (ت 795هـ) — جامع العلوم والحكم</span>
+            <span class="tag">الحديث 19</span>
+          </div>
+          <p class="entry-body">يشرح قاعدة «النصر مع الصبر، والفرج مع الكرب، وأن مع العسر يسرا» بروح تطمئن القلوب المعلّقة بنتائج مؤجلة.</p>
+          <div class="entry-links">
+            <a href="https://www.islamweb.net/ar/library/content/81/109/%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9-%D8%B9%D8%B4%D8%B1-%D8%A7%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D8%AD%D9%81%D8%B8%D9%83-%D8%A7%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D9%84%D9%87-%D8%AA%D8%AC%D8%AF%D9%87-%D8%AA%D8%AC%D8%A7%D9%87%D9%83-%D8%A5%D8%B0%D8%A7-%D8%B3%D8%A3%D9%84%D8%AA-%D9%81%D8%A7%D8%B3%D8%A3%D9%84-%D8%A7%D9%84%D9%84%D9%87" target="_blank" rel="noopener noreferrer">شرح الحديث — إسلام ويب</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">أبو حامد الغزالي — إحياء علوم الدين / مختصر منهاج القاصدين لابن قدامة</span>
+            <span class="tag">ربع المنجيات</span>
+          </div>
+          <p class="entry-body">أبواب الصبر والشكر والمحبة والأنس التي تعيد الإيمان من كونه قائمة واجبات ثقيلة إلى علاقة حية دافئة مع الله.</p>
+          <div class="entry-links">
+            <a href="https://shamela.ws/book/9472/1651" target="_blank" rel="noopener noreferrer">إحياء علوم الدين — الشاملة</a>
+            <a href="https://ar.wikipedia.org/wiki/%D9%85%D8%AE%D8%AA%D8%B5%D8%B1_%D9%85%D9%86%D9%87%D8%A7%D8%AC_%D8%A7%D9%84%D9%82%D8%A7%D8%B5%D8%AF%D9%8A%D9%86" target="_blank" rel="noopener noreferrer">تعريف مختصر منهاج القاصدين</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">شمس الدين المنبجي الحنبلي (ت 785هـ) — تسلية أهل المصائب</span>
+            <span class="tag">المواساة</span>
+          </div>
+          <p class="entry-body">كتاب أُلّف خصيصًا لمواساة القلوب المكلومة عند الفقد والمصائب بأسلوب دافئ يلامس الوجدان.</p>
+          <div class="entry-links">
+            <a href="https://www.mimham.net/mat-2727" target="_blank" rel="noopener noreferrer">تسلية أهل المصائب — ممهام</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>الفكر الإسلامي المعاصر حول أزمة المعنى ومشكلة الشر</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">د. سامي عامري — مشكلة الشر ووجود الله</span>
+            <span class="tag">خلفية فكرية</span>
+          </div>
+          <p class="entry-body">يمنح المُعدّين تماسكًا فكريًا في مسائل الشر والألم (بما فيها «أسس غائبة — 25 مسألة») لاستخلاص إجابات هادئة لا جدلية.</p>
+          <div class="entry-links">
+            <a href="https://mathaheb.com/ar/content?category=6" target="_blank" rel="noopener noreferrer">منصة مذاهب</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">د. عبد الوهاب المسيري — نقد المادية الاختزالية وأزمة المعنى</span>
+            <span class="tag">تحليل ثقافي</span>
+          </div>
+          <p class="entry-body">يشرح كيف حوّلت النظرة المادية الإنسان إلى مجرد رقم أو مستهلك، وهو ما يفسر جزءًا كبيرًا من الفراغ الروحي المعاصر.</p>
+          <div class="entry-links">
+            <a href="https://www.alyamamahonline.com/6168" target="_blank" rel="noopener noreferrer">مجلة اليمامة</a>
+            <a href="https://www.khotwacenter.com/%D8%A7%D9%84%D9%86%D8%B2%D8%B9%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D9%81%D9%83%D8%B1-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8-%D8%A7%D9%84%D9%85/" target="_blank" rel="noopener noreferrer">مركز خطوة</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">د. عبد الرحمن ذاكر الهاشمي — فقه النفس (مكاني)</span>
+            <span class="tag">طرح معاصر</span>
+          </div>
+          <p class="entry-body">مثال عربي حي يجمع بين الطب النفسي والوحي بلغة يومية واضحة عن فهم الوجع ومسارات التعافي.</p>
+          <div class="entry-links">
+            <a href="https://t.me/s/makanyworld?before=11684" target="_blank" rel="noopener noreferrer">قناة فقه النفس / مكاني</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">د. هومان كيشافارزي — العلاج النفسي التكاملي الإسلامي <span class="ltr">(TIIP)</span></span>
+            <span class="tag">إكلينيكي تكاملي</span>
+          </div>
+          <p class="entry-body">نموذج مهني يربط بين علاج الصدمة والقلق في علم النفس الحديث ومفاهيم التزكية الإسلامية في مركز خليل.</p>
+          <div class="entry-links">
+            <a href="https://khalilcenter.com/school-of-ip" target="_blank" rel="noopener noreferrer">Khalil Center</a>
+            <a href="https://www.hbku.edu.qa/en/staff/hooman-keshavarzi" target="_blank" rel="noopener noreferrer">جامعة حمد بن خليفة</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>علم النفس الحديث والعلاج بالمعنى والصدمات</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">فيكتور فرانكل — الإنسان يبحث عن المعنى <span class="ltr">(Logotherapy)</span></span>
+            <span class="tag">المعنى والألم</span>
+          </div>
+          <p class="entry-body">يستعرض مسارات المعنى الثلاثة (العمل، الحب والتجربة، والموقف تجاه الألم الحتمي)، كجسر قريب جدًا من مفهوم الصبر الواعي.</p>
+          <div class="entry-links">
+            <a href="https://www.goodreads.com/book/show/13121358" target="_blank" rel="noopener noreferrer">Goodreads</a>
+            <a href="https://mana.net/%D9%81%D9%8A%D9%83%D8%AA%D9%88%D8%B1-%D9%81%D8%B1%D8%A7%D9%86%D9%83%D9%84-%D9%88%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D8%A7%D9%84%D9%85%D8%B9%D9%86%D9%89-%D8%AA%D8%B1%D8%AC%D9%85%D8%A9/" target="_blank" rel="noopener noreferrer">منصة معنى الثقافية</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الإصابة الأخلاقية والصراع الروحي <span class="ltr">(Moral Injury)</span></span>
+            <span class="tag">جرح الإيمان</span>
+          </div>
+          <div class="entry-meta">أبحاث <span class="ltr">Jonathan Shay (1994), Brett Litz (2009), Kenneth Pargament, Julie Exline</span>.</div>
+          <p class="entry-body">تفسّر لماذا ينبع الفتور أحيانًا من جرح أخلاقي بعد مشاهدة الظلم أو خذلان القريبين لا من خلاف فلسفي بارد.</p>
+          <div class="entry-links">
+            <a href="https://www.cipsrt-icrtsp.ca/assets/en-moral-injury-guide-apr-19.pdf" target="_blank" rel="noopener noreferrer">دليل CIPSRT (2024)</a>
+            <a href="https://iptrauma.org/docs/trauma/existential-religious-trauma/" target="_blank" rel="noopener noreferrer">IPTrauma</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">سيكولوجية الفقد والحزن <span class="ltr">(Grief &amp; Loss)</span></span>
+            <span class="tag">مسارات الحداد</span>
+          </div>
+          <div class="entry-meta"><span class="ltr">Kübler-Ross &amp; David Kessler (2005 / 2019) · J. William Worden (2018)</span>.</div>
+          <p class="entry-body">توضّح أن الحزن ليس خطًا مستقيمًا ولا علامة ضعف، وتعرض المهام الأربع للحداد ومعنى البحث عن معنى بعد الفقد.</p>
+          <div class="entry-links">
+            <a href="https://thelossfoundation.org/stages-of-grief/" target="_blank" rel="noopener noreferrer">The Loss Foundation</a>
+            <a href="https://www.intuitivehealingnyc.com/blog/2021/7/22/the-4-tasks-of-mourning-a-flexible-pathway-for-dealing-with-grief" target="_blank" rel="noopener noreferrer">المهام الأربع للحداد</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">نظرية التعلّق <span class="ltr">(Attachment Theory)</span> — جون بولبي</span>
+            <span class="tag">الأمان العاطفي</span>
+          </div>
+          <p class="entry-body">تشرح كيف تؤثر تجارب الخذلان أو الأمان في العلاقات المبكرة على إحساس الإنسان بالقرب أو الخوف في علاقته بالله والناس.</p>
+          <div class="entry-links">
+            <a href="https://gettherapybirmingham.com/blog/john-bowlby-attachment-theory-human-relationships/" target="_blank" rel="noopener noreferrer">عرض مبسط للنظرية</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الصدمات والجسد — <span class="ltr">Bessel van der Kolk (2014)</span></span>
+            <span class="tag">الجهاز العصبي</span>
+          </div>
+          <p class="entry-body">تذكّرنا بأن الشعور بالخدر الروحي أو العجز عن الخشوع قد يكون إرهاقًا عصبيًا بعد ضغوط طويلة، لا قسوة متعمدة في القلب.</p>
+          <div class="entry-links">
+            <a href="https://traumaresearchfoundation.org/trauma-trust-and-triumph-psychiatrist-bessel-van-der-kolk-on-how-to-recover-from-our-deepest-pain/" target="_blank" rel="noopener noreferrer">Trauma Research Foundation</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>دراسات وتقارير عربية ودولية حول الشباب والفتور</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">منظمة الصحة العالمية — لجنة التواصل الاجتماعي (يونيو 2025)</span>
+            <span class="tag tag--warn">إحصاء عالمي</span>
+          </div>
+          <p class="entry-body">توثّق أن 1 من كل 6 أشخاص عالميًا يعانون من الوحدة، وترتفع النسبة إلى نحو 1 من كل 5 بين المراهقين والشباب، مع ارتباط الوحدة بنحو 871,000 وفاة سنويًا.</p>
+          <div class="entry-links">
+            <a href="https://www.who.int/groups/commission-on-social-connection" target="_blank" rel="noopener noreferrer">WHO Commission on Social Connection</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">تقرير السعادة العالمي 2026 — أثر منصات التواصل على الشباب</span>
+            <span class="tag tag--warn">إرهاق رقمي</span>
+          </div>
+          <p class="entry-body">يتناول الفصل الثالث كيف يؤثر الاستهلاك الرقمي المفرط في الصحة النفسية للشباب والمراهقين ويستنزف صفاءهم وطمأنينتهم.</p>
+          <div class="entry-links">
+            <a href="https://www.worldhappiness.report/ed/2026/social-media-is-harming-adolescents-at-a-scale-large-enough-to-cause-changes-at-the-population-level/" target="_blank" rel="noopener noreferrer">World Happiness Report 2026</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">المكتبة الوطنية للطب <span class="ltr">(PMC, 2025)</span> — استخدام التواصل والصحة النفسية</span>
+            <span class="tag">مراجعة بحثية</span>
+          </div>
+          <p class="entry-body">تدعم فهم العلاقة بين الإرهاق الرقمي والمقارنات المستمرة وبين تراجع الهدوء النفسي لدى الشباب.</p>
+          <div class="entry-links">
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12108867/" target="_blank" rel="noopener noreferrer">الدراسة على PMC</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الباروميتر العربي (الموجة الثامنة) واتجاهات التديّن (2010–2022)</span>
+            <span class="tag">بيانات عربية</span>
+          </div>
+          <p class="entry-body">قراءة واقعية وهادئة لتحولات التديّن في المنطقة العربية بعيدًا عن التضخيم أو الإنكار.</p>
+          <div class="entry-links">
+            <a href="https://www.arabbarometer.org/wp-content/uploads/AB8-Lebanon-Country-Report-EN.pdf" target="_blank" rel="noopener noreferrer">تقرير لبنان — AB VIII</a>
+            <a href="https://www.researchgate.net/publication/389243803_Religious_Trends_among_Arab_Muslims_2010-2022_Continued_Revival_Polarization_or_Burgeoning_Secularization" target="_blank" rel="noopener noreferrer">ورقة اتجاهات التديّن (2025)</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">معهد يقين <span class="ltr">(Yaqeen Institute, 2022)</span> — Faith in Mind</span>
+            <span class="tag">دراسة إيمانية نفسية</span>
+          </div>
+          <p class="entry-body">تربط إحصائيًا بين الشك الديني وعدم تحمّل الغموض وبين القلق والاكتئاب وغياب المعنى، ودور التديّن المتزن في تعزيز الرضا والغاية.</p>
+          <div class="entry-links">
+            <a href="https://yaqeeninstitute.org/read/paper/faith-in-mind-islams-role-in-mental-health" target="_blank" rel="noopener noreferrer">الورقة البحثية الكاملة</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>مراجع صوتية وبحثية مبسطة للتوسع</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">إرهاق التعاطف والخدر والاحتراق النفسي — عمر سليمان</span>
+            <span class="tag">محاضرة</span>
+          </div>
+          <p class="entry-body">طرح دافئ وملامس للواقع حول ما يفعله التعرّض المستمر للمآسي والأخبار بقدرة القلب على الشعور.</p>
+          <div class="entry-links">
+            <a href="https://yaqeeninstitute.org/watch/khutbah/overcoming-compassion-fatigue-numbness-and-burnout-sh-omar-suleiman-lecture" target="_blank" rel="noopener noreferrer">Yaqeen Institute</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">إراحة الروح وتجنب الاحتراق النفسي</span>
+            <span class="tag">خطبة</span>
+          </div>
+          <p class="entry-body">كيف يريح الإنسان روحه ويوازن بين مسؤولياته وطاقته النفسية دون جلد للذات.</p>
+          <div class="entry-links">
+            <a href="https://yaqeeninstitute.org/watch/khutbah/resting-the-soul-and-avoiding-burnout-khutbah" target="_blank" rel="noopener noreferrer">Yaqeen Institute</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">بودكاست <span class="ltr">DoubleTake S3E13</span>: هل يرتبط التديّن بالصحة النفسية؟</span>
+            <span class="tag">بودكاست</span>
+          </div>
+          <p class="entry-body">نموذج حواري واضح يجمع بين الإيمان والصحة النفسية بلغة هادئة وقريبة من الشباب.</p>
+          <div class="entry-links">
+            <a href="https://yaqeeninstitute.org/watch/series/doubletake-with-yaqeen-podcast/are-religiosity-and-mental-health-connected-doubletake-podcast" target="_blank" rel="noopener noreferrer">Yaqeen Institute</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">مدخل إلى العلاج النفسي التكاملي الإسلامي <span class="ltr">(TIIP)</span></span>
+            <span class="tag">دورة تعريفية</span>
+          </div>
+          <p class="entry-body">بوابة عملية لمن يريد التعمق في المنهج الذي يجمع بين التزكية وعلم النفس الإكلينيكي.</p>
+          <div class="entry-links">
+            <a href="https://khalilcenter.thinkific.com/courses/TIIPintro" target="_blank" rel="noopener noreferrer">Khalil Center</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الموسوعة القرآنية <span class="ltr">(Quranpedia)</span></span>
+            <span class="tag">أداة تفسير</span>
+          </div>
+          <p class="entry-body">تصفح مقارن وسريع لأقوال السعدي وابن كثير والطبري وابن عاشور في صفحة واحدة.</p>
+          <div class="entry-links">
+            <a href="https://quranpedia.net/surah-tafsir/93" target="_blank" rel="noopener noreferrer">تفسير سورة الضحى — Quranpedia</a>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">مؤسسة الدرر السنية — الموسوعة الحديثية</span>
+            <span class="tag">أداة تحقق</span>
+          </div>
+          <p class="entry-body">المرجع السريع للتحقق من صحة كل حديث ودرجته وشرحه قبل تسجيل أي حلقة.</p>
+          <div class="entry-links">
+            <a href="https://dorar.net/hadith/sharh/106" target="_blank" rel="noopener noreferrer">شرح حديث «أنا عند ظن عبدي بي»</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <details class="lumi-fold">
+        <summary>القائمة السريعة لأهم الروابط المرجعية <span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <ol class="sources">
+            <li><a href="https://www.islamweb.net/ar/library/content/209/1726/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D9%82%D9%88%D9%84%D9%87-%D8%AA%D8%B9%D8%A7%D9%84%D9%89-%D9%88%D8%A7%D9%84%D8%B6%D8%AD%D9%89-%D9%88%D8%A7%D9%84%D9%84%D9%8A%D9%84-%D8%A5%D8%B0%D8%A7-%D8%B3%D8%AC%D9%89-%D9%85%D8%A7-%D9%88%D8%AF%D8%B9%D9%83-%D8%B1%D8%A8%D9%83-%D9%88%D9%85%D8%A7-%D9%82%D9%84%D9%89" target="_blank" rel="noopener noreferrer">تفسير السعدي — سورة الضحى (إسلام ويب)</a></li>
+            <li><a href="https://quranpedia.net/surah/1/94/book/184" target="_blank" rel="noopener noreferrer">التحرير والتنوير — سورة الشرح (Quranpedia)</a></li>
+            <li><a href="https://www.islamweb.net/ar/article/38161/%D8%A3%D9%86%D8%A7-%D8%B9%D9%86%D8%AF-%D8%B8%D9%86-%D8%B9%D8%A8%D8%AF%D9%8A-%D8%A8%D9%8A" target="_blank" rel="noopener noreferrer">حديث: أنا عند ظن عبدي بي — البخاري ومسلم</a></li>
+            <li><a href="https://alsunna.net/hadith/1285" target="_blank" rel="noopener noreferrer">حديث: ما يصيب المسلم من نصب ولا وصب</a></li>
+            <li><a href="https://www.moswarat.com/books_view_2272.html" target="_blank" rel="noopener noreferrer">أبو زيد البلخي — مصالح الأبدان والأنفس</a></li>
+            <li><a href="https://shamela.ws/book/252/174" target="_blank" rel="noopener noreferrer">ابن القيم — عدة الصابرين وذخيرة الشاكرين</a></li>
+            <li><a href="https://mathaheb.com/ar/content?category=6" target="_blank" rel="noopener noreferrer">د. سامي عامري — مشكلة الشر ووجود الله</a></li>
+            <li><a href="https://www.goodreads.com/book/show/13121358" target="_blank" rel="noopener noreferrer">Viktor Frankl — Man's Search for Meaning</a></li>
+            <li><a href="https://www.cipsrt-icrtsp.ca/assets/en-moral-injury-guide-apr-19.pdf" target="_blank" rel="noopener noreferrer">CIPSRT — Moral Injury Guide (2024)</a></li>
+            <li><a href="https://www.who.int/groups/commission-on-social-connection" target="_blank" rel="noopener noreferrer">WHO — Commission on Social Connection (2025)</a></li>
+            <li><a href="https://www.worldhappiness.report/ed/2026/social-media-is-harming-adolescents-at-a-scale-large-enough-to-cause-changes-at-the-population-level/" target="_blank" rel="noopener noreferrer">World Happiness Report 2026 — Chapter 3</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12108867/" target="_blank" rel="noopener noreferrer">PMC — Social Media &amp; Youth Mental Health (2025)</a></li>
+            <li><a href="https://yaqeeninstitute.org/read/paper/faith-in-mind-islams-role-in-mental-health" target="_blank" rel="noopener noreferrer">Yaqeen Institute — Faith in Mind (2022)</a></li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <footer class="colophon">
+      تم التحقق من جميع النصوص الشرعية والكتب والدراسات والروابط عبر البحث المباشر بتاريخ 2 يناير 2027. · <a href="index.html">العودة إلى بوابة واحة الفكر</a>
+    </footer>
+  </main>
+</body>
+</html>
