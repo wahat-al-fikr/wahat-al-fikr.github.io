@@ -315,6 +315,7 @@
               const href = s.slug || `series.html?id=${encodeURIComponent(s.id)}`;
               return `<a class="nav-link ${activePage === s.id ? "active" : ""}" href="${href}">${navLabel}</a>`;
             }).join("")}
+            <a class="nav-link ${activePage === "articles" ? "active" : ""}" href="articles.html">المقالات</a>
             <a class="nav-link ${activePage === "community" ? "active" : ""}" href="community.html">المجتمع</a>
             ${customPages.map((p) => `
               <a class="nav-link ${activePage === "page:" + p.slug ? "active" : ""}" href="page.html?slug=${encodeURIComponent(p.slug)}">${p.navLabel || p.title}</a>
@@ -341,6 +342,7 @@
           <div class="mobile-nav-section-title">التنقل السريع</div>
           <div class="mobile-nav-grid">
             <a class="mobile-nav-link ${activePage === "home" ? "active" : ""}" href="index.html">الرئيسية</a>
+            <a class="mobile-nav-link ${activePage === "articles" ? "active" : ""}" href="articles.html">المقالات</a>
             <a class="mobile-nav-link ${activePage === "community" ? "active" : ""}" href="community.html">المجتمع والدورات</a>
             <a class="mobile-nav-link ${activePage === "contribute" ? "active" : ""}" href="contribute.html">أرسل مشاركتك</a>
             <a class="mobile-nav-link ${activePage === "contact" ? "active" : ""}" href="contact.html">اتصل بنا</a>
@@ -1409,7 +1411,8 @@
               <p class="section-sub" style="margin:0;">${pubCommunityCount ? `${pubCommunityCount} مساهمة منشورة متاحة الآن.` : "شاركنا بمقال أو دورة أو مسابقة — تُراجع من الإدارة وتُنشر باسمك."}</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="community.html" class="btn-primary">تصفّح المجتمع</a>
+              <a href="articles.html" class="btn-primary">المقالات</a>
+              <a href="community.html" class="btn-secondary">تصفّح المجتمع</a>
               <a href="contribute.html" class="btn-secondary">أرسل مشاركتك</a>
               <a href="contact.html" class="btn-secondary">اتصل بنا</a>
             </div>
@@ -1627,6 +1630,8 @@
 
     if ((pageType === "series" || pageType === "dynamic-series") && seriesId) {
       renderSeriesPage(seriesId);
+    } else if (pageType === "articles") {
+      // Static pre-rendered article listing / reader page — preserve DOM as-is.
     } else if (pageType === "custom-page" && window.PORTAL_V2_PAGES) {
       window.PORTAL_V2_PAGES.renderCustomPage();
     } else if (pageType === "portal" && window.PORTAL_V2_PAGES) {
