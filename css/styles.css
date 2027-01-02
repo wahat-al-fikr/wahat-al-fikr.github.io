@@ -3119,3 +3119,46 @@ body[data-series-id="nadwa-s3"] .hero-eyebrow {
   border-radius: 999px;
   padding: 1px 7px;
 }
+
+/* ---------- Wide Sources Popup Modal ---------- */
+.sources-modal-card {
+  width: min(1160px, 96vw) !important;
+  max-width: 1160px !important;
+  height: min(88vh, 860px);
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sources-modal-header {
+  padding: 14px 20px;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+  flex-shrink: 0;
+}
+.sources-open-ext {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.sources-iframe-wrap {
+  flex: 1;
+  min-height: 0;
+  background: #fff;
+}
+.sources-iframe-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+@media (max-width: 720px) {
+  .sources-modal-card {
+    width: 96vw !important;
+    height: 90vh;
+  }
+  .sources-open-ext {
+    display: none;
+  }
+}

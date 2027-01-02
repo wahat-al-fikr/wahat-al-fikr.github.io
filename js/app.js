@@ -642,6 +642,22 @@
         </div>
       </div>
 
+      <!-- Wide Sources Modal (keeps audio playing uninterrupted) -->
+      <div class="modal-backdrop" id="sources-backdrop" aria-hidden="true">
+        <div class="modal-card sources-modal-card" role="dialog" aria-label="دليل المصادر والمراجع الموثّقة">
+          <div class="modal-header sources-modal-header">
+            <h3 id="sources-modal-title">دليل المصادر والمراجع الموثّقة</h3>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <a class="btn-secondary sources-open-ext" id="sources-open-ext" target="_blank" rel="noopener">فتح في تبويب جديد</a>
+              <button type="button" class="ep-action-btn" id="close-sources-btn" aria-label="إغلاق">${ICONS.close}</button>
+            </div>
+          </div>
+          <div class="sources-iframe-wrap">
+            <iframe id="sources-iframe" src="about:blank" title="دليل المصادر والمراجع الموثّقة"></iframe>
+          </div>
+        </div>
+      </div>
+
       <!-- Lightbox -->
       <div class="lightbox-backdrop" id="lightbox-backdrop" aria-hidden="true">
         <div class="lightbox-content">
@@ -1354,8 +1370,28 @@
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
     lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
 
+    const sourcesBd = document.getElementById("sources-backdrop");
+    const sourcesIframe = document.getElementById("sources-iframe");
+    const sourcesExt = document.getElementById("sources-open-ext");
+    const closeSources = () => {
+      if (!sourcesBd) return;
+      sourcesBd.classList.remove("open");
+      sourcesBd.setAttribute("aria-hidden", "true");
+    };
+    window.__openSourcesModal = (url, title) => {
+      if (!sourcesBd || !sourcesIframe) return;
+      document.getElementById("sources-modal-title").textContent = title || "دليل المصادر والمراجع الموثّقة";
+      if (sourcesExt) sourcesExt.href = url;
+      if (sourcesIframe.getAttribute("src") !== url) sourcesIframe.setAttribute("src", url);
+      sourcesBd.classList.add("open");
+      sourcesBd.setAttribute("aria-hidden", "false");
+    };
+    document.getElementById("close-sources-btn").addEventListener("click", closeSources);
+    sourcesBd.addEventListener("click", (e) => { if (e.target === sourcesBd) closeSources(); });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeSources();
         closeLightbox();
         closeGift();
         closeNotes();
@@ -1534,6 +1570,14 @@
         else loadAndPlay(btn.dataset.series, 0, true);
       });
     });
+    main.querySelectorAll("[data-sources-popup]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (window.__openSourcesModal) {
+          window.__openSourcesModal(btn.dataset.sourcesPopup, btn.dataset.sourcesTitle);
+        }
+      });
+    });
+
     main.querySelectorAll("[data-zoom]").forEach((el) => {
       el.addEventListener("click", () => {
         const img = el.querySelector("img");
@@ -1581,7 +1625,7 @@
               ${s.subtitle ? `<p class="series-hero-sub" style="margin:6px 0 8px;font-size:1.05rem;font-weight:600;color:var(--text-soft);">${s.subtitle}</p>` : ""}
               <p class="series-hero-hook">${s.hook}</p>
               <p class="series-hero-desc">${String(s.longDescription || "").replace(/\n\n+/g, "<br><br>")}</p>
-              ${s.sourcesPage ? `<div style="margin-top:14px;"><a class="btn-secondary" href="${s.sourcesPage}">دليل المصادر والمراجع الموثّقة للتوسّع في البحث</a></div>` : ""}
+              ${s.sourcesPage ? `<div style="margin-top:14px;"><button type="button" class="btn-secondary" data-sources-popup="${s.sourcesPage}" data-sources-title="دليل المصادر والمراجع الموثّقة — ${s.shortTitle}">دليل المصادر والمراجع الموثّقة للتوسّع في البحث</button></div>` : ""}
             </div>
 
             <article class="scene-card">
@@ -1701,6 +1745,14 @@
         switchNotesTab("transcript");
       });
     }
+
+    main.querySelectorAll("[data-sources-popup]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (window.__openSourcesModal) {
+          window.__openSourcesModal(btn.dataset.sourcesPopup, btn.dataset.sourcesTitle);
+        }
+      });
+    });
 
     main.querySelectorAll("[data-zoom]").forEach((el) => {
       el.addEventListener("click", () => {
