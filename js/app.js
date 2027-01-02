@@ -294,7 +294,13 @@
     const mount = document.getElementById("site-header");
     if (!mount) return;
     const seriesItems = DATA.series.filter((s) => s.published !== false);
+    const nadwaSeries = seriesItems.filter((s) => s.id.startsWith("nadwa"));
+    const otherSeries = seriesItems.filter((s) => !s.id.startsWith("nadwa"));
     const customPages = (DATA.pages || []).filter((p) => p.published !== false && p.showInNav);
+    const isSeriesActive = seriesItems.some((s) => s.id === activePage);
+    const isCommunityActive = activePage === "community" || activePage === "contribute";
+    const isAboutActive = activePage === "contact" || activePage.startsWith("page:");
+
     mount.innerHTML = `
       <header class="site-header">
         <div class="container header-inner">
@@ -308,20 +314,57 @@
 
           <nav class="header-nav" aria-label="التنقل الرئيسي">
             <a class="nav-link ${activePage === "home" ? "active" : ""}" href="index.html">الرئيسية</a>
-            ${seriesItems.map((s) => {
-              const navLabel = s.id === "nadwa-s1" ? "ندوة 1"
-                : s.id === "nadwa-s2" ? "ندوة 2"
-                : s.id === "nadwa-s3" ? "ندوة 3"
-                : s.shortTitle.split("—")[0].trim();
-              const href = s.slug || `series.html?id=${encodeURIComponent(s.id)}`;
-              return `<a class="nav-link ${activePage === s.id ? "active" : ""}" href="${href}">${navLabel}</a>`;
-            }).join("")}
+
+            <div class="nav-dropdown">
+              <button type="button" class="nav-link nav-drop-btn ${isSeriesActive ? "active" : ""}" aria-expanded="false">
+                <span>السلاسل الصوتية</span>
+                <span class="nav-caret">▾</span>
+              </button>
+              <div class="nav-drop-menu nav-drop-wide">
+                <div class="nav-drop-group-title">ندوة الجامعة</div>
+                ${nadwaSeries.map((s) => `
+                  <a class="nav-drop-item ${activePage === s.id ? "active" : ""}" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">
+                    <span>${s.shortTitle}</span>
+                    <span class="nav-drop-meta">${s.episodes.length}</span>
+                  </a>
+                `).join("")}
+                <div class="nav-drop-sep"></div>
+                <div class="nav-drop-group-title">تأملات وحكايات</div>
+                ${otherSeries.map((s) => `
+                  <a class="nav-drop-item ${activePage === s.id ? "active" : ""}" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">
+                    <span>${s.shortTitle}</span>
+                    <span class="nav-drop-meta">${s.episodes.length}</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+
             <a class="nav-link ${activePage === "articles" ? "active" : ""}" href="articles.html">المقالات</a>
-            <a class="nav-link ${activePage === "community" ? "active" : ""}" href="community.html">المجتمع</a>
-            ${customPages.map((p) => `
-              <a class="nav-link ${activePage === "page:" + p.slug ? "active" : ""}" href="page.html?slug=${encodeURIComponent(p.slug)}">${p.navLabel || p.title}</a>
-            `).join("")}
-            <a class="nav-link ${activePage === "contact" ? "active" : ""}" href="contact.html">اتصل بنا</a>
+
+            <div class="nav-dropdown">
+              <button type="button" class="nav-link nav-drop-btn ${isCommunityActive ? "active" : ""}" aria-expanded="false">
+                <span>المجتمع</span>
+                <span class="nav-caret">▾</span>
+              </button>
+              <div class="nav-drop-menu">
+                <a class="nav-drop-item ${activePage === "community" ? "active" : ""}" href="community.html">الدورات والمسابقات</a>
+                <a class="nav-drop-item ${activePage === "contribute" ? "active" : ""}" href="contribute.html">أرسل مشاركتك</a>
+              </div>
+            </div>
+
+            <div class="nav-dropdown">
+              <button type="button" class="nav-link nav-drop-btn ${isAboutActive ? "active" : ""}" aria-expanded="false">
+                <span>عن الواحة</span>
+                <span class="nav-caret">▾</span>
+              </button>
+              <div class="nav-drop-menu">
+                <a class="nav-drop-item ${activePage === "page:about" ? "active" : ""}" href="page.html?slug=about">عن واحة الفكر</a>
+                ${customPages.filter((p) => p.slug !== "about").map((p) => `
+                  <a class="nav-drop-item ${activePage === "page:" + p.slug ? "active" : ""}" href="page.html?slug=${encodeURIComponent(p.slug)}">${p.navLabel || p.title}</a>
+                `).join("")}
+                <a class="nav-drop-item ${activePage === "contact" ? "active" : ""}" href="contact.html">اتصل بنا</a>
+              </div>
+            </div>
           </nav>
 
           <div class="header-actions">
@@ -344,14 +387,23 @@
           <div class="mobile-nav-grid">
             <a class="mobile-nav-link ${activePage === "home" ? "active" : ""}" href="index.html">الرئيسية</a>
             <a class="mobile-nav-link ${activePage === "articles" ? "active" : ""}" href="articles.html">المقالات</a>
-            <a class="mobile-nav-link ${activePage === "community" ? "active" : ""}" href="community.html">المجتمع والدورات</a>
+            <a class="mobile-nav-link ${activePage === "community" ? "active" : ""}" href="community.html">الدورات والمسابقات</a>
             <a class="mobile-nav-link ${activePage === "contribute" ? "active" : ""}" href="contribute.html">أرسل مشاركتك</a>
+            <a class="mobile-nav-link ${activePage === "page:about" ? "active" : ""}" href="page.html?slug=about">عن واحة الفكر</a>
             <a class="mobile-nav-link ${activePage === "contact" ? "active" : ""}" href="contact.html">اتصل بنا</a>
-            ${customPages.map((p) => `<a class="mobile-nav-link ${activePage === "page:" + p.slug ? "active" : ""}" href="page.html?slug=${encodeURIComponent(p.slug)}">${p.navLabel || p.title}</a>`).join("")}
           </div>
-          <div class="mobile-nav-section-title">السلاسل الصوتية</div>
+          <div class="mobile-nav-section-title">ندوة الجامعة</div>
           <div class="mobile-nav-list">
-            ${seriesItems.map((s) => `
+            ${nadwaSeries.map((s) => `
+              <a class="mobile-nav-series ${activePage === s.id ? "active" : ""}" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">
+                <span>${s.shortTitle}</span>
+                <span class="mobile-nav-meta">${s.episodes.length} حلقة</span>
+              </a>
+            `).join("")}
+          </div>
+          <div class="mobile-nav-section-title">تأملات وحكايات</div>
+          <div class="mobile-nav-list">
+            ${otherSeries.map((s) => `
               <a class="mobile-nav-series ${activePage === s.id ? "active" : ""}" href="${s.slug || `series.html?id=${encodeURIComponent(s.id)}`}">
                 <span>${s.shortTitle}</span>
                 <span class="mobile-nav-meta">${s.episodes.length} حلقة</span>
@@ -372,6 +424,34 @@
     });
     const notesBtn = document.getElementById("open-notes-btn");
     if (notesBtn) notesBtn.addEventListener("click", openNotes);
+
+    // Desktop dropdown toggle & outside click close
+    const closeAllDrops = () => {
+      mount.querySelectorAll(".nav-dropdown.open").forEach((d) => {
+        d.classList.remove("open");
+        const b = d.querySelector(".nav-drop-btn");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+    };
+    mount.querySelectorAll(".nav-drop-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wrap = btn.closest(".nav-dropdown");
+        const willOpen = !wrap.classList.contains("open");
+        closeAllDrops();
+        if (willOpen) {
+          wrap.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".nav-dropdown")) closeAllDrops();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllDrops();
+    });
+
     const menuBtn = document.getElementById("btn-mobile-menu");
     const menuDrawer = document.getElementById("mobile-nav-drawer");
     if (menuBtn && menuDrawer) {
@@ -1371,15 +1451,20 @@
 
       <section class="section" id="series-section">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head" style="flex-wrap:wrap;gap:12px;">
             <div>
               <h2 class="section-title">السلاسل الصوتية الكاملة</h2>
               <p class="section-sub">اختر السلسلة الأقرب إلى مزاجك الآن، من المناظرة الحادّة إلى التأمّل الهادئ.</p>
             </div>
+            <div class="filter-tabs" id="home-series-filters" role="tablist" aria-label="تصفية السلاسل">
+              <button type="button" class="filter-tab active" data-series-filter="all">الكل</button>
+              <button type="button" class="filter-tab" data-series-filter="nadwa">ندوة الجامعة</button>
+              <button type="button" class="filter-tab" data-series-filter="stories">تأملات وحكايات</button>
+            </div>
           </div>
           <div class="series-grid">
             ${publishedSeries.map((s) => `
-              <article class="series-card">
+              <article class="series-card" data-series-group="${s.id.startsWith("nadwa") ? "nadwa" : "stories"}">
                 <div class="series-card-media" data-zoom="${s.poster}" data-caption="${s.title}">
                   <img src="${s.poster}" alt="${s.shortTitle}" loading="lazy" />
                   <span class="series-card-badge">${s.badge}</span>
@@ -1429,6 +1514,19 @@
         setTimeout(() => { if (isFinite(audio.duration) && resumeSec < audio.duration - 2) audio.currentTime = resumeSec; }, 350);
       });
     }
+    const filterWrap = document.getElementById("home-series-filters");
+    if (filterWrap) {
+      filterWrap.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const val = tab.dataset.seriesFilter;
+          filterWrap.querySelectorAll(".filter-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          main.querySelectorAll("#series-section .series-card").forEach((card) => {
+            card.style.display = (val === "all" || card.dataset.seriesGroup === val) ? "" : "none";
+          });
+        });
+      });
+    }
+
     main.querySelectorAll(".quick-play-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const s = getSeries(btn.dataset.series);
