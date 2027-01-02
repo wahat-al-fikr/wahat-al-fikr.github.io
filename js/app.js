@@ -311,6 +311,7 @@
             ${seriesItems.map((s) => {
               const navLabel = s.id === "nadwa-s1" ? "ندوة 1"
                 : s.id === "nadwa-s2" ? "ندوة 2"
+                : s.id === "nadwa-s3" ? "ندوة 3"
                 : s.shortTitle.split("—")[0].trim();
               const href = s.slug || `series.html?id=${encodeURIComponent(s.id)}`;
               return `<a class="nav-link ${activePage === s.id ? "active" : ""}" href="${href}">${navLabel}</a>`;
@@ -1480,7 +1481,7 @@
               <span class="hero-eyebrow">${s.badge}</span>
               <h1>${s.title}</h1>
               <p class="series-hero-hook">${s.hook}</p>
-              <p class="series-hero-desc">${s.longDescription}</p>
+              <p class="series-hero-desc">${String(s.longDescription || "").replace(/\n\n+/g, "<br><br>")}</p>
             </div>
 
             <article class="scene-card">

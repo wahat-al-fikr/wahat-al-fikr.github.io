@@ -3029,3 +3029,13 @@ body {
     padding: 14px 15px;
   }
 }
+
+/* Subtle rose & gold calm accent matching nadwa-s3 poster */
+body[data-series-id="nadwa-s3"] .series-hero-box {
+  border-color: rgba(212, 138, 154, 0.34);
+  background: linear-gradient(135deg, rgba(212, 138, 154, 0.09), var(--bg-card));
+}
+body[data-series-id="nadwa-s3"] .hero-eyebrow {
+  border-color: rgba(212, 138, 154, 0.42);
+  background: rgba(212, 138, 154, 0.14);
+}
