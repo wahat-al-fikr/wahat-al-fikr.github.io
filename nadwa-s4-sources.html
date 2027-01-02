@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دليل المصادر الموثّقة — واحة الفكر: الرجولة والأنوثة في زمن الأزمة الاقتصادية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ff-sans: "IBM Plex Sans Arabic", "Readex Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ff-display: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+      --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+      --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 36px; --r-pill: 9999px;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      /* Warm calm palette for واحة الفكر */
+      --surface: #faf8f4;
+      --surface-bright: #ffffff;
+      --surface-dim: #f1eee7;
+      --surface-high: #e4dfd4;
+      --on-surface: #1e221e;
+      --on-surface-variant: #565b55;
+      --on-surface-low: rgba(30, 34, 30, 0.09);
+      --stroke: rgba(30, 34, 30, 0.14);
+      --accent: #3b5d4f;     --accent-bg: #edf3ef;
+      --positive: #265947;   --positive-bg: #ebf4ef;
+      --warning: #7a5200;    --warning-bg: #f7f1e3;
+      --error: #8c2f2b;      --error-bg: #f8eceb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --surface: #141614;
+        --surface-bright: #1e211e;
+        --surface-dim: #191b19;
+        --surface-high: #282c28;
+        --on-surface: #ebeae4;
+        --on-surface-variant: #a8aba4;
+        --on-surface-low: rgba(235, 234, 228, 0.11);
+        --stroke: rgba(235, 234, 228, 0.16);
+        --accent: #8fb8a6;     --accent-bg: #1c2823;
+        --positive: #74b898;   --positive-bg: #192620;
+        --warning: #e0b96c;    --warning-bg: #262116;
+        --error: #e58e8a;      --error-bg: #291c1b;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    figure { margin: 0; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--on-surface);
+      font: 400 16px/1.75 var(--ff-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    main.lumi-root {
+      --page-px: 16px;
+      width: 100%;
+      max-width: 720px;
+      margin-inline: auto;
+      padding: 64px var(--page-px) 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-2xl);
+      container-type: inline-size;
+      container-name: lumi;
+    }
+    @media (min-width: 560px) {
+      main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 64px; }
+    }
+    main.lumi-root > section { width: 100%; }
+    main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+    h1 {
+      font-family: var(--ff-display);
+      font-size: 28px;
+      line-height: 1.4;
+      font-weight: 500;
+      margin: 0 0 10px;
+      color: var(--on-surface);
+    }
+    .intro {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    h2 {
+      font-family: var(--ff-display);
+      font-size: 21px;
+      line-height: 1.45;
+      font-weight: 500;
+      margin: 0 0 12px;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    p, ul, ol { margin: 0 0 12px; }
+    p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+    li { margin: 0 0 6px; }
+    strong, b { font-weight: 600; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    a {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 0.08em;
+      text-decoration-skip-ink: none;
+      text-underline-offset: 0.25em;
+    }
+    summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+      font-size: 14px;
+      color: var(--on-surface-variant);
+    }
+    /* Balanced Key Facts Strip */
+    .facts {
+      width: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @container lumi (max-width: 520px) {
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .fact {
+      background: var(--surface-bright);
+      border-radius: var(--r-l);
+      padding: 14px 16px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .fact b {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+    .fact span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+    /* Cards & Stacks */
+    .lumi-card {
+      width: 100%;
+      margin: 0;
+      background: var(--surface-bright);
+      border-radius: var(--r-card);
+      padding: var(--sp-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    @container lumi (max-width: 420px) {
+      .lumi-card { border-radius: 26px; padding: 18px 16px; }
+    }
+    .entry {
+      padding: 14px 0;
+      border-top: 1px solid var(--on-surface-low);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .entry:first-child { border-top: 0; padding-top: 0; }
+    .entry:last-child { padding-bottom: 0; }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .entry-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .entry-meta {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .entry-body {
+      font-size: 15px;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+    }
+    .tag--pos { background: var(--positive-bg); color: var(--positive); }
+    .tag--warn { background: var(--warning-bg); color: var(--warning); }
+    .tag--err { background: var(--error-bg); color: var(--error); }
+    .tag--info { background: var(--accent-bg); color: var(--accent); }
+    /* Callout */
+    .callout {
+      width: 100%;
+      margin: 0;
+      background: var(--warning-bg);
+      border-radius: var(--r-well);
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .callout--info { background: var(--accent-bg); }
+    .callout-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--warning);
+    }
+    .callout--info .callout-title { color: var(--accent); }
+    /* Native Zero-JS Disclosure */
+    details.lumi-fold {
+      border-top: 1px solid var(--on-surface-low);
+    }
+    details.lumi-fold:first-child { border-top: 0; }
+    details.lumi-fold > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    details.lumi-fold > summary::-webkit-details-marker { display: none; }
+    details.lumi-fold .chev {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+    .fold-body {
+      padding-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+    /* Open Right-Bleed Table (in RTL, bleeds inline-end / left margin) */
+    .pan-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-inline-start: 0;
+      margin-inline-end: calc(-1 * var(--page-px));
+      width: calc(100% + var(--page-px));
+      max-width: calc(100% + var(--page-px));
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    th, td {
+      text-align: right;
+      padding: 11px 12px;
+      vertical-align: top;
+    }
+    th:first-child, td:first-child { padding-inline-start: 0; }
+    th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+    th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--stroke);
+    }
+    td { border-top: 1px solid var(--on-surface-low); }
+    tbody tr:first-child td { border-top: 0; }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+    .ep-num {
+      font-family: var(--ff-display);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .sources {
+      padding-inline-start: 20px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+    .sources li { margin-bottom: 4px; }
+    footer.colophon {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="lumi-root">
+    <header>
+      <h1>الرجولة والأنوثة في زمن الأزمة الاقتصادية</h1>
+      <p class="intro">ملف مصادر موثّق لسلسلة «واحة الفكر» الصوتية، يربط بين الأرقام الرسمية، والأبحاث الغربية والعربية، والتاريخ الاجتماعي، والنصوص الشرعية المحققة، وخريطة الحلقات.</p>
+    </header>
+
+    <section class="facts" aria-label="مؤشرات إحصائية محورية">
+      <div class="fact">
+        <b class="tnum">2.2</b>
+        <span>معدل الخصوبة العالمي لكل امرأة عام 2024، مقارنة بنحو 5 في الستينيات (الأمم المتحدة)</span>
+      </div>
+      <div class="fact">
+        <b class="tnum">24.4%</b>
+        <span>بطالة الشباب في الشرق الأوسط وشمال إفريقيا (2023)، قرابة ضعف المتوسط العالمي البالغ 13%</span>
+      </div>
+      <div class="fact">
+        <b class="tnum">273,892</b>
+        <span>حالة طلاق في مصر عام 2024 بزيادة 3.1%، مقابل انخفاض عقود الزواج بنسبة 2.5%</span>
+      </div>
+      <div class="fact">
+        <b class="tnum">+16</b>
+        <span>نقطة مئوية فجوة الرفاه النفسي لصالح المتزوجين (61%) مقارنة بغير المتزوجين (45%) وفق غالوب</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>التقارير الرسمية الدولية والإقليمية</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الأمم المتحدة — تقرير الخصوبة العالمي 2024 <span class="ltr">(UN DESA World Fertility 2024)</span></span>
+            <span class="tag">مايو 2025</span>
+          </div>
+          <p class="entry-body">يوثق تراجع معدل الخصوبة العالمي من 4.8 طفل للمرأة عام 1970 إلى 2.2 عام 2024، وارتفاع متوسط عمر الإنجاب فوق سن الثلاثين في ثلثي الدول التي دون مستوى الإحلال. <a href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf" target="_blank" rel="noopener noreferrer">الرابط الرسمي (PDF)</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">صندوق الأمم المتحدة للسكان — أزمة الخصوبة الحقيقية <span class="ltr">(UNFPA State of World Population 2025)</span></span>
+            <span class="tag">2025</span>
+          </div>
+          <p class="entry-body">يتناول العوائق الاقتصادية والاجتماعية التي تحول دون تحقيق الشباب رغبتهم الفعلية في تكوين أسرة وإنجاب العدد الذي يريدونه من الأبناء. <a href="https://www.unfpa.org/sites/default/files/pub-pdf/EN_State%20of%20World%20Population%20report%202025.pdf" target="_blank" rel="noopener noreferrer">الرابط الرسمي (PDF)</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">منظمة العمل الدولية — اتجاهات تشغيل الشباب في الشرق الأوسط وشمال إفريقيا <span class="ltr">(ILO GET Youth 2024)</span></span>
+            <span class="tag">أغسطس 2024</span>
+          </div>
+          <p class="entry-body">بلغت بطالة الشباب 24.4% في المنطقة (28% في الدول العربية و22.3% في شمال إفريقيا)، مع قلق 64.6% من الشباب العربي من فقدان وظائفهم، وشعور 40.1% فقط بأن مستوى معيشتهم أفضل. <a href="https://www.ilo.org/sites/default/files/2024-08/MENA%20GET%20Youth%20Brief%202024.pdf" target="_blank" rel="noopener noreferrer">التقرير الإقليمي (PDF)</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">مركز بيو للأبحاث — تراجع العيش دون شريك وتأخر الزواج <span class="ltr">(Pew Research Center)</span></span>
+            <span class="tag">يناير 2025</span>
+          </div>
+          <p class="entry-body">انخفضت نسبة المتزوجين في أمريكا بعمر 25–29 عامًا من 50% (1993) إلى 29% (2023)، وفي 2023 كان 42% من البالغين دون شريك مقيم. كما سجل استطلاع 2023 أن 77% من المقترنين مرتاحون ماليًا مقابل 64% من غير المقترنين. <a href="https://www.pewresearch.org/short-reads/2025/01/08/share-of-us-adults-living-without-a-romantic-partner-has-ticked-down-in-recent-years/" target="_blank" rel="noopener noreferrer">تقرير بيو</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">مؤسسة غالوب — رفاه المتزوجين مقارنة بغير المتزوجين <span class="ltr">(Gallup, Jonathan Rothwell)</span></span>
+            <span class="tag">مارس 2024</span>
+          </div>
+          <p class="entry-body">أظهرت بيانات 2009–2023 أن 61% من المتزوجين (25–50 عامًا) يصنفون حياتهم في مرحلة الازدهار مقابل 45% ممن لم يتزوجوا قط، وأن 83% من المتزوجين لديهم أطفال يصفون علاقتهم بالمحبة والدعم. <a href="https://news.gallup.com/poll/642590/married-americans-thriving-higher-rates-unmarried-adults.aspx" target="_blank" rel="noopener noreferrer">تقرير غالوب</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الجهاز المركزي للتعبئة والإحصاء المصري — الزواج والطلاق 2024 <span class="ltr">(CAPMAS Egypt)</span></span>
+            <span class="tag">نوفمبر 2025</span>
+          </div>
+          <p class="entry-body">بلغت عقود الزواج 936,739 عقدًا عام 2024 مقابل 961,220 عام 2023 (انخفاض 2.5%)، فيما ارتفعت حالات الطلاق إلى 273,892 حالة بزيادة 3.1%. <a href="https://www.capmas.gov.eg/mediaLanding/news/3309" target="_blank" rel="noopener noreferrer">بيان الجهاز</a> · <a href="https://www.capmas.gov.eg/publications/156" target="_blank" rel="noopener noreferrer">التقرير التحليلي</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الهيئة العامة للإحصاء السعودية — مؤشرات الزواج والطلاق <span class="ltr">(GASTAT)</span></span>
+            <span class="tag">2024–2026</span>
+          </div>
+          <p class="entry-body">توضح التحليلات المستندة لإصدارات الهيئة الفرق المنهجي بين نسبة الطلاق إلى الزواج في سنة واحدة ومعدل انتشار المطلقين (4.3% من السعوديات بعمر 15+ في الربع الثاني 2024)، مع تراجع الزواج المبكر إذ لم تتزوج قبل سن 18 سوى 2.3% من السعوديات بعمر 20–24. <a href="https://vision2030.ai/encyclopedia/divorce-rate-saudi-arabia/" target="_blank" rel="noopener noreferrer">تحليل بيانات الهيئة</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الأردن — التقرير السنوي لدائرة قاضي القضاة <span class="ltr">(Jordan Times)</span></span>
+            <span class="tag">يوليو 2025</span>
+          </div>
+          <p class="entry-body">ارتفاع عقود الزواج بنسبة 5.3% عام 2024 مع استقرار معدل الطلاق، لكن شهادات المختصين تؤكد أن الإجهاد الاقتصادي المستمر يحوّل تفاصيل الحياة اليومية إلى ضغط متراكم. <a href="https://jordantimes.com/news/local/jordan-sees-53-rise-in-marriages-in-2024-divorce-rate-remains-stable" target="_blank" rel="noopener noreferrer">تقرير جوردان تايمز</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">المغرب — المندوبية السامية للتخطيط <span class="ltr">(Morocco HCP)</span></span>
+            <span class="tag">أغسطس 2026</span>
+          </div>
+          <p class="entry-body">انخفض معدل الخصوبة الوطني إلى 1.97 طفل للمرأة عام 2024 (1.77 بالمدن مقابل 2.37 بالقرى)، وارتفعت حصة الأسر النووية إلى 73% مقارنة بـ 60.8% قبل ثلاثة عقود، مع تراجع عقود الزواج. <a href="https://middle-east-online.com/en/fewer-marriages-smaller-families-morocco%E2%80%99s-changing-demographic-landscape" target="_blank" rel="noopener noreferrer">التقرير الديموغرافي</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>الأبحاث العلمية والنفسية والاجتماعية الغربية</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">ديفيد أوتر وديفيد دورن وغوردون هانسون — عندما يختفي العمل <span class="ltr">(NBER / AER: Insights)</span></span>
+            <span class="tag">2019</span>
+          </div>
+          <p class="entry-body">دراسة قياسية رفيعة توثّق كيف أدت صدمات فقدان الوظائف الصناعية إلى تراجع «القيمة السوقية للزواج» لدى الشباب، وارتفاع البطالة والعزوف عن الزواج. <a href="https://www.nber.org/papers/w23173" target="_blank" rel="noopener noreferrer">ورقة NBER 23173</a> · <a href="https://www.aeaweb.org/articles?id=10.1257/aeri.20180010" target="_blank" rel="noopener noreferrer">ملخص AER</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">فرضية ويليام جوليوس ويلسون — الرجال القابلون للزواج <span class="ltr">(Brookings / NBER)</span></span>
+            <span class="tag">مراجعة محورية</span>
+          </div>
+          <p class="entry-body">تعرف الفرضية «القابلية للزواج» بنسبة الرجال العاملين المستقرين اقتصاديًا. ويخلص موجز معهد بروكينغز إلى أن تراجع دخل الشباب غير الجامعي يفسّر ما يصل إلى نحو 24.4% من تراجع الزواج في النموذج المفضل، مقابل نحو 12% للعوامل الثقافية. <a href="https://www.brookings.edu/wp-content/uploads/2016/07/56-Is-There-a-Shortage-of-Marriageable-Men-3.pdf" target="_blank" rel="noopener noreferrer">موجز بروكينغز (PDF)</a> · <a href="https://www.nber.org/system/files/working_papers/w23408/w23408.pdf" target="_blank" rel="noopener noreferrer">اختبار NBER 23408</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">أثر الإجهاد الاقتصادي على صراع العمل والأسرة واستقرار الزواج <span class="ltr">(PMC / Longitudinal Study)</span></span>
+            <span class="tag">دراسة طولية</span>
+          </div>
+          <p class="entry-body">تثبت أن الضغوط المالية الممتدة تقلل جودة الزواج وتضعف الدعم الزوجي وتزيد صراع العمل والأسرة لدى الزوجين، وهو ما يهدد استقرار الزواج على المدى البعيد عبر أربعة مسارات غير مباشرة. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8425486/" target="_blank" rel="noopener noreferrer">الدراسة على PMC</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">معهد دراسات الأسرة وغالوب — الزواج والرفاه العام <span class="ltr">(IFS / Gallup)</span></span>
+            <span class="tag">ديسمبر 2024</span>
+          </div>
+          <p class="entry-body">يبين جوناثان روثويل أن الحالة الزوجية أقوى في التنبؤ برضا البالغين عن حياتهم من التعليم أو العرق أو العمر، وتراجعت الوفيات الناتجة عن اليأس في المجتمعات الأعلى زواجًا. <a href="https://ifstudies.org/blog/number-6-in-2024-married-people-are-living-their-best-lives" target="_blank" rel="noopener noreferrer">مقال المعهد</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">تراجع زواج الطبقة العاملة وارتفاع التوقعات <span class="ltr">(Heritage Foundation)</span></span>
+            <span class="tag">2025</span>
+          </div>
+          <p class="entry-body">يشير إلى اتساع الفجوة الطبقية في الزواج؛ إذ يزيد احتمال زواج الرجال في أعلى شريحة دخل بأكثر من الضعف (69%) مقارنة بأدنى شريحة دخل (30%) بحلول منتصف الثلاثينيات، مع دور بارز لارتفاع التوقعات المادية قبل الزواج. <a href="https://www.heritage.org/marriage-and-family/report/the-working-class-marriage-decline-how-higher-expectations-and-shifting" target="_blank" rel="noopener noreferrer">التقرير</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">إدمان وسائل التواصل الاجتماعي والرضا عن الحياة بين المتزوجين <span class="ltr">(PMC)</span></span>
+            <span class="tag">أبريل 2025</span>
+          </div>
+          <p class="entry-body">دراسة ميدانية على 385 مشاركًا متزوجًا ربطت بين الاستخدام المفرط لمنصات التواصل وانخفاض تقدير الذات وتراجع الرضا العام عن الحياة الزوجية. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12088574/" target="_blank" rel="noopener noreferrer">الدراسة على PMC</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>الأبحاث والدراسات الشرقية والعربية والإسلامية المعاصرة</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">دور العمل في تمكين وتقييد الزواج في مصر والأردن وتونس <span class="ltr">(PMC / Demographic Research)</span></span>
+            <span class="tag">دراسة محكمة</span>
+          </div>
+          <p class="entry-body">تحلل ظاهرة «سن الانتظار الطويل» <span class="ltr">(Waithood)</span> وكيف يفرض نموذج العائل الوحيد على الشاب إثبات جاهزيته المالية قبل الزواج وسط تقلص وظائف القطاع العام. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8025596/" target="_blank" rel="noopener noreferrer">الدراسة الكاملة</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">معهد يقين — الزواج وأدوار الجنسين في الإسلام: ما وراء الحقوق والواجبات <span class="ltr">(Yaqeen Institute)</span></span>
+            <span class="tag">أكتوبر 2025</span>
+          </div>
+          <p class="entry-body">يتناول أسباب تراجع الإقبال على الزواج بين الشباب المسلم، وتوترات الأدوار المالية والعاطفية، ويبرز مرونة المهر في التاريخ الإسلامي (تقسيطه أو تأجيله) كأداة عملية لتيسير الزواج. <a href="https://yaqeeninstitute.org/read/paper/marriage-and-gender-roles-in-islam-beyond-rights-and-duties" target="_blank" rel="noopener noreferrer">الورقة البحثية</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">معهد بروكينغز — أزمة الزواج في الشرق الأوسط <span class="ltr">(Navtej Dhillon, Brookings)</span></span>
+            <span class="tag">مرجع تأسيسي</span>
+          </div>
+          <p class="entry-body">يشرح لماذا يمثل الزواج في المنطقة «بوابة الرشد والاستقلال»، وكيف أعاقت البطالة وتكاليف السكن والتأثيث انتقال جيل كامل إلى الاستقرار الأسري. <a href="https://www.brookings.edu/articles/the-middle-eastern-marriage-crisis/" target="_blank" rel="noopener noreferrer">المقال البحثي</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">مبادرات تيسير الزواج ومواجهة غلاء المهور في مصر <span class="ltr">(الجزيرة نت)</span></span>
+            <span class="tag">تحليل مجتمعي</span>
+          </div>
+          <p class="entry-body">يستعرض أسباب تأخر الزواج وفق الجهاز المركزي المصري: غلاء المهور، التكاليف العرفية، غلاء المعيشة، وضعف أجور الشباب، مع رصد استجابة المبادرات الشعبية والأزهر لتخفيف الأعباء. <a href="https://www.aljazeera.net/lifestyle/2020/10/10/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%AC-%D9%87%D9%84-%D8%AA%D9%83%D9%88%D9%86-%D8%AD%D9%84" target="_blank" rel="noopener noreferrer">التقرير</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>المصادر التاريخية</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الثورة الصناعية واقتصاد الأسرة الاستهلاكية — يان دي فريس <span class="ltr">(Jan de Vries, 2008)</span></span>
+            <span class="tag">تاريخ اقتصادي</span>
+          </div>
+          <p class="entry-body">كتاب «الثورة المجتهدة» <span class="ltr">(The Industrious Revolution)</span> يشرح كيف غيّرت الرغبات الاستهلاكية الجديدة نموذج الأسرة منذ عام 1650 وأسهمت في تشكيل ثنائية المعيل/ربّة البيت وانفصال الأسرة النووية عن شبكة الإنتاج الممتدة. <a href="https://www.goodreads.com/book/show/3283579-the-industrious-revolution" target="_blank" rel="noopener noreferrer">بطاقة الكتاب</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الوقف الإسلامي لتزويج الشباب والفتيات <span class="ltr">(المؤتمر الثالث للأوقاف بالمملكة)</span></span>
+            <span class="tag">تاريخ الوقف</span>
+          </div>
+          <p class="entry-body">توثق أبحاث الوقف التاريخي نماذج اجتماعية مبتكرة أُنشئت خصيصًا «لتزويج الشباب والفتيات وتقديم المهور لهم»، بما حوّل الزواج من عبء فردي ثقيل إلى مسؤولية تكافل مجتمعي. <a href="https://waqef.com.sa/upload/Vye6n2ljMfnB.pdf" target="_blank" rel="noopener noreferrer">الورقة البحثية (PDF)</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">النساء والنوع الاجتماعي والاقتصاد في المجتمع المملوكي — يوسف رابوبورت <span class="ltr">(Yossef Rapoport, 2007)</span></span>
+            <span class="tag">تاريخ إسلامي</span>
+          </div>
+          <p class="entry-body">دراسة أكاديمية تستعرض الزواج والطلاق والنشاط الاقتصادي للنساء في الحواضر الإسلامية الوسيطة، وتبرز استقلالية الذمة المالية للمرأة ومرونة العقود مقارنة بالتصورات النمطية الحديثة. <a href="https://pdfs.semanticscholar.org/5331/9717a993e5baa36bbaef298f1c145f5626f0.pdf" target="_blank" rel="noopener noreferrer">الدراسة (PDF)</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">حقوق الملكية والنفقة للنساء أمام المحاكم الإسلامية — مايا شاتزميلر <span class="ltr">(Maya Shatzmiller, 2007)</span></span>
+            <span class="tag">تاريخ القضاء</span>
+          </div>
+          <p class="entry-body">توثق دراسات المحاكم العثمانية والأندلسية (غرناطة في القرن الخامس عشر) حفظ القضاء لحقوق الملكية والنفقة وضبط العلاقات الأسرية بعيدًا عن تحويلها إلى ساحة صراع مادي مفتوح. <a href="https://etd.library.emory.edu/downloads/x920fw88h?locale=en" target="_blank" rel="noopener noreferrer">مرجع الدراسات القضائية (PDF)</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>المصادر الشرعية والفقهية والتفسيرية</h2>
+      <div class="callout">
+        <span class="callout-title">تنبيه تحقيقي مهم لصحة الأحاديث</span>
+        <span>لفظ «أعظم النساء بركة أيسرهن <strong>مؤونة</strong>» ضعفه الألباني (السلسلة الضعيفة 1117) وشعيب الأرناؤوط (تخريج المسند 25119). أما اللفظ الصحيح الثابت فهو: «أعظم النساء بركة أيسرهن <strong>صداقًا</strong>» (رواه الحاكم في المستدرك 2770، وقال صحيح على شرط مسلم). كما نبّه المفسرون إلى أن عبارة «تزوجوا فقراء يغنكم الله» لا أصل لها كحديث مرفوع، ويغني عنها نص القرآن الكريم الصريح في سورة النور: 32.</span>
+      </div>
+
+      <div class="lumi-card" style="margin-top: 12px;">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الآيات القرآنية التأسيسية ومقاصدها</span>
+            <span class="tag tag--pos">قرآن كريم</span>
+          </div>
+          <p class="entry-body">
+            <strong>السكينة والمودة:</strong> الروم: 21. · <strong>تيسير الزواج والوعد بالإغناء:</strong> النور: 32–33 (<a href="https://surahquran.com/aya-tafsir-32-24.html" target="_blank" rel="noopener noreferrer">مجموعة التفاسير للآية 32</a>). · <strong>المعاشرة بالمعروف والقوامة بالإنفاق والحفظ:</strong> النساء: 19 و34 (<a href="https://www.alukah.net/social/0/149884/%D8%A7%D9%84%D9%86%D8%B4%D9%88%D8%B2-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC/" target="_blank" rel="noopener noreferrer">إحالة ابن عاشور: التحرير والتنوير ج5 ص42</a>). · <strong>النفقة على قدر الطاقة لا الكماليات:</strong> الطلاق: 6–7 (<a href="https://surahquran.com/aya-tafsir-7-65.html" target="_blank" rel="noopener noreferrer">تفسير السعدي وابن كثير للطلاق 7</a>). · <strong>التوازن في نفقة الأولاد والرضاعة:</strong> البقرة: 233 (<a href="https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya233.html" target="_blank" rel="noopener noreferrer">تفسير ابن كثير</a>).
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">حديث «يا معشر الشباب من استطاع منكم الباءة فليتزوج»</span>
+            <span class="tag tag--pos">متفق عليه</span>
+          </div>
+          <p class="entry-body">أخرجه البخاري (كتاب النكاح) ومسلم (3399)؛ يؤسس لتلازم القدرة الأساسية والعفة مع الواقعية في التوجيه لمن لم يستطع. <a href="https://www.islamweb.net/ar/library/content/0/4873/%D8%A8%D8%A7%D8%A8-%D9%82%D9%88%D9%84-%D8%A7%D9%84%D9%86%D8%A8%D9%8A-%D8%B5%D9%84%D9%89-%D8%A7%D9%84%D9%84%D9%87-%D8%B9%D9%84%D9%8A%D9%87-%D9%88%D8%B3%D9%84%D9%85-%D9%85%D9%86-%D8%A7%D8%B3%D8%AA%D8%B7%D8%A7%D8%B9-%D9%85%D9%86%D9%83%D9%85-%D8%A7%D9%84%D8%A8%D8%A7%D8%A1%D8%A9-%D9%81%D9%84%D9%8A%D8%AA%D8%B2%D9%88%D8%AC" target="_blank" rel="noopener noreferrer">صحيح البخاري</a> · <a href="https://hdith.com/encyclopedia/book/b-2/h/15581" target="_blank" rel="noopener noreferrer">صحيح مسلم</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">حديث «فالتمس ولو خاتمًا من حديد»</span>
+            <span class="tag tag--pos">متفق عليه</span>
+          </div>
+          <p class="entry-body">من حديث سهل بن سعد الساعدي؛ أخرجه البخاري (5871) ومسلم (1425). أصل نبوي صريح في عدم تعطيل الزواج بسبب فقر الشاب أو تواضع المهر. <a href="https://surahquran.com/Hadith-35341.html" target="_blank" rel="noopener noreferrer">التخريج الكامل</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">حديث «أعظم النساء بركة أيسرهن صداقًا»</span>
+            <span class="tag tag--pos">صحيح (الحاكم)</span>
+          </div>
+          <p class="entry-body">عن عائشة رضي الله عنها، أخرجه الحاكم في المستدرك (2770) وقال: صحيح على شرط مسلم. (ينبغي التزام لفظ «صداقًا» وتجنب لفظ «مؤونة» الضعيف). <a href="https://surahquran.com/Hadith-sahih/%D8%A3%D8%B9%D8%B8%D9%85+%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1+%D8%A8%D8%B1%D9%83%D8%A9+%D8%A3%D9%8A%D8%B3%D8%B1%D9%87%D9%86+%D9%85%D8%A4%D9%88%D9%86%D8%A9" target="_blank" rel="noopener noreferrer">بيان الفروق والتحقيق</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">حديث «إذا خطب إليكم من ترضون دينه وخلقه فزوجوه»</span>
+            <span class="tag tag--warn">مختلف في تصحيحه</span>
+          </div>
+          <p class="entry-body">رواه الترمذي (1084). حسّنه الألباني لغيره (وفي صحيح الترمذي: حسن صحيح) وابن باز، بينما أعلّ إسناده البخاري والمباركفوري وشعيب الأرناؤوط؛ لذا يُستشهد به مع ذكر الخلاف العلمي في درجته. <a href="https://hdith.com/h/SI6QBaPIa5" target="_blank" rel="noopener noreferrer">تخريج وأقوال المحدثين</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>الكتب الغربية والإسلامية المحورية</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">عبد الوهاب المسيري — العلمانية الجزئية والعلمانية الشاملة</span>
+            <span class="tag">دار الشروق، 2001</span>
+          </div>
+          <p class="entry-body">يشرح كيف تتسلل الرؤية المادية إلى المجال الخاص والأسرة لتحوّل العلاقات الإنسانية من مودة متبادلة إلى علاقات نفعية وتعاقدية قابلة للاستبدال. <a href="https://al-sabeel.net/%D9%88%D9%82%D9%81%D8%A9-%D9%85%D8%B9-%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D8%A7%D9%86%D9%8A%D8%A9-%D9%88%D8%AA%D9%81%D8%B1%D9%8A%D8%BA-%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85/" target="_blank" rel="noopener noreferrer">دراسة موثقة عن الكتاب</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">مالك بن نبي — شروط النهضة</span>
+            <span class="tag">فكر حضاري</span>
+          </div>
+          <p class="entry-body">يفكك علاقة الإنسان والتراب والوقت؛ ويساعد على قراءة أزمة تأخر الزواج كخلل في «عالم الأفكار» والنسق الحضاري لا كمجرد عجز مالي مؤقت. <a href="https://foulabook.com/ar/book/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A9-pdf" target="_blank" rel="noopener noreferrer">بطاقة الكتاب</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">طه عبد الرحمن — بؤس الدهرانية: النقد الائتماني لفصل الأخلاق عن الدين</span>
+            <span class="tag">الشبكة العربية، 2014</span>
+          </div>
+          <p class="entry-body">ينقد الحداثة المادية التي تفصل العلاقات والأخلاق عن الميثاق الائتماني الروحي، مما يعيد تأطير الزواج بوصفه أمانة لا صفقة استهلاكية. <a href="https://www.khotwacenter.com/%D8%A8%D8%A4%D8%B3-%D8%A7%D9%84%D8%AF%D9%87%D8%B1%D8%A7%D9%86%D9%8A%D8%A9/" target="_blank" rel="noopener noreferrer">تعريف وتوثيق</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">محمد عبد الله دراز — دستور الأخلاق في القرآن</span>
+            <span class="tag">أخلاق قرآنية</span>
+          </div>
+          <p class="entry-body">مرجع تأسيسي في بناء الضمير الأخلاقي المسؤول، وحماية الحياة الأسرية من تقلبات المصالح والضغوط الخارجية. <a href="https://ablibrary.net/book_content/b/11238/12?lang=en" target="_blank" rel="noopener noreferrer">الكتاب</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">جوناثان هايت — الجيل القلق <span class="ltr">(The Anxious Generation, Penguin 2024)</span></span>
+            <span class="tag">2024</span>
+          </div>
+          <p class="entry-body">يوثق التحول الجذري نحو الحياة المعتمدة على الشاشات وتصاعد القلق الاجتماعي والمقارنات النفسية التي تؤثر على استعداد الشباب للعلاقات الحقيقية والزواج. <a href="https://www.penguinrandomhouse.com/books/729231/the-anxious-generation-by-jonathan-haidt/" target="_blank" rel="noopener noreferrer">صفحة الناشر</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">ريتشارد ريفز — عن الفتيان والرجال <span class="ltr">(Of Boys and Men, Brookings)</span></span>
+            <span class="tag">طبعة 2024</span>
+          </div>
+          <p class="entry-body">يرصد تراجع الأداء التعليمي والمهني للرجال الشباب في الغرب وأثره المباشر على شعورهم بالجدوى والقدرة على الإعالة وتأسيس الأسرة. <a href="https://www.brookings.edu/books/of-boys-and-men/" target="_blank" rel="noopener noreferrer">صفحة بروكينغز</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">إيفا إيلوز — الحميميات الباردة: صُنع الرأسمالية العاطفية <span class="ltr">(Cold Intimacies, Polity 2007)</span></span>
+            <span class="tag">2007</span>
+          </div>
+          <p class="entry-body">توضح كيف تسلل منطق السوق وتقييم الكفاءة إلى المشاعر والاختيار الزواجي، حتى بات الطرف الآخر يُختزل أحيانًا إلى «رأس مال عاطفي ومالي». <a href="https://www.politybooks.com/bookdetail?book_slug=cold-intimacies-the-making-of-emotional-capitalism--9780745639048" target="_blank" rel="noopener noreferrer">صفحة الناشر</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">زيجمونت باومان — الحب السائل <span class="ltr">(Liquid Love, Polity 2003)</span></span>
+            <span class="tag">2003</span>
+          </div>
+          <p class="entry-body">يصف هشاشة الروابط الإنسانية في العصر الاستهلاكي حين تصبح العلاقات طويلة الأمد عبئًا يُخشى الالتزام به مقارنة بسهولة «الانسحاب». <a href="https://www.politybooks.com/bookdetail?book_slug=liquid-love-on-the-frailty-of-human-bonds--9780745624884" target="_blank" rel="noopener noreferrer">صفحة الناشر</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>مصادر الأخبار والتحقيقات الصحفية الموثقة</h2>
+      <div class="lumi-card">
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">ذا إيكونوميست — ركود العلاقات وتراجع الارتباط عالميًا <span class="ltr">(The Economist)</span></span>
+            <span class="tag">ديسمبر 2026</span>
+          </div>
+          <p class="entry-body">تحليل بيانات يُظهر تراجع نسبة البالغين (18–29) المقيمين مع شريك في أمريكا من 42% (2014) إلى 32% (2024)، مع تقدير بزيادة 100 مليون شخص عازب عالميًا خلال الفترة 2017–2025. <a href="https://unusualwhales.com/news/world-sex-recession-economist" target="_blank" rel="noopener noreferrer">ملخص التحقيق والأرقام</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">فايننشال تايمز — تراجع المواليد والزواج أمام كلفة المعيشة <span class="ltr">(Financial Times)</span></span>
+            <span class="tag">ديسمبر 2025</span>
+          </div>
+          <p class="entry-body">يوثق تخصيص اليابان نحو 23 مليار دولار لمواجهة انهيار المواليد دون جدوى سريعة مع استمرار تراجع عدد الزيجات السنوية، وتناولت الصحيفة تحديات مماثلة في تركيا. <a href="https://www.ft.com/content/a8127924-2e46-47aa-8429-8813099a26c4?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">تقرير اليابان</a> · <a href="https://www.ft.com/content/60b69174-5b36-43fe-8fe6-93ff42648c5b?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">تقرير تركيا</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">الجزيرة نت — لماذا لا تثمر سياسات التحفيز المالي للزواج؟</span>
+            <span class="tag">مايو 2025</span>
+          </div>
+          <p class="entry-body">يتناول تجربة تركيا منذ 2015 («حساب المهر» ومنح المواليد)، ويبرز أن الحوافز المالية وحدها تعجز إذا لم يتغير المناخ المعيشي والثقافي. <a href="https://www.aljazeera.net/politics/2025/5/4/%D8%A3%D8%B1%D8%AF%D9%88%D8%BA%D8%A7%D9%86-%D8%AF%D9%82-%D9%86%D8%A7%D9%82%D9%88%D8%B3-%D8%A7%D9%84%D8%AE%D8%B7%D8%B1-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D9%84%D8%A7-%D8%AA%D8%AB%D9%85%D8%B1" target="_blank" rel="noopener noreferrer">التحقيق</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">ذا أتلانتيك — حرب الثقافة حول الزواج والشباب الذكور <span class="ltr">(The Atlantic)</span></span>
+            <span class="tag">سبتمبر 2025</span>
+          </div>
+          <p class="entry-body">تقرير استقصائي يرصد استقطاب الخطاب الموجه للشباب والمراهقين حول الزواج ومكانة الرجل وسط تراجع الفرص الاقتصادية مقارنة بجيل الآباء. <a href="https://cdn.theatlantic.com/media/magazine/pdfs/202509.pdf" target="_blank" rel="noopener noreferrer">العدد PDF</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">صحيفة الجزيرة السعودية — تأخر الزواج وتكاليفه</span>
+            <span class="tag">نوفمبر 2026</span>
+          </div>
+          <p class="entry-body">يناقش تصدر ارتفاع تكاليف الزواج لقائمة الأسباب الاجتماعية لتأخر الزواج لدى الشابات السعوديات والحاجة لحلول مجتمعية متوازنة. <a href="https://www.al-jazirah.com/2026/20261109/we2.htm" target="_blank" rel="noopener noreferrer">التقرير</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>خريطة ربط المصادر بالحلقات </h2>
+      <p class="intro" style="margin-bottom: 12px;">تسع حلقات، ترتكز كل حلقة منها على مصادر موثّقة من الأقسام السابقة:</p>
+      <div class="pan-container">
+        <table>
+          <thead>
+            <tr>
+              <th>الحلقة</th>
+              <th>العنوان المقترح والمحور</th>
+              <th>المصادر المرجعية الأساسية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ep-num">01</td>
+              <td>حين يصبح الزواج مشروعًا مؤجلًا (الأرقام تحكي)</td>
+              <td>تقرير الأمم المتحدة للخصوبة 2024، منظمة العمل الدولية 2024، بيانات مصر والمغرب، وغالوب 2024.</td>
+            </tr>
+            <tr>
+              <td class="ep-num">02</td>
+              <td>«سن الانتظار الطويل»: ماذا يفعل ضيق الرزق بالرجولة؟</td>
+              <td>ديفيد أوتر (NBER 23173)، فرضية ويلسون (بروكينغز)، دراسة العمل والزواج في مصر والأردن وتونس، وكتاب ريتشارد ريفز.</td>
+            </tr>
+            <tr>
+              <td class="ep-num">03</td>
+              <td>من «سكن ومودة» إلى جدول إكسل: كيف تسلّل السوق إلى البيت؟</td>
+              <td>إيفا إيلوز (الحميميات الباردة)، زيجمونت باومان (الحب السائل)، المسيري (العلمانية الشاملة)، وآية الروم: 21.</td>
+            </tr>
+            <tr>
+              <td class="ep-num">04</td>
+              <td>وهم المقارنة: ماذا فعلت الشاشات بتوقعات الشباب؟</td>
+              <td>جوناثان هايت (الجيل القلق)، دراسة PMC 2025 حول إدمان التواصل لدى المتزوجين، وتقرير Heritage حول سقف التوقعات.</td>
+            </tr>
+            <tr>
+              <td class="ep-num">05</td>
+              <td>القوامة ليست استعراضًا ماليًا: مراجعة الفهم الدارج</td>
+              <td>سورة النساء: 34 وتفسير ابن عاشور، الطلاق: 6–7 وتفسير السعدي، البقرة: 233، وورقة معهد يقين 2025.</td>
+            </tr>
+            <tr>
+              <td class="ep-num">06</td>
+              <td>قبل الثورة الصناعية: كيف كانت الأسرة الممتدة تحمي الصغار؟</td>
+              <td>يان دي فريس (الثورة المجتهدة)، يوسف رابوبورت (المجتمع المملوكي)، ومايا شاتزميلر (المحاكم الأندلسية والعثمانية).</td>
+            </tr>
+            <tr>
+              <td class="ep-num">07</td>
+              <td>المهر الميسّر وأوقاف تزويج الشباب: حين يتكافل المجتمع</td>
+              <td>حديث «ولو خاتمًا من حديد»، حديث «أيسرهن صداقًا» (مع تنبيه الضعيف)، أبحاث الوقف الإسلامي، وتقرير الجزيرة عن مبادرات مصر.</td>
+            </tr>
+            <tr>
+              <td class="ep-num">08</td>
+              <td>لماذا تفشل المنح الحكومية وحدها في إنقاذ الزواج؟</td>
+              <td>تقارير فايننشال تايمز (اليابان وتركيا)، تقرير الجزيرة نت مايو 2025، وكتاب مالك بن نبي (شروط النهضة).</td>
+            </tr>
+            <tr>
+              <td class="ep-num">09</td>
+              <td>استعادة الميثاق: كيف نبني بيتًا دافئًا رغم العاصفة الاقتصادية؟</td>
+              <td>سورة النور: 32–33 والنساء: 19، طه عبد الرحمن (بؤس الدهرانية)، عبد الله دراز (دستور الأخلاق)، وبيانات غالوب حول الرفاه الأسري.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <details class="lumi-fold">
+        <summary>عرض القائمة المختصرة للروابط المرجعية (26 مصدرًا موثّقًا) <span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <ol class="sources">
+            <li><a href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf" target="_blank" rel="noopener noreferrer">UN DESA — World Fertility 2024</a></li>
+            <li><a href="https://www.unfpa.org/sites/default/files/pub-pdf/EN_State%20of%20World%20Population%20report%202025.pdf" target="_blank" rel="noopener noreferrer">UNFPA — State of World Population 2025</a></li>
+            <li><a href="https://www.ilo.org/sites/default/files/2024-08/MENA%20GET%20Youth%20Brief%202024.pdf" target="_blank" rel="noopener noreferrer">ILO — Global Employment Trends for Youth 2024 (MENA)</a></li>
+            <li><a href="https://www.pewresearch.org/short-reads/2025/01/08/share-of-us-adults-living-without-a-romantic-partner-has-ticked-down-in-recent-years/" target="_blank" rel="noopener noreferrer">Pew Research Center — Unpartnered U.S. Adults (2025)</a></li>
+            <li><a href="https://news.gallup.com/poll/642590/married-americans-thriving-higher-rates-unmarried-adults.aspx" target="_blank" rel="noopener noreferrer">Gallup — Married Americans Thriving (2024)</a></li>
+            <li><a href="https://www.capmas.gov.eg/mediaLanding/news/3309" target="_blank" rel="noopener noreferrer">CAPMAS Egypt — Marriage &amp; Divorce 2024</a></li>
+            <li><a href="https://vision2030.ai/encyclopedia/divorce-rate-saudi-arabia/" target="_blank" rel="noopener noreferrer">Saudi GASTAT Analysis — Divorce &amp; Marriage Metrics</a></li>
+            <li><a href="https://jordantimes.com/news/local/jordan-sees-53-rise-in-marriages-in-2024-divorce-rate-remains-stable" target="_blank" rel="noopener noreferrer">Jordan Times — Sharia Courts 2024 Report</a></li>
+            <li><a href="https://middle-east-online.com/en/fewer-marriages-smaller-families-morocco%E2%80%99s-changing-demographic-landscape" target="_blank" rel="noopener noreferrer">Morocco HCP — Demographic Transition 2024</a></li>
+            <li><a href="https://www.nber.org/papers/w23173" target="_blank" rel="noopener noreferrer">Autor, Dorn &amp; Hanson — NBER Working Paper 23173</a></li>
+            <li><a href="https://www.brookings.edu/wp-content/uploads/2016/07/56-Is-There-a-Shortage-of-Marriageable-Men-3.pdf" target="_blank" rel="noopener noreferrer">Brookings CCF Brief #56 — Marriageable Men</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8425486/" target="_blank" rel="noopener noreferrer">PMC — Economic Strain &amp; Marital Stability</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12088574/" target="_blank" rel="noopener noreferrer">PMC — Social Media Addiction &amp; Marital Life Satisfaction (2025)</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8025596/" target="_blank" rel="noopener noreferrer">PMC — Employment &amp; Marriage in Egypt, Jordan &amp; Tunisia</a></li>
+            <li><a href="https://yaqeeninstitute.org/read/paper/marriage-and-gender-roles-in-islam-beyond-rights-and-duties" target="_blank" rel="noopener noreferrer">Yaqeen Institute — Marriage &amp; Gender Roles in Islam (2025)</a></li>
+            <li><a href="https://www.brookings.edu/articles/the-middle-eastern-marriage-crisis/" target="_blank" rel="noopener noreferrer">Brookings — The Middle Eastern Marriage Crisis</a></li>
+            <li><a href="https://www.aljazeera.net/lifestyle/2020/10/10/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%AC-%D9%87%D9%84-%D8%AA%D9%83%D9%88%D9%86-%D8%AD%D9%84" target="_blank" rel="noopener noreferrer">Al Jazeera Net — مبادرات تيسير الزواج في مصر</a></li>
+            <li><a href="https://waqef.com.sa/upload/Vye6n2ljMfnB.pdf" target="_blank" rel="noopener noreferrer">المؤتمر الثالث للأوقاف — وقف تزويج الشباب والفتيات</a></li>
+            <li><a href="https://pdfs.semanticscholar.org/5331/9717a993e5baa36bbaef298f1c145f5626f0.pdf" target="_blank" rel="noopener noreferrer">Yossef Rapoport — Women &amp; Gender in Mamluk Society (2007)</a></li>
+            <li><a href="https://surahquran.com/Hadith-sahih/%D8%A3%D8%B9%D8%B8%D9%85+%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1+%D8%A8%D8%B1%D9%83%D8%A9+%D8%A3%D9%8A%D8%B3%D8%B1%D9%87%D9%86+%D9%85%D8%A4%D9%88%D9%86%D8%A9" target="_blank" rel="noopener noreferrer">تحقيق حديث: أيسرهن صداقًا مقابل مؤونة</a></li>
+            <li><a href="https://surahquran.com/Hadith-35341.html" target="_blank" rel="noopener noreferrer">صحيح البخاري ومسلم — فالتمس ولو خاتمًا من حديد</a></li>
+            <li><a href="https://hdith.com/h/SI6QBaPIa5" target="_blank" rel="noopener noreferrer">تحقيق حديث: إذا خطب إليكم من ترضون دينه وخلقه</a></li>
+            <li><a href="https://www.khotwacenter.com/%D8%A8%D8%A4%D8%B3-%D8%A7%D9%84%D8%AF%D9%87%D8%B1%D8%A7%D9%86%D9%8A%D8%A9/" target="_blank" rel="noopener noreferrer">طه عبد الرحمن — بؤس الدهرانية</a></li>
+            <li><a href="https://www.penguinrandomhouse.com/books/729231/the-anxious-generation-by-jonathan-haidt/" target="_blank" rel="noopener noreferrer">Jonathan Haidt — The Anxious Generation (2024)</a></li>
+            <li><a href="https://www.ft.com/content/a8127924-2e46-47aa-8429-8813099a26c4?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Financial Times — Japan Births &amp; Marriages (2025)</a></li>
+            <li><a href="https://www.aljazeera.net/politics/2025/5/4/%D8%A3%D8%B1%D8%AF%D9%88%D8%BA%D8%A7%D9%86-%D8%AF%D9%82-%D9%86%D8%A7%D9%82%D9%88%D8%B3-%D8%A7%D9%84%D8%AE%D8%B7%D8%B1-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D9%84%D8%A7-%D8%AA%D8%AB%D9%85%D8%B1" target="_blank" rel="noopener noreferrer">Al Jazeera Net — لماذا لا تثمر سياسة التحفيز السكاني بتركيا؟ (2025)</a></li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <footer class="colophon">
+      تم التحقق من جميع الإحصاءات والنصوص الشرعية والروابط عبر البحث المباشر بتاريخ 2 يناير 2027. · <a href="index.html">العودة إلى بوابة واحة الفكر</a>
+    </footer>
+  </main>
+</body>
+</html>

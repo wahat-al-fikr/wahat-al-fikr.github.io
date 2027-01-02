@@ -1578,8 +1578,10 @@
             <div class="series-hero-box">
               <span class="hero-eyebrow">${s.badge}</span>
               <h1>${s.title}</h1>
+              ${s.subtitle ? `<p class="series-hero-sub" style="margin:6px 0 8px;font-size:1.05rem;font-weight:600;color:var(--text-soft);">${s.subtitle}</p>` : ""}
               <p class="series-hero-hook">${s.hook}</p>
               <p class="series-hero-desc">${String(s.longDescription || "").replace(/\n\n+/g, "<br><br>")}</p>
+              ${s.sourcesPage ? `<div style="margin-top:14px;"><a class="btn-secondary" href="${s.sourcesPage}">دليل المصادر والمراجع الموثّقة للتوسّع في البحث</a></div>` : ""}
             </div>
 
             <article class="scene-card">
